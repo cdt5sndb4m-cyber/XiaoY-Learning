@@ -1,0 +1,42 @@
+# Runtime data / credentials / private learning materials
+/数据/
+/数据交换/
+/参考/
+/依赖/
+/便携版/
+**/*备份*/
+**/*候选*/
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.log
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.*
+credentials.*
+学习记录-*
+离线练习-*
+答案-*.json
+# Only the public examples under 内容 are tracked.
+/内容/*
+!/内容/课程目录.json
+!/内容/示例题库.json
+!/内容/AI素养与高效交互_课程.md
+!/内容/AI素养与高效交互_入门题库.json
+# Developer artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+*.whl
+*.zip
+.DS_Store
+Thumbs.db

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "courses": [
+    {
+      "id": "ai-literacy-communication",
+      "title": "AI素养与高效交互",
+      "lecture": "AI素养与高效交互_课程.md",
+      "question_bank": "AI素养与高效交互_入门题库.json"
+    }
+  ]
+}
