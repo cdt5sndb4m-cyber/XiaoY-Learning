@@ -38,11 +38,11 @@
 python -m pip install --require-hashes --only-binary=:all: --target "依赖" -r requirements-fsrs.txt
 ```
 
-- **文字 PDF 导入**可在独立虚拟环境中安装 `pypdf==6.21.4`，并用同一环境的 Python 启动系统。缺少指定版本时会提示 PDF 待支持，仍可使用 TXT、Markdown 和常见 DOCX 正文。扫描版图片没有 OCR。以下安装命令也会访问包索引。
+- **文字 PDF 导入**可在独立虚拟环境中按[锁定文件](../requirements-pdf.txt)安装 [pypdf 6.21.4](https://pypi.org/project/pypdf/6.21.4/)，并用同一环境的 Python 启动系统。缺少指定版本时会提示 PDF 待支持，仍可使用 TXT、Markdown 和常见 DOCX 正文。扫描版图片没有 OCR。以下安装命令也会访问包索引。
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install "pypdf==6.21.4"
+.\.venv\Scripts\python.exe -m pip install --require-hashes --only-binary=:all: -r requirements-pdf.txt
 .\.venv\Scripts\python.exe -B -X utf8 preview/launch.py
 ```
 

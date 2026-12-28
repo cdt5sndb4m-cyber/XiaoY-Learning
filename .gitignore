@@ -28,6 +28,7 @@ credentials.*
 *.html
 *.txt
 !/requirements-fsrs.txt
+!/requirements-pdf.txt
 !/界面/index.html
 !/第三方许可证/fsrs-MIT.txt
 !/第三方许可证/typing-extensions-PSF.txt
