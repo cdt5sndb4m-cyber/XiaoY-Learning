@@ -176,8 +176,8 @@ def main():
             assert expect("迁移自查")["steps"][0]["evidence"][1]["recovered"]
             # Select an earlier skill and demonstrate prerequisites clear after distinct answers.
             select("english")
-            eng=submit(start("起点诊断"),1)
-            submit(start("换例应用"),2)
+            submit(start("起点诊断"),1)
+            eng=submit(start("换例应用"),2)
             p=expect("起点诊断")
             assert p["steps"][0]["ready"] and p["steps"][1]["id"]==p["next"]["skill"]
             assert select("both")["next"]["question_id"]=="path.math.ten.check"
@@ -189,11 +189,27 @@ def main():
                 submit(math,1 if answer==0 else 0)
                 assert expect("错题回忆")["next"]["question_id"]==mid
                 eid=eng["items"][0]["id"]
-                req(base,"/api/rate",dict(attempt_id=eng["attempt_id"],question_id=eid,version=1,rating=3))
-                with app.db_open(users.paths[db]) as c:
-                    c.execute("UPDATE review_card SET due_at=0 WHERE question_id=?",(eid,))
-                assert expect("到期回忆")["next"]["question_id"]==eid
-                submit(start("到期回忆"),1)
+                rating=dict(attempt_id=eng["attempt_id"],question_id=eid,version=1,rating=3)
+                due=req(base,"/api/rate",rating)["due_at"]
+                # Advance to the real FSRS deadline without rewriting cards or review events.
+                with (patch.object(app,"time") as clock,
+                      patch.object(app.learning,"time",clock),
+                      patch.object(app.retention,"time",clock)):
+                    clock.time.return_value=due-1
+                    clock.time_ns.side_effect=lambda:clock.time()*10**9
+                    assert expect("错题回忆")["next"]["question_id"]==mid
+                    old=repeat(app.public_question(eng["items"][0]))
+                    saved=dict(attempt_id=old["attempt_id"],revision=0,position=0,answers={eid:2})
+                    req(base,"/api/draft/save",saved)
+
+                    clock.time.return_value=due
+                    assert expect("到期回忆")["next"]["question_id"]==eid
+                    paper=start("到期回忆")
+                    assert paper["attempt_id"]!=old["attempt_id"] and not paper.get("answers")
+                    assert start("到期回忆")["attempt_id"]==paper["attempt_id"]
+                    assert submit(paper,2)["reviews"][0]["status"]=="correct"
+                    original_draft=req(base,"/api/draft/open",{"attempt_id":old["attempt_id"]})
+                    assert original_draft["answers"]==saved["answers"]
                 submit(start("错题回忆"),answer)
                 assert expect("换例应用")["next"]["question_id"]=="path.math.ten.apply"
             # Same timestamp in legacy data gives no ordering, hence no implied progress.

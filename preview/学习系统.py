@@ -427,9 +427,10 @@ def start_recommended(c,p):
             p!={"goal":path["goal"],**{k:step[k] for k in ("question_id","version","action")}}):
         raise DraftConflict("学习建议已变，请刷新后再试。")
     q=next(q for q in qs if q["id"]==step["question_id"])
+    # A draft opened before this review was due cannot count as delayed recall.
     old=c.execute("""SELECT d.attempt_id FROM practice_draft d JOIN attempt a ON d.attempt_id=a.id
                      WHERE a.snapshot=? AND a.result IS NULL AND a.deadline IS NULL AND a.mode!='exam'
-                     ORDER BY d.updated_ns DESC LIMIT 1""",(j([q]),)).fetchone()
+                     AND a.started>=? ORDER BY d.updated_ns DESC LIMIT 1""",(j([q]),step["due_at"] or 0)).fetchone()
     if old:return draft(c,"open",{"attempt_id":old[0]})
     mode="practice" if step["action"] in ("起点诊断","换例应用") else "adaptive"
     return create_attempt(c,mode,q["course"],[q],now())
