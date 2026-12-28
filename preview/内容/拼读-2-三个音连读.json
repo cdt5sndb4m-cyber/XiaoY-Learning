@@ -1,0 +1,18 @@
+[
+  {
+    "type": "single",
+    "prompt": "图上只有一块门垫。给图配上英文标签和连起来的读音，哪一对合适？",
+    "options": ["mat  /mæt/", "mat  /mæ/", "sat  /sæt/"],
+    "answer": 0,
+    "points": 1,
+    "explanation": "垫子是 mat。先闭唇发 /m/，再张嘴接 /æ/，用 /t/ 收住。/mæ/ 少了最后一格。sat 是坐下了，对应人的动作。"
+  },
+  {
+    "type": "single",
+    "prompt": "新名牌上写着 Sam，首字母 S 是大写。先遮住选项，按顺序写出三个音并连读，再选对应的读音。",
+    "options": ["/sæt/", "/sæm/", "/mæs/", "/esæm/"],
+    "answer": 1,
+    "points": 1,
+    "explanation": "S 和 s 用同一张卡。先送气 /s/，接 /æ/，最后闭唇 /m/，合成 /sæm/。/sæt/ 把末尾换成了 t，/mæs/ 把首尾颠倒了，/esæm/ 把字母名带进了词里。"
+  }
+]
