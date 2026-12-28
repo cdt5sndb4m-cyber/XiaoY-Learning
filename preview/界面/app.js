@@ -42,6 +42,9 @@ function renderToday(d){
  Paths.render(d);
  Guide.home(d,Today.render(d));
 }
+function scoreLabel(r,unit=""){
+ return r.pending>0&&r.graded_points===0?"尚未评分":"已评分 "+r.score+" / "+r.graded_points+unit;
+}
 function renderDashboard(d){
  renderToday(d);$("questionCount").textContent=d.questions;$("attemptCount").textContent=d.attempt_count;$("pendingCount").textContent=d.pending;$("wrongCount").textContent=d.wrong;
  const chosen=$("course").value, chosenChapter=$("chapter").value; $("course").replaceChildren(new Option("全部","全部"));$("courses").replaceChildren();courseMap=new Map(d.courses.map(c=>[c.name,c.chapters]));
@@ -51,7 +54,7 @@ function renderDashboard(d){
  $("history").replaceChildren();
  if(!d.history.length)$("history").append(node("p","还没有已交卷记录。首次摸底不代表全部能力。","muted"));
  showLearningProgress(d.learning);
- d.history.forEach(h=>{const b=node("button",undefined,"history-item");b.type="button";b.append(node("strong",h.course+" · "+names[h.mode]),node("span",format(h.submitted)),node("span","已评分 "+h.score+" / "+h.graded_points+" · 总分 "+h.max_points+(h.pending?" · 待批 "+h.pending:"")));b.addEventListener("click",async()=>{try{showResult(await api("/api/results/"+encodeURIComponent(h.attempt_id)))}catch(e){note(e.message,true)}});$("history").append(b)});
+ d.history.forEach(h=>{const b=node("button",undefined,"history-item");b.type="button";b.append(node("strong",h.course+" · "+names[h.mode]),node("span",format(h.submitted)),node("span",scoreLabel(h)+" · 总分 "+h.max_points+(h.pending?" · 待批 "+h.pending:"")));b.addEventListener("click",async()=>{try{showResult(await api("/api/results/"+encodeURIComponent(h.attempt_id)))}catch(e){note(e.message,true)}});$("history").append(b)});
 }
 function updateChapter(selected=""){
  const s=$("chapter");s.replaceChildren(new Option("全部章节",""));
@@ -168,7 +171,7 @@ async function submit(automatic=false){
 function display(v,q){if(v===null||v===undefined)return "未答";if(q.type==="boolean")return v?"正确":"错误";if(q.type==="single")return q.options[v]??"无效";if(q.type==="multiple")return v.map(i=>q.options[i]).join("、")||"未答";return String(v)}
 function showResult(r,waiting=false){
  $("back").textContent=currentPanel==="records"?"返回学习记录":currentPanel==="data"?"返回资料":"返回首页";
- const panel=$("report");panel.replaceChildren(node("h3","已评分 "+r.score+" / "+r.graded_points+" 分（试卷总分 "+r.max_points+"）"),node("p",r.pending?"有 "+r.pending+" 道简答题待批改，暂不计算最终总分。":"本次评分已完成。","muted"));
+ const panel=$("report");panel.replaceChildren(node("h3",scoreLabel(r," 分")+"（试卷总分 "+r.max_points+"）"),node("p",r.pending?"有 "+r.pending+" 道简答题待批改，暂不计算最终总分。批改后可在「学习记录」的「最近已提交」中打开答卷，查看得分和评语。":"本次评分已完成。","muted"));
  Visual.feedback(panel,r);
  const current=Daily.comparison(panel,r);
  const beforeTransfer=Guide.report(panel,r);

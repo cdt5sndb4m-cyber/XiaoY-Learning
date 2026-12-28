@@ -53,6 +53,26 @@ function el(tag,txt){
  return {tag,txt,hidden:true,children:[],events:{},append(...items){this.children.push(...items)},
  replaceChildren(...items){this.children=items},addEventListener(event,f){this.events[event]=f},reportValidity(){return true}};
 }
+// Both learner summaries must distinguish an ungraded paper from a real zero.
+{
+ const elements={},get=id=>elements[id]??=el(id);
+ const c=vm.createContext({location:{protocol:"file:"},Option:function(){},window:{scrollTo(){}},
+   document:{getElementById:get,createElement:el,querySelectorAll:()=>[]},
+   Visual:{feedback(){}},Daily:{comparison(){}},Guide:{report(){}},Confidence:{result(){}},
+   Retention:{outcome(){}},Insights:{applicationReport(){}},Today:{finish(){}},Paths:{report(){}}});
+ vm.runInContext(fs.readFileSync(process.argv[3],"utf8"),c);
+ c.renderToday=()=>{};
+ for(const id of ["course","chapter"])get(id).options=[];
+ for(const [score,graded_points,pending,label] of [
+   [0,0,2,"尚未评分"],[0,5,1,"已评分 0 / 5"],[3,5,1,"已评分 3 / 5"],[0,10,0,"已评分 0 / 10"],[8,10,0,"已评分 8 / 10"]]){
+   const r={course:"项目验收",mode:"exam",submitted:1,items:[],score,graded_points,pending,max_points:10};
+   c.renderDashboard({courses:[],history:[r]});
+   c.showResult(r);
+   assert.strictEqual(get("history").children[0].children[2].textContent,label+" · 总分 10"+(pending?" · 待批 "+pending:""));
+   assert.strictEqual(get("report").children[0].textContent,label+(graded_points?" 分":"")+"（试卷总分 10）");
+   assert.strictEqual(get("report").children[1].textContent.includes("最近已提交"),pending>0);
+ }
+}
 async function run(role){
  const calls=[],elements={},get=id=>elements[id]??=el(id);
  const c=vm.createContext({$:get,node:el,currentAccount:null,lanMode:false,Studio:{mount(){}},Daily:{connection(){},async backups(){}},Option:function(){},confirm:()=>true,
@@ -83,7 +103,7 @@ Promise.all(["super","teacher","content","learner"].map(run)).catch(e=>{console.
 """
  logic.write_text(roles,encoding="utf-8")
  check.write_text(role_check,encoding="utf-8")
- subprocess.run(["node",str(check),str(logic)],check=True)
+ subprocess.run(["node",str(check),str(logic),str(stage/"app.js")],check=True)
  s=app.make_server(d/"tmp.sqlite3",0);t=threading.Thread(target=s.serve_forever,daemon=True);t.start()
  test_auth.bind(s,d/"tmp.sqlite3")
  def req(path,payload=None):
