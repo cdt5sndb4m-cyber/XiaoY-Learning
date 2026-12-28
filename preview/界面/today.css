@@ -1,0 +1,69 @@
+#todayHero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(230px,1fr);align-items:center;gap:24px;min-height:220px;padding:26px 30px;margin-bottom:0}
+#todayHero::after{inset:0;border-radius:0;width:auto;height:auto;background:repeating-radial-gradient(circle at 79% 10%,transparent 0 26px,#9ef4d312 27px 28px,transparent 29px 30px)}
+#todayHero .nextStudy{min-width:0}
+#todayHero .learnCycle{min-width:0;max-width:none;margin:0;line-height:1.7}
+#todayHero .learnCycle small{font-weight:700;letter-spacing:1px}
+#todayHero .learnCycle p{font-size:16px;margin-top:8px}
+#todayHero[data-task=paused]{background:linear-gradient(120deg,#1d4c51,#2e7063)}
+#taskTitle{outline:none;margin:10px 0}
+#todayHero #taskHint{margin-bottom:12px}
+#todayHero .actions{margin-top:16px}
+#todayHero button{min-height:44px}
+#dayStrip,#dayFinish,.tdLine,.tdTools,.todayBottom{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tdTools{justify-content:flex-start;gap:8px}
+#dayStrip{padding:16px 6px}
+#dayStrip .tdCopy{gap:3px}
+#dayStrip .tdWin{margin-top:3px;padding:7px 12px;text-align:left;justify-self:start;min-height:40px;background:#dcf4e8;border:1px solid #a1d9c6;color:#11574a}
+.tdCopy,.tdForm{display:grid;gap:6px;min-width:0}
+.tdCopy small,#todayCoach p,#dayDialog small,#taskList small{color:#50677b;font-size:14px;line-height:1.55}
+#dayStrip button,.todayPair button,#dayFinish button,#dayDialog button,#taskList button,.todayBottom button{padding:9px 15px;min-height:42px;font-size:15px}
+#dayStrip .tdEnd,#dayFinish .tdEnd,.todayPair .tdAsk{background:#e4f2ee;color:#10564f;border-color:#b6dcd3}
+.todayPair{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+#taskList,.todayPair>section,#todayDetails,#todayStats,.tdNotes,#dayFinish{background:#fff;border:1px solid #d5e2e9;border-radius:16px;box-shadow:0 3px 10px #15345005;padding:20px;min-width:0}
+.todayPair>section{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.todayPair h3,.tdLine h3,#dayDialog h2{line-height:1.4;font-size:20px;margin:0}
+.todayPair p,#dayDialog p{margin:0}
+.todayPair>section>small{font-size:14px;color:#14685d;font-weight:700}
+.todayPair .tdTools{margin-top:auto}
+#todayDetails,#todayStats,.tdNotes{margin-top:14px;padding:0 17px}
+#todayDetails>summary,#todayStats>summary,.tdNotes>summary{padding:14px 0;color:#264862;font-weight:650;cursor:pointer;font-size:15px}
+#todayDetails>.guideDesk{box-shadow:none;margin-block:0 15px}
+.todayBottom{justify-content:flex-start;margin-top:14px}
+.todayBottom .focusPanel{margin:0}
+.todayBottom .focusPanel[open]{width:100%}
+#todayStats{margin-top:10px}
+#dayFinish{background:#f1f8f6;margin-top:15px}
+#taskList{margin-top:12px}
+#taskList .tdOption{display:flex;align-items:center;justify-content:space-between;background:#f8fbfd;color:#183955;border:1px solid #d2e0eb;border-radius:12px;margin:10px 0;gap:12px;width:100%;text-align:left;padding:12px 15px;font-weight:400;overflow-wrap:anywhere}
+#taskList .tdOption:hover,#taskList .tdOption[aria-pressed=true]{background:#edf8f4;border-color:#478e80}
+#taskList .tdPick{color:#11695f;flex-shrink:0;font-weight:650}
+#taskList .tdCopy{gap:3px}
+.tdOption strong{font-size:17px}
+#dayDialog{border:0;box-shadow:0 24px 90px #11345145;max-height:93dvh;overflow:auto;width:min(560px,95vw);color:var(--ink);margin:auto;border-radius:18px;padding:0}
+#dayDialog::backdrop{background:#112e46a8;backdrop-filter:blur(4px)}
+#dayDialog .tdLine{padding:16px 22px;background:#eaf6f2}
+.tdForm{padding:18px 22px;gap:12px}
+.tdForm label{margin:0;font-weight:650}
+.tdForm textarea{width:100%;max-width:100%;resize:vertical;padding:11px 13px;border-radius:10px;font:inherit;border:1px solid #aec8d6;line-height:1.5;color:var(--ink)}
+.tdNotice{color:#81441f}
+.tdNotice:empty{display:none}
+.tdNotes button{margin:0 6px 12px 0}
+@media(max-width:960px){
+ #todayHero{padding:20px;gap:15px;grid-template-columns:minmax(0,1fr)}
+ #todayHero .learnCycle{padding:12px 14px}
+ #todayHero .learnCycle p{font-size:15px;margin-top:3px}
+}
+@media(max-width:740px){
+ .todayPair{grid-template-columns:minmax(0,1fr);gap:12px}
+ .todayPair>section,#taskList,#dayFinish,.tdForm{padding:15px}
+ #todayHero .actions{gap:7px;margin-top:12px}
+ #todayHero button{flex:auto;padding:10px 11px;font-size:15px}
+ #todayHero{padding:16px 18px;min-height:0}
+ #todayHero #taskHint{margin-bottom:7px;font-size:15px}
+ #taskTitle{margin:7px 0}
+ #dayStrip{padding:12px 2px}
+ #taskList .tdOption{padding:10px;gap:6px}
+ #todayDetails,#todayStats{padding:0 11px}
+ #todayDetails>.guideDesk{padding:13px}
+ #dayDialog .tdLine{padding:14px}
+}

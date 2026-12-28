@@ -1,0 +1,34 @@
+# Public preview materials only
+!/动手实验.json
+!/图解情境.json
+!/图解索引.json
+!/图解追问.json
+!/实验口述.json
+!/指导建议示例.json
+!/路径依据.json
+!/小小Y图解体验.html
+!/界面/index.html
+
+# Only the public examples under 内容 are tracked.
+/内容/*
+!/内容/课程目录.json
+!/内容/学习路径.json
+!/内容/示例题库.json
+!/内容/AI素养与高效交互_课程.md
+!/内容/AI素养与高效交互_入门题库.json
+!/内容/eng.md
+!/内容/eng.json
+!/内容/math.md
+!/内容/math.json
+!/内容/ai.md
+!/内容/ai.json
+!/内容/work.md
+!/内容/work.json
+!/内容/tile.txt
+!/内容/bank.json
+!/内容/举一反三补充题.json
+!/内容/再讲验证补充题.json
+!/内容/隔天换题补充题.json
+
+/候选数据/
+/.ui-*/

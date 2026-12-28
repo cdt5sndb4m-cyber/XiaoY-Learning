@@ -1,0 +1,453 @@
+{
+  "schema_version": 1,
+  "type": "questions",
+  "batch_id": "xiaoy-retell-transfer-v1",
+  "records": [
+    {
+      "id": "yxverify.case",
+      "version": 1,
+      "course": "基础英语",
+      "chapter": "认识字母",
+      "skill": "大小写",
+      "prompt": "两块印章上的字母分别是 b 和 d。大写印章要按原顺序排，应该怎么排？",
+      "options": [
+        "D、B",
+        "B、D",
+        "B、P"
+      ],
+      "answer": 1,
+      "explanation": "b 对应 B，d 对应 D。字母的顺序也要保持不变。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 10,
+      "source": "小小Y原创 · 再讲后验证 · 大小写",
+      "prerequisites": []
+    },
+    {
+      "id": "yxverify.order",
+      "version": 1,
+      "course": "基础英语",
+      "chapter": "认识字母",
+      "skill": "字母顺序",
+      "prompt": "号码牌按英文字母顺序连续摆放。把中间的 K 拿走，紧挨它的左右两张依次是什么？",
+      "options": [
+        "J 和 L",
+        "I 和 J",
+        "L 和 M"
+      ],
+      "answer": 0,
+      "explanation": "顺序是 J、K、L，所以 K 左边是 J，右边是 L。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 10,
+      "source": "小小Y原创 · 再讲后验证 · 字母顺序",
+      "prerequisites": []
+    },
+    {
+      "id": "yxverify.hello",
+      "version": 1,
+      "course": "基础英语",
+      "chapter": "简单词义",
+      "skill": "常用词",
+      "prompt": "接到朋友的电话时，哪些英文短句可以用来向朋友问好？",
+      "options": [
+        "Goodbye!",
+        "Hi, Jo!",
+        "See you!",
+        "Hello, Sam!"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explanation": "Hi 和 Hello 用于打招呼，Goodbye 和 See you 常用于道别。",
+      "rubric": "",
+      "type": "multiple",
+      "difficulty": "基础",
+      "points": 10,
+      "source": "小小Y原创 · 再讲后验证 · 常用词",
+      "prerequisites": []
+    },
+    {
+      "id": "yxverify.minus",
+      "version": 1,
+      "course": "基础数学",
+      "chapter": "加与减",
+      "skill": "减法",
+      "prompt": "原有 16 张车票，发完一批后还剩 7 张。已经发了多少张？",
+      "options": [
+        "7 张",
+        "23 张",
+        "9 张"
+      ],
+      "answer": 2,
+      "explanation": "要找发出去的部分，从原有的 16 张里减去剩下的 7 张，得到 9 张。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 10,
+      "source": "小小Y原创 · 再讲后验证 · 减法",
+      "prerequisites": []
+    },
+    {
+      "id": "yxverify.compare",
+      "version": 1,
+      "course": "基础数学",
+      "chapter": "数字大小",
+      "skill": "比较大小",
+      "prompt": "三名同学用秒表记录跑完同一段路的时间。谁用时最短？",
+      "options": [
+        "小荷 23 秒",
+        "小远 19 秒",
+        "小竹 21 秒"
+      ],
+      "answer": 1,
+      "explanation": "同一段路用时最短，就比较秒数并选最小的。19 小于 21，也小于 23。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 10,
+      "source": "小小Y原创 · 再讲后验证 · 比较大小",
+      "prerequisites": []
+    },
+    {
+      "id": "yxverify.plus",
+      "version": 1,
+      "course": "基础数学",
+      "chapter": "加与减",
+      "skill": "加法",
+      "prompt": "小文送出 6 枚贴纸后，还剩 9 枚。原来有多少枚？",
+      "options": [
+        "15 枚",
+        "3 枚",
+        "9 枚"
+      ],
+      "answer": 0,
+      "explanation": "原来的贴纸由送出的和剩下的两部分组成，所以要把 6 和 9 相加。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 10,
+      "source": "小小Y原创 · 再讲后验证 · 加法",
+      "prerequisites": []
+    },
+    {
+      "id": "yxverify.explain",
+      "version": 1,
+      "course": "逻辑与表达",
+      "chapter": "学习方法",
+      "skill": "解释思路",
+      "prompt": "同桌背下了计算步骤，却不知道为什么要这样算。请设计一个能帮他检查理解的小例子，说明你会如何判断他听懂了。",
+      "options": [],
+      "answer": null,
+      "explanation": "可以换掉一个已知条件，让同桌先猜结果怎么变，再说明哪个步骤要改、为什么改。",
+      "rubric": "例子有可变化的具体条件 3 分，说明检查理解的做法 3 分，能从同桌的回答中指出可核对的依据 4 分。",
+      "type": "short",
+      "difficulty": "基础",
+      "points": 10,
+      "source": "小小Y原创 · 再讲后验证 · 解释思路",
+      "prerequisites": []
+    },
+    {
+      "id": "yxverify.classify",
+      "version": 1,
+      "course": "逻辑与表达",
+      "chapter": "分类",
+      "skill": "找不同",
+      "prompt": "按“封闭图形的边是否全是直线段”分类，哪一个和另外三个不同？",
+      "options": [
+        "三角形",
+        "长方形",
+        "圆形",
+        "正方形"
+      ],
+      "answer": 2,
+      "explanation": "圆的边界是曲线，其余三个图形的边都是直线段。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 10,
+      "source": "小小Y原创 · 再讲后验证 · 找不同",
+      "prerequisites": []
+    },
+    {
+      "id": "yxverify.retrieve",
+      "version": 1,
+      "course": "学习方法",
+      "chapter": "记忆与复习",
+      "skill": "主动回忆",
+      "prompt": "讲义合上后，哪些做法能让你检查自己还记得什么？",
+      "options": [
+        "先写出三条要点，再翻书核对",
+        "把答案放在旁边逐句照抄",
+        "对着空白纸重画流程图",
+        "播放讲解并逐字跟读"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explanation": "自己列要点和重画流程都需要先回想内容。照抄和跟读时内容已经给出。",
+      "rubric": "",
+      "type": "multiple",
+      "difficulty": "基础",
+      "points": 10,
+      "source": "小小Y原创 · 再讲后验证 · 主动回忆",
+      "prerequisites": []
+    },
+    {
+      "id": "yxverify.reflect",
+      "version": 1,
+      "course": "学习方法",
+      "chapter": "专注",
+      "skill": "学习复盘",
+      "prompt": "你能跟着示范折好纸盒，但收起示范后总在第三步停住。用两三句话写下下一次怎样练、怎样确认自己能独立完成。",
+      "options": [],
+      "answer": null,
+      "explanation": "先单练第三步，再收起示范从头折一次，检查能否不停顿地完成第三步并把盒子合上。",
+      "rubric": "指出第三步的困难 3 分，提出针对性练法 3 分，明确如何在没有示范时检验结果 4 分。",
+      "type": "short",
+      "difficulty": "基础",
+      "points": 10,
+      "source": "小小Y原创 · 再讲后验证 · 学习复盘",
+      "prerequisites": []
+    },
+    {
+      "id": "yxverify.quality",
+      "version": 1,
+      "course": "数据分析入门",
+      "chapter": "数据与结论",
+      "skill": "数据质量",
+      "prompt": "同一张步行记录表里，一人填“2 千米”，另一人填“850 米”。计算两人走过的总路程前，最先要处理什么？",
+      "options": [
+        "直接把两个数字相加",
+        "核对单位并换成同一单位",
+        "去掉较小的数字"
+      ],
+      "answer": 1,
+      "explanation": "单位不同不能直接相加。2 千米等于 2000 米，统一成米后总计 2850 米。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 10,
+      "source": "小小Y原创 · 再讲后验证 · 数据质量",
+      "prerequisites": []
+    },
+    {
+      "id": "yxverify.mean",
+      "version": 1,
+      "course": "数据分析入门",
+      "chapter": "统计描述",
+      "skill": "平均值",
+      "prompt": "四次投篮练习平均每次投中 6 球。前三次分别中了 5、8、4 球。第四次中了几球？",
+      "options": [
+        "6 球",
+        "8 球",
+        "7 球"
+      ],
+      "answer": 2,
+      "explanation": "四次一共投中 24 球。前三次共 17 球，所以最后一次为 7 球。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 10,
+      "source": "小小Y原创 · 再讲后验证 · 平均值",
+      "prerequisites": []
+    },
+    {
+      "id": "yxverify.speaker",
+      "version": 1,
+      "course": "英语起步 · 读懂两个人的自我介绍",
+      "chapter": "第 1 天 · I 和 you 的指代",
+      "skill": "I 和 you 的指代",
+      "prompt": "小宁正在给小乐留语音，小宁说“I can help you.”，这里的 I 和 you 分别指谁？",
+      "options": [
+        "小宁和小乐",
+        "小乐和小宁",
+        "都指小宁"
+      ],
+      "answer": 0,
+      "explanation": "I 指发语音的小宁，you 指小宁说话的对象小乐。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 1,
+      "source": "小小Y原创 · 再讲后验证 · I 和 you 的指代",
+      "prerequisites": []
+    },
+    {
+      "id": "yxverify.pair",
+      "version": 1,
+      "course": "英语起步 · 读懂两个人的自我介绍",
+      "chapter": "第 2 天 · I am 与 You are 的搭配",
+      "skill": "I am 与 You are 的搭配",
+      "prompt": "在两张空白名签上分别补全 I ___ Mo. 和 You ___ Li.，应该依次填什么？",
+      "options": [
+        "are、am",
+        "am、am",
+        "am、are"
+      ],
+      "answer": 2,
+      "explanation": "第一句主语是 I，搭配 am。第二句主语是 You，搭配 are。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 1,
+      "source": "小小Y原创 · 再讲后验证 · I am 与 You are 的搭配",
+      "prerequisites": []
+    },
+    {
+      "id": "yxverify.dialog",
+      "version": 1,
+      "course": "英语起步 · 读懂两个人的自我介绍",
+      "chapter": "第 4 天 · 换人后的短句含义",
+      "skill": "换人后的短句含义",
+      "prompt": "小可对小乐说“You are Le.”，小乐回应“I am Le.”。两句话里的 You 和 I 分别指谁？",
+      "options": [
+        "小可、小乐",
+        "小乐、小乐",
+        "小乐、小可"
+      ],
+      "answer": 1,
+      "explanation": "第一句的听者是小乐，第二句说话的也是小乐。说话人换了，两个代词恰好指同一个人。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 1,
+      "source": "小小Y原创 · 再讲后验证 · 换人后的短句含义",
+      "prerequisites": []
+    },
+    {
+      "id": "yxverify.bundle",
+      "version": 1,
+      "course": "数学起步 · 从十个一到跨过十",
+      "chapter": "第 1 天 · 十个一和一个十",
+      "skill": "十个一和一个十",
+      "prompt": "一筒正好装 10 支画笔。桌上有 2 筒没拆的和 3 支散的，共有多少支？",
+      "options": [
+        "5 支",
+        "32 支",
+        "23 支"
+      ],
+      "answer": 2,
+      "explanation": "两筒代表两个十，共 20 支，再加散放的 3 支。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 1,
+      "source": "小小Y原创 · 再讲后验证 · 十个一和一个十",
+      "prerequisites": []
+    },
+    {
+      "id": "yxverify.fill",
+      "version": 1,
+      "course": "数学起步 · 从十个一到跨过十",
+      "chapter": "第 2 天 · 补到十",
+      "skill": "补到十",
+      "prompt": "拼图一排要 10 块。再放进 3 块就满了，现在这排已有多少块？",
+      "options": [
+        "7 块",
+        "3 块",
+        "13 块"
+      ],
+      "answer": 0,
+      "explanation": "已有的和缺少的合起来是 10 块。7 加 3 正好是 10。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 1,
+      "source": "小小Y原创 · 再讲后验证 · 补到十",
+      "prerequisites": []
+    },
+    {
+      "id": "yxverify.bridge",
+      "version": 1,
+      "course": "数学起步 · 从十个一到跨过十",
+      "chapter": "第 4 天 · 凑十加法",
+      "skill": "凑十加法",
+      "prompt": "左边有 8 颗珠子，右边有 7 颗。只移动右边的珠子给左边凑十，移动后两边应分别有多少颗？",
+      "options": [
+        "10 和 7",
+        "10 和 5",
+        "10 和 6"
+      ],
+      "answer": 1,
+      "explanation": "左边缺 2 颗，右边要取走 2 颗，所以还剩 5 颗。移动前后总数都是 15。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 1,
+      "source": "小小Y原创 · 再讲后验证 · 凑十加法",
+      "prerequisites": []
+    },
+    {
+      "id": "yxverify.handoff",
+      "version": 1,
+      "course": "专业通用 · 做一次可核对的交接",
+      "chapter": "第 5 天 · 交接动作与验收条件",
+      "skill": "交接动作与验收条件",
+      "prompt": "把“把照片收好”改成可核对的交接要求。哪条同时说明了负责人、截止时间和交付结果？",
+      "options": [
+        "请小舟尽快整理一下照片。",
+        "明天中午前大家看一看照片。",
+        "小舟今天 17 点前把 8 张照片按编号放进共享相册，并发来相册链接。"
+      ],
+      "answer": 2,
+      "explanation": "第三条明确了谁来做、何时完成、交付哪些内容和如何查看。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 1,
+      "source": "小小Y原创 · 再讲后验证 · 交接动作与验收条件",
+      "prerequisites": []
+    },
+    {
+      "id": "yxverify.summary",
+      "version": 1,
+      "course": "AI 素养 · 核对一段自动摘要",
+      "chapter": "第 5 天 · 摘要与原文的对应",
+      "skill": "摘要与原文的对应",
+      "prompt": "原文写“第一周共收到 12 张报名表，其中 9 张已核对”。下面哪些说法有直接依据？",
+      "options": [
+        "还有 3 张没有核对",
+        "12 人全部通过了审核",
+        "第一周收到的表中已有 9 张完成核对",
+        "下周一定能收满 20 张"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explanation": "从收到的 12 张中扣除已核对的 9 张，还剩 3 张。核对不代表审核通过，也不能据此预测下周。",
+      "rubric": "",
+      "type": "multiple",
+      "difficulty": "基础",
+      "points": 1,
+      "source": "小小Y原创 · 再讲后验证 · 摘要与原文的对应",
+      "prerequisites": []
+    },
+    {
+      "id": "yxverify.tile",
+      "version": 1,
+      "course": "方格实验",
+      "chapter": "数格",
+      "skill": "整格数",
+      "prompt": "墨水落在四个方格上。甲、乙都只露出一个小角，丙被完全涂满，丁涂了一半。按整格计数，应该计入哪些格？",
+      "options": [
+        "只有丙",
+        "甲、乙和丙",
+        "甲、乙、丙和丁"
+      ],
+      "answer": 0,
+      "explanation": "逐格检查，甲、乙、丁都有未被涂到的部分。只有丙整格被涂满。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 1,
+      "source": "小小Y原创 · 再讲后验证 · 整格数",
+      "prerequisites": []
+    }
+  ]
+}

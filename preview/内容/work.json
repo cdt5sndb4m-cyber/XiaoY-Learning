@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "batch_id": "path.work.week1.1",
+  "type": "questions",
+  "records": [
+    {
+      "id": "path.work.handoff.check",
+      "version": 1,
+      "course": "专业通用 · 做一次可核对的交接",
+      "chapter": "第 5 天 · 交接动作与验收条件",
+      "skill": "交接动作与验收条件",
+      "difficulty": "入门",
+      "type": "single",
+      "points": 1,
+      "prerequisites": [],
+      "prompt": "按这次练习约定，哪一条能直接交给同事执行并核对？",
+      "options": [
+        "下午尽快把表格弄好，完成后告诉我。",
+        "今天 15 点前小陈核对两张清单，把差异表交给小许。",
+        "小陈周五前帮忙跟进清单。"
+      ],
+      "answer": 1,
+      "explanation": "第二条写全了接手人、核对动作、明确期限和可检查的差异表。第三条里的“跟进”很难验收。",
+      "source": "原创 · work.md v1 L7 · 起点诊断"
+    },
+    {
+      "id": "path.work.handoff.apply",
+      "version": 1,
+      "course": "专业通用 · 做一次可核对的交接",
+      "chapter": "第 5 天 · 交接动作与验收条件",
+      "skill": "交接动作与验收条件",
+      "difficulty": "入门",
+      "type": "short",
+      "points": 2,
+      "prerequisites": [],
+      "prompt": "把“明天准备好会议资料”改写成一句能执行和核对的话。自拟人名、时间和交付物。",
+      "rubric": "2 分。写明接手人和对会议资料做的具体动作得 1 分。写明明确截止时间和可核对的交付物得 1 分。允许合理等效表达。示例：明天 9 点前小陈打印两份议程，把两份纸本交给主持人。",
+      "explanation": "分两处核对，先找接手人和动作，再找具体截止时间和可查的结果。此题需人工批改。",
+      "source": "原创 · work.md v1 L7 · 换例应用"
+    }
+  ]
+}

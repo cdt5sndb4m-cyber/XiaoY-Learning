@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "batch_id": "path.ai.week1.1",
+  "type": "questions",
+  "records": [
+    {
+      "id": "path.ai.verify.check",
+      "version": 1,
+      "course": "AI 素养 · 核对一段自动摘要",
+      "chapter": "第 5 天 · 摘要与原文的对应",
+      "skill": "摘要与原文的对应",
+      "difficulty": "入门",
+      "type": "single",
+      "points": 1,
+      "prerequisites": [],
+      "prompt": "原文只有“周二拟联系三家店”。自动摘要写“三家店都已回复”。怎么修改才有依据？",
+      "options": [
+        "周二计划联系三家店。",
+        "周二已联系三家店。",
+        "三家店均已确认。"
+      ],
+      "answer": 0,
+      "explanation": "“拟”是计划。原句没有说联系已完成，更没有回复或确认的记录。",
+      "source": "原创 · ai.md v1 L7 · 起点诊断"
+    },
+    {
+      "id": "path.ai.verify.apply",
+      "version": 1,
+      "course": "AI 素养 · 核对一段自动摘要",
+      "chapter": "第 5 天 · 摘要与原文的对应",
+      "skill": "摘要与原文的对应",
+      "difficulty": "入门",
+      "type": "single",
+      "points": 1,
+      "prerequisites": [],
+      "prompt": "原文说“抽查的五份表中有一份漏填日期”。哪句可以直接放入简报？",
+      "options": [
+        "全部表格中只有一份漏填日期。",
+        "漏填一定是录入员疏忽。",
+        "这次抽查的五份表里，一份缺日期。"
+      ],
+      "answer": 2,
+      "explanation": "保留抽查范围和实际发现。对全部表格的推断需要更多资料，原因也需要另查。",
+      "source": "原创 · ai.md v1 L7 · 换例应用"
+    }
+  ]
+}

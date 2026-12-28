@@ -1,0 +1,120 @@
+#visualDialog{width:min(795px,96vw);max-width:96vw;max-height:94dvh;margin:auto;padding:0;overflow:auto;color:#153650;background:white;box-shadow:0 26px 85px #0d294455;border:none;border-radius:20px;overflow-wrap:anywhere}
+#visualDialog::backdrop{background:#0e2b44ac;backdrop-filter:blur(5px)}
+.vzHead,.vzNav,.vzTools,.vzLabel,.vzPreview,.vzFeedback{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vzHead{padding:14px 24px;background:#eff8f5;position:sticky;top:0;z-index:2;border-bottom:1px solid #d4e8e2}
+#visualDialog h2,#visualDialog h3,#visualDialog p{margin:0;line-height:1.5}
+#visualDialog h2{font-size:20px}
+#visualDialog h3{font-size:25px;outline:none}
+#visualDialog small,.vzPreview p,.todayPair .tdTools small{font-size:14px;line-height:1.55;color:#4e6779}
+#visualDialog button,.vzFeedback button,.vzLink{min-height:43px;padding:9px 17px;font-size:15px}
+.vzNav{padding:15px 24px 0}
+#vzPick{width:min(68%,430px);min-width:0;padding:8px 12px;font-size:16px;border-radius:10px;border:1px solid #a6c7ce;background:#fff;color:#193f59;font-weight:600}
+.vzBody{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;min-width:0;padding:17px 24px 23px}
+.vzSteps{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr));font-size:14px;font-weight:650;color:#627384}
+.vzSteps span{padding:0 3px 8px;border-bottom:3px solid #dce6ec}
+.vzSteps [aria-current]{border-color:#198778;color:#106457}
+#visualDialog .vzCue{font-size:17px;margin-top:-7px}
+.vzDiagram{display:grid;grid-template-columns:minmax(0,1fr);gap:15px}
+.vzArt{display:flex;align-items:center;justify-content:center;gap:22px;min-height:130px;padding:18px 15px;color:#173f58;background:radial-gradient(#b2cfd955 1px,transparent 1px) 0 0/16px 16px,#f2f7fa;border:1px solid #d4e3ec;border-radius:14px}
+.vzStage{display:grid;justify-items:center;gap:12px;flex:1;min-width:0}
+.vzStage strong{font-size:20px;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.vzPieces{display:flex;align-items:center;gap:9px;min-height:65px}
+.vzArrow{font-size:29px;color:#217266}
+.vzTray{display:grid;grid-template-columns:repeat(5,auto);gap:4px;align-items:center;padding:8px;background:#fff;box-shadow:0 2px 6px #1b485414;border:1px solid #c1d8e0;border-radius:10px;width:fit-content}
+.vzTray i{display:block;width:clamp(13px,2.45vw,20px);aspect-ratio:1;border-radius:50%;background:#16796e;border:1px solid #10685e;box-shadow:inset 0 -3px 0 #092b3830}
+.vzTray i.gold{background:#f5b851;border-color:#c88822}
+.vzTray i.empty{background:#f3f8f9;border:1.5px dashed #8daeb6;box-shadow:none}
+.vzMinus i.gold{background:linear-gradient(135deg,#ffe5b9 45%,#894b19 46% 54%,#ffe5b9 55%)}
+.vzBars{display:flex;align-items:end;gap:7px;border-bottom:2px solid #547780;padding:0 6px}
+.vzBars b{width:33px;text-align:center;background:#218177;color:#fff;border-radius:7px 7px 0 0}
+.vzBars:last-child b{background:#e8ae45;color:#47371b}
+.vzPerson{display:flex;align-items:center;gap:14px;font-size:23px}
+.vzPerson b{border-radius:50%;display:grid;place-items:center;width:66px;height:66px;background:#186d62;color:white}
+.vzPerson:last-child b{background:#ffcb74;color:#563d16}
+.vzGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.vzGrid i{width:41px;height:41px;border:1px solid #a4bcca;background:white;display:grid;place-items:center;border-radius:4px;font-style:normal}
+.vzGrid .whole{background:#16796e;border-color:#176b60;color:white}
+.vzGrid .half{background:linear-gradient(135deg,#f4bd59 50%,white 50%)}
+.vzNodes{display:flex;gap:17px}
+.vzNode{display:grid;gap:6px;text-align:center;align-content:center;position:relative;flex:1;min-width:0;padding:15px 10px;background:#f4f8fb;border:1px solid #d3e3eb;border-radius:13px}
+.vzNode:last-child{background:#ecf8f4;border-color:#b1dace;color:#125d52}
+.vzNode strong{font-size:22px;line-height:1.4}
+.vzNode span{font-size:15px}
+.vzNode+.vzNode:before{content:"";width:17px;border-top:2px solid #bad3dc;position:absolute;left:-18px;top:50%}
+.vzNode.redShape strong{color:#af3438;font-size:32px}
+.vzNode.blueShape strong{color:#286cc0;font-size:32px}
+.vzTip,.vzGood{padding:12px 16px;border-radius:10px;line-height:1.55;background:#fff6e6;color:#744515;border-left:4px solid #de9b31;font-size:15px}
+.vzGood{background:#e9f7f1;color:#145e50;border-color:#218c7a}
+.vzTools{justify-content:flex-start;flex-wrap:wrap}
+.vzBody>.vzTools{position:sticky;bottom:0;z-index:1;isolation:isolate;background:white;box-shadow:0 9px 0 white,0 -5px 0 white;transform:translateZ(0)}
+#visualDialog .vzMove~.vzTools .vzTry{display:none}
+#visualDialog .vzMove .vzTools button{scroll-margin-block:90px}
+#visualDialog .vzQuery{scroll-margin-block:90px}
+.vzMove{display:grid;gap:12px;background:#eaf5ef;color:#16584c;padding:15px;border-radius:10px}
+#visualDialog .vzTools button{min-height:44px}
+#visualDialog .vzMove .vzTools button{padding:9px 12px}
+.vzTools button:first-child{background:#106c60;color:white}
+.vzQuery{display:grid;gap:8px}
+.vzLabel small{font-weight:650}
+.vzChoices{display:flex;gap:8px}
+#visualDialog .vzChoice{flex:1;min-width:0;overflow-wrap:anywhere;background:white;color:#21495f;border:1px solid #b4cad7}
+#visualDialog .vzChoice[aria-pressed=true]{background:#e4f3fb;border:2px solid #2d7097;padding-block:8px}
+#visualDialog [data-state=ok] .vzChoice[aria-pressed=true]{background:#e3f6ec;color:#165c4c;border-color:#197c68;opacity:1}
+#visualDialog [data-state=miss] .vzChoice[aria-pressed=true]{background:#fff4df;color:#864210;border-color:#c08022}
+#visualDialog [data-state=miss] small{color:#995808}
+#visualDialog [data-state=ok] small{color:#126454}
+.vzStatus{background:#eff5fb;color:#2f536d;border-radius:10px;padding:10px 13px;font-size:15px}
+.vzFeedback{border-radius:13px;margin:14px 0;padding:16px;background:#e9f6f1;border:1px solid #bfdfd2;justify-content:flex-start}
+.vzFeedback .tdCopy{flex:1;font-size:15px}
+.vzFeedback strong{font-size:18px;color:#135c51}
+.vzMark,.vzMini b{display:grid;place-items:center;background:#146958;color:white;width:39px;height:39px;font-size:22px;font-weight:650;border-radius:50%}
+.vzLink{margin-top:9px}
+.vzPreview{width:100%;flex:1}
+#mapTeaser{background:linear-gradient(125deg,#fff 15%,#f0f8fa);border-color:#c4dfe5}
+#mapTeaser p{margin:0}
+.vzMini{display:flex;align-items:center;gap:5px;padding:10px;border-radius:14px;background:#dfedf3}
+.vzMini .vzTray i{width:15px}
+.vzMini .vzArt{padding:0;min-height:0}
+.vzMini .vzGrid i{width:17px;height:17px;font-size:10px}
+@media(max-width:970px){.vzMini{padding:6px}.vzMini .vzTray i{width:12px}.vzPreview{flex-wrap:wrap}}
+@media(max-width:740px){
+ .vzHead{padding:10px 15px}
+ .vzNav{padding:12px 14px 0;gap:7px}
+ #vzPick{padding:9px 6px;font-size:15px;width:65%}
+ #visualDialog .vzNav small{font-size:12px}
+ .vzBody{gap:11px;padding:14px}
+ #visualDialog h3{font-size:21px}
+ #visualDialog .vzCue{font-size:16px;margin-top:-4px}
+ .vzSteps{font-size:13px}
+ .vzSteps span{padding-inline:0}
+ .vzNodes{gap:6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .vzNodes:has(> :nth-child(4)),.vzNodes:not(:has(> :nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vzNode{padding:10px 4px;gap:4px}
+ .vzNode+.vzNode:before{display:none}
+ .vzNode strong{font-size:17px}
+ .vzNode span{font-size:13px}
+ .vzArt{padding:11px 6px;gap:10px;min-height:100px}
+ .vzArt:has(.vzStage){flex-direction:column;gap:0}
+ .vzStage{gap:3px}
+ .vzArt:has(.vzStage) .vzArrow{line-height:1;transform:rotate(90deg);font-size:21px}
+ .vzStage strong{font-size:16px}
+ .vzPieces{min-height:51px}
+ .vzTray i{width:16px}
+ .vzTray{padding:6px}
+ .vzPerson{font-size:17px;gap:7px}
+ .vzPerson b{width:45px;height:45px}
+ #visualDialog button{padding:9px 12px}
+ #visualDialog .vzTools{gap:6px}
+ #visualDialog .vzTools button{padding:9px 8px;font-size:14px}
+ #visualDialog .vzMove .vzTools button{flex:1 1 43%}
+ #visualDialog .vzChoice{padding-inline:5px}
+ .vzTip,.vzGood{padding:10px 12px}
+ .vzFeedback{flex-wrap:wrap;padding:13px}
+ .vzFeedback .tdCopy{min-width:75%}
+ .vzMark{width:30px;height:30px;font-size:18px}
+ .vzFeedback button{width:100%}
+ .vzPreview{flex-wrap:nowrap;gap:7px}
+ .vzMini b{width:28px;height:28px;font-size:15px}
+ .vzMini .vzTray i{width:10px}
+}
+@media(max-width:360px){.vzMini{display:none}.vzBars b{width:24px}.vzTray i{width:12px}.vzSteps{font-size:12px}}

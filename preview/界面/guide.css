@@ -1,0 +1,112 @@
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 90% 0,#247765,transparent 65%),linear-gradient(112deg,#142f4c,#124d54);gap:24px}
+.hero::after{content:"";position:absolute;right:-100px;top:-270px;width:620px;height:620px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 26px,#9ef4d312 27px 28px);z-index:-1;pointer-events:none}
+.learnCycle{padding:19px 20px;border-radius:15px;border:1px solid #e0fff535;background:#0e344147;min-width:290px;max-width:335px}
+.learnCycle small{color:#b7f5dd;font-size:14px}
+.learnCycle>div{display:flex;align-items:center;gap:10px;margin:10px 0 7px;font-weight:650;font-size:17px}
+.learnCycle i{font-weight:400;color:#88d2bd}
+.learnCycle p{font-size:14px;color:#e7f8f5;margin:0}
+.focusPanel{padding:5px 3px;margin:0 0 13px;color:var(--brand-dark);font-size:14px}
+.focusPanel summary{cursor:pointer;font-weight:600;width:max-content}
+.focusPanel .focus{width:auto;min-width:0;max-width:none;background:#e1eeef;color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:center;margin-top:8px;padding:12px}
+.focusPanel .focus small,.focusPanel .focus strong{color:var(--ink);margin:0}
+.focusPanel .focus strong{font-size:23px}
+.focusPanel .focus-actions{margin:0}
+.guideDesk,.guideReport,#guideBrief,#reasonBox{border:1px solid #cbdeda;border-radius:17px;background:#fff;margin-bottom:18px;padding:22px 24px}
+.guideDesk{display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:0 4px 18px #12394d08;background:linear-gradient(115deg,#fff 64%,#f1f8f6)}
+.guideDesk h2{font-size:22px;margin:7px 0 4px}
+.guideIntro{min-width:0;max-width:670px}
+.guideIntro>p{margin:0;color:var(--muted);font-size:15px}
+.guideBadge{display:inline-flex;align-items:center;color:#135950;background:#dff3ec;border-radius:8px;padding:3px 9px;gap:7px;font-size:13px;font-weight:700}
+.guideBadge::before{content:"";height:7px;width:7px;border-radius:50%;background:var(--brand)}
+.guideButtons{flex-shrink:0;display:grid;gap:7px;min-width:162px}
+.guideMain,.guideButtons button,.askGuide,.guideTools button{min-height:42px;padding:8px 15px;font-size:14px}
+.guideMain{background:var(--brand);color:white;border-color:var(--brand)}
+.guideButtons button.viewMemory{background:transparent;color:var(--brand);border-color:transparent}
+.guideLine{display:grid;grid-template-columns:6em minmax(0,1fr);gap:7px;font-size:15px;margin-top:8px}
+.guideLine small{font-size:14px;color:var(--muted);font-weight:600}
+.guideLine p{white-space:pre-wrap;margin:0}
+#guideBrief,.guideReport{background:#f1f9f6}
+#guideBrief,#reasonBox{padding:16px 18px}
+#reasonBox{margin-top:12px;background:#f5f9fc}
+#reasonBox textarea{min-height:88px}
+#hintDesk{margin-top:10px;border-top:1px solid #d7e4ec;padding-top:11px}
+.cueIntro{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.cueIntro strong,.cueOpen strong,.cuePair strong{font-size:15px;color:#21475b}
+.cueIntro small,.cueOpen small,.cueReview small,.cueStatus{display:block;font-size:13px;color:var(--muted)}
+.cueIntro .cueToggle{font-size:14px;flex-shrink:0;padding:8px 13px;background:white;border:1px solid #a6c6ce}
+.cueOpen,.cueReview .cueText{margin:11px 0 0;border-radius:11px;padding:12px 15px;background:#fff5df;color:#62410e}
+.cueOpen strong{color:#865010}
+.cueOpen p,.cueReview p,.cueCompare p{margin:6px 0;font-size:15px;white-space:pre-wrap}
+.cueStatus:not(:empty){color:#89441b;margin-top:8px}
+.cueReview{margin:12px 0 0}
+.cuePair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cuePair>div{background:#fff;border:1px solid #d4e4e5;border-radius:12px;padding:12px 15px}
+.cuePair>div:last-child{border-color:#8fc7b8}
+.cuePair>div:last-child strong{color:var(--brand)}
+.cuePair small{white-space:pre-wrap}
+.cueCompare{color:#674307;font-size:14px;border-radius:9px;padding:9px 11px;background:#fff6e5;margin:10px 0}
+.cueCompare summary{cursor:pointer;font-weight:600}
+@media(max-width:740px){
+ .cueIntro{display:block}
+ .cueIntro .cueToggle{margin-top:9px;width:100%}
+ .cuePair{grid-template-columns:1fr}
+}
+.guideReport h3{margin:10px 0}
+.guideReport>small{display:block;margin-top:12px;color:var(--muted)}
+.guideReflect{display:grid;grid-template-columns:minmax(175px,1fr) minmax(125px,.7fr) 2fr auto;gap:10px 14px;align-items:end;margin:15px 0;padding:14px;background:white;border:1px solid #d6e8e2;border-radius:12px}
+.guideReflect>div{min-width:0}
+.guideReflect label{display:block;margin-bottom:6px;font-weight:600;color:#334f64;font-size:14px}
+.guideReflect select,.guideReflect textarea{display:block;width:100%;min-height:47px;padding:9px 11px;border:1px solid #b6cdd6;border-radius:9px;background:#fff;color:var(--ink);font:inherit;font-size:15px;resize:vertical}
+.guideReflect button{min-height:47px}
+.reflectionStatus{margin:0;grid-column:1/-1;color:var(--brand-dark);font-size:14px}
+.reflectionStatus:empty{display:none}
+.guideTools{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px;margin-bottom:6px}
+#guideDialog{background:white;border:0;padding:0;border-radius:19px;color:var(--ink);width:min(990px,95vw);max-height:94dvh;overflow:auto;box-shadow:0 18px 100px #00192f42}
+#guideDialog::backdrop{background:#0d283d87;backdrop-filter:blur(3px)}
+#guideDialog header{display:flex;align-items:center;justify-content:space-between;padding:17px 24px;background:#173e51;color:white;gap:13px;position:sticky;top:0;z-index:2}
+#guideDialog header small{color:#a8e8d5}
+#guideDialog h2{margin:0;font-size:21px}
+#guideDialog button{min-height:42px;font-size:14px;padding:8px 13px}
+#guideDialog header button{flex-shrink:0}
+.guideLayout{display:grid;grid-template-columns:1fr 1fr}
+.guideLayout>section{min-width:0;padding:18px 24px}
+.guideLayout>section:first-child{background:#f4f8fa}
+.guideLayout h3{margin:0 0 10px;font-size:18px}
+.guideLayout label{display:block;font-size:14px;font-weight:600;color:#334f64;margin:9px 0 4px}
+.guideLayout select,.guideLayout textarea,.guideLayout input[type=file],#reasonBox textarea{max-width:100%;width:100%;padding:9px 11px;line-height:1.55;font-size:15px;resize:vertical;font-family:inherit;border:1px solid #b6cdd6;border-radius:9px;background:white;color:var(--ink)}
+.guideLayout textarea{min-height:65px}
+.guideLayout #guideText{height:250px}
+.guideLayout small{font-size:13px;color:var(--muted)}
+.guideLayout .includeAnswer{display:flex;gap:8px;align-items:center;font-weight:400}
+.includeAnswer input{width:18px;height:18px;margin:0;accent-color:var(--brand)}
+.guideSuggestion{padding:7px 12px;background:#e2f5eb;color:var(--brand-dark);font-size:14px;border-radius:9px;margin:0}
+.guideStatus{font-size:14px;color:#234757;background:#edf4f5;border-top:1px solid #dce7eb;padding:12px 24px;margin:0}
+.guideStatus.incorrect{color:#8d3323;background:#fff2ec}
+@media(max-height:800px),(max-width:740px){
+ .guideStatus{position:sticky;bottom:0;z-index:1}
+}
+#guideDialog .beginGuide{width:100%;margin-top:10px;min-height:45px;font-weight:700}
+@media(max-width:980px){
+ .hero .learnCycle{min-width:0;width:100%;max-width:100%}
+ .hero{flex-wrap:wrap}
+ .guideReflect{grid-template-columns:1fr 1fr}
+}
+@media(max-width:740px){
+ .hero{gap:16px;padding:19px}
+ .learnCycle{padding:12px 14px;margin-top:14px}
+ .guideReflect{grid-template-columns:1fr;padding:11px}
+ .learnCycle>div{font-size:15px;margin:6px 0}
+ .guideDesk,.guideReport,#guideBrief,#reasonBox{padding:15px}
+ .guideDesk{display:block}
+ .guideDesk h2{font-size:19px}
+ .guideButtons{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+ .guideButtons button{flex-grow:1;padding:8px 10px}
+ .guideLine{grid-template-columns:1fr;gap:1px}
+ #guideDialog{width:96vw;max-width:96vw;border-radius:14px}
+ #guideDialog header{padding:12px 14px}
+ #guideDialog h2{font-size:18px}
+ .guideLayout{display:block}
+ .guideLayout>section{padding:14px}
+ .guideLayout #guideText{height:180px}
+ .guideStatus{padding:9px 13px;font-size:13px}
+}

@@ -1,0 +1,91 @@
+.sessionInfo{background:#fff3d9;color:#70441d;border:1px solid #ebcb8b;border-radius:10px;padding:12px 16px;margin-bottom:18px}
+.weekCard{margin-bottom:20px}
+.checkCard h2{margin:0}
+.checkCard>p{margin:12px 0}
+.checkGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.checkGrid>div{background:#f1f6f9;border:1px solid transparent;border-radius:12px;padding:12px 16px}
+.checkGrid dt{font-size:14px;color:var(--muted)}
+.checkGrid dd{margin:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;color:var(--brand-dark)}
+.checkGrid strong{font:700 24px system-ui;font-variant-numeric:tabular-nums}
+.checkGrid small{font-size:13px}
+.checkGrid .isChanged{background:#fff4df;border-color:#efcd8a}
+.checkWarn,.checkGrid .isChanged dd{color:#884313;font-weight:600}
+@media(max-width:600px){
+ .checkGrid{gap:6px}
+ .checkGrid>div{padding:8px}
+ .checkGrid dd{display:grid;gap:0}
+ .checkGrid dt{font-size:13px}
+ .checkGrid strong{font-size:21px}
+ .checkCard .weekNav button{padding:7px 8px;font-size:14px}
+}
+#quickExport{flex-shrink:0;white-space:nowrap}
+.weekHead,.weekNav,.weekNext,.weekFilters,.weekRow,.rowLinks,.backupRow{display:flex;align-items:center;gap:10px}
+.weekHead,.weekNext{justify-content:space-between}
+.weekHead,.weekNav,.weekFilters,.rowLinks{flex-wrap:wrap}
+.weekHead h2{margin:0}
+.weekHead small,.weekRow small,.backupRow small{color:var(--muted);font-size:13px}
+.weekGraph{border-radius:14px;margin-top:18px;display:grid;grid-template-columns:1fr 1.65fr;align-items:center;gap:25px;background:linear-gradient(112deg,#193b55,#135952);padding:20px 28px;color:white}
+.weekTotal{display:grid;gap:4px}
+.weekTotal small,.dayBar small,.weekTotal span{color:#cfede7}
+.weekTotal span{font-size:14px}
+.weekTotal strong{font-size:34px;font-variant-numeric:tabular-nums}
+.dayBars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dayBar{display:grid;justify-items:center;align-items:center;gap:6px;min-width:0}
+.dayBar strong{font:600 14px system-ui;color:white}
+.dayBar progress{appearance:none;writing-mode:vertical-lr;direction:rtl;height:68px;width:16px;border:0;border-radius:6px;overflow:hidden;background:#ffffff24}
+.dayBar progress::-webkit-progress-bar{background:#ffffff10}
+.dayBar progress::-webkit-progress-value{background:#89e0c1;border-radius:6px}
+.dayBar progress::-moz-progress-bar{background:#89e0c1;border-radius:6px}
+.dayBar.isToday small{font-weight:750;color:#ffe6a0}
+.dayBar.isToday progress::-webkit-progress-value{background:#ffd583}
+.weekSummary{display:flex;flex-wrap:wrap;gap:4px;margin:18px 0}
+.weekNext{background:#eff8f5;border:1px solid #cce7de;padding:15px 18px;border-radius:12px;margin-top:8px}
+.weekNext strong{color:var(--brand-dark)}
+.weekNext p{margin:4px 0 0;font-size:15px}
+.weekGo,.weekTag,.backupRow button{flex-shrink:0}
+.weekFilters{margin:20px 0 6px;gap:8px}
+.weekFilters .quiet{font-size:14px}
+.weekFilters button[aria-pressed=true]{color:white;background:var(--brand);border-color:var(--brand)}
+.weekEvidence{margin-bottom:12px}
+.weekRow,.backupRow{padding:14px 0;border-bottom:1px solid var(--line);gap:16px}
+.weekRow>div:first-of-type,.backupRow>div{flex:1;min-width:0}
+.weekRow p{margin:4px 0;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.weekTag{padding:4px 10px;border-radius:8px;background:#edf2f8;color:var(--muted);font-size:14px}
+.weekTag[data-state=wrong]{background:#fff0e1;color:#904214}
+.weekTag[data-state=correct],.weekTag[data-state=recovered]{background:#ddf4e9;color:#135f46}
+.weekEvidence>button{margin-top:10px}
+.weekRow .retryNote{display:block;color:#235d58;margin-top:3px}
+.weekRow .rowLinks{flex-shrink:0}
+.rowLinks button,.retryComparison button{font-size:14px;min-height:42px;padding:8px 13px}
+.retryComparison{border:1px solid #c3e0db;background:#eff8f6;border-radius:16px;margin:18px 0;padding:18px}
+.retryComparison small{color:#48667a}
+.retryHeader,.retryFooter{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.retryHeader strong{font-size:20px;color:#0e5953}
+.retryFooter{margin-top:12px}
+.retryPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.retryPair>div{background:white;border-radius:10px;padding:12px 16px}
+.retryPair p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0;max-height:13em;overflow:auto}
+.result-item.selectedEvidence{outline:2px solid var(--brand);outline-offset:3px;border-radius:10px}
+.backupList{max-height:320px;overflow:auto}
+.backupRow small{display:block;margin-top:5px}
+#backupDesk[aria-busy=true] button{opacity:.55;cursor:progress}
+@media(max-width:740px){
+ .weekGraph{grid-template-columns:1fr;gap:12px;padding:16px}
+ .weekTotal{grid-template-columns:auto 1fr;align-items:center;gap:0 8px}
+ .weekTotal strong{font-size:24px}
+ .weekTotal span{grid-column:1/-1}
+ .dayBar progress{height:60px;width:14px}
+ .weekRow,.backupRow{display:grid;gap:8px;grid-template-columns:auto minmax(0,1fr)}
+ .weekRow .rowLinks{grid-column:1/-1;justify-content:flex-end;gap:6px}
+ .rowLinks button{padding:8px 10px}
+ .retryComparison{padding:12px}
+ .retryPair{grid-template-columns:1fr;gap:8px}
+ #back{flex-shrink:0;font-size:14px;padding:8px 10px}
+ .weekTag{align-self:start;font-size:13px;padding:5px 7px}
+ .weekNext{display:grid;gap:10px;padding:12px}
+ .weekNext button{justify-self:start}
+ .weekNav,.weekFilters{gap:6px}
+ .weekNav button,.weekFilters button{padding:7px 10px}
+ .backupRow>div{grid-column:1/-1}
+ .backupRow button{justify-self:start}
+}

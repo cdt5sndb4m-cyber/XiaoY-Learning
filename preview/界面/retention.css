@@ -1,0 +1,39 @@
+#recordViews{max-width:100%}
+.retention{margin-bottom:22px}
+.retention h2{margin:0}
+.retention button,.retention select,.reviewOutcome button{font-size:14px;min-height:40px;padding:8px 12px}
+.reviewSupport{font-size:14px;line-height:1.65;margin:12px 0 0;color:var(--brand-dark)}
+.reviewRules{margin:12px 0;color:var(--muted);font-size:14px}
+.memoryRow{padding:18px 0;border-top:1px solid var(--line)}
+.memoryRow h3{font-size:17px;margin:7px 0;line-height:1.5}
+.memoryHead,.memoryActions,.proofStrip,.reviewPeriod,.reviewPeriod>div,.reviewOutcome{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.memoryHead,.reviewPeriod{justify-content:space-between}
+.memoryHead>div:first-child{min-width:235px;flex:1}
+.memoryActions{gap:6px}
+.memoryTag{display:inline-block;margin-right:9px;border-radius:6px;padding:3px 7px;background:#eaf1f7;color:#345371;font-size:13px;font-weight:650}
+.memoryRow[data-state=due] .memoryTag{background:#ffeacb;color:#864200}
+.memoryRow[data-state=waiting] .memoryTag{background:#dcf4ea;color:#115e4e}
+.reviewPeriod{background:#f4f7fa;padding:8px 14px;border-radius:10px;margin-top:9px}
+.reviewPeriod small,.reviewOutcome small{font-size:13px;color:var(--muted)}
+.reviewPeriod[data-state=correct]{background:#edf8f3}
+.reviewPeriod[data-state=wrong]{background:#fff4e9}
+.reviewPeriod[data-state=wrong]>div:last-child button{color:#863910}
+.reviewPeriod>div:last-child{justify-content:flex-end}
+.memoryRow summary,.reviewRules summary{cursor:pointer;margin-top:8px;color:var(--brand);font-size:14px}
+.proofStrip{color:#6f8790;gap:3px}
+.proofStrip button,.reviewPeriod button{min-height:38px;background:none;color:var(--brand-dark);font-weight:650;border:none;padding:5px 7px}
+.proofStrip button:hover,.reviewPeriod button:hover{background:#ddeae9;text-decoration:underline}
+.reviewOutcome{margin:16px 0;padding:15px 18px;background:#eff5fa;border-radius:12px}
+.reviewOutcome strong{margin-right:auto}
+@media(max-width:740px){
+ #recordViews button{font-size:14px;padding:8px 4px;white-space:nowrap}
+ .reviewPeriod,.reviewPeriod>div,.reviewPeriod>div:last-child{justify-content:flex-start;gap:4px}
+ .reviewPeriod{padding:8px}
+ .reviewPeriod>div{width:100%}
+ .memoryHead{display:block}
+ .memoryActions{margin:10px 0}
+ .memoryActions button{padding:8px 9px;font-size:13px}
+ .proofStrip button{padding:5px 3px;font-size:13px}
+ .retention select{font-size:14px;padding:8px}
+ .retention .skillTotals strong{font-size:19px}
+}

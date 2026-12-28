@@ -130,7 +130,7 @@ def main():
             with local.sessions.lock:local.sessions.tokens={k:(v[0],0) for k,v in local.sessions.tokens.items()}
             req(local,"/api/dashboard",status=401,cookie=ac)
             # Login throttle is account service-wide; unknown usernames use same KDF.
-            bad={"username":"unknown-user","password":"invalid-password-12345"}
+            bad={"username":"unknown-user","password":secrets.token_urlsafe(24)}
             for _ in range(5):req(lan,"/api/login",bad,401)
             req(lan,"/api/login",B,429)
             with lan.sessions.lock:lan.sessions.failures=[time.monotonic()-61]*5

@@ -1,0 +1,617 @@
+[
+  {
+    "id": "scene.ten",
+    "lesson": "math/凑十加法",
+    "step": 0,
+    "prompt": "画室的第一盒装了 9 支笔，第二盒装了 6 支。第一盒最多放 10 支。先装满第一盒，要从第二盒移几支？移完还剩几支？",
+    "reason": "第一盒还差一支。移入的那支已在十支里，另一盒只剩五支。",
+    "ask": "如果从第二盒移两支，哪条条件就不满足了？",
+    "graphic": {
+      "kind": "ten",
+      "a": 9,
+      "b": 6
+    },
+    "items": [
+      {
+        "label": "空位",
+        "value": "1 支",
+        "note": "10 − 9"
+      },
+      {
+        "label": "第二盒",
+        "value": "5 支",
+        "note": "6 − 1"
+      },
+      {
+        "label": "总数不变",
+        "value": "15 支",
+        "note": "10 + 5"
+      }
+    ]
+  },
+  {
+    "id": "scene.ten2",
+    "lesson": "math/凑十加法",
+    "step": 1,
+    "prompt": "水族馆有两缸鱼，左缸 7 条，右缸 8 条。把左缸补到 10 条后，右缸有几条？两缸合起来有几条？",
+    "reason": "左缸要添三条，右缸也要少三条。鱼换了位置，总数不变。",
+    "ask": "如果右缸还有八条，这三条鱼是从哪里来的？",
+    "graphic": {
+      "kind": "ten",
+      "a": 7,
+      "b": 8
+    },
+    "items": [
+      {
+        "label": "左缸补进",
+        "value": "3 条",
+        "note": "10 − 7"
+      },
+      {
+        "label": "右缸剩下",
+        "value": "5 条",
+        "note": "8 − 3"
+      },
+      {
+        "label": "两缸合计",
+        "value": "15 条",
+        "note": "10 + 5"
+      }
+    ]
+  },
+  {
+    "id": "scene.fill",
+    "lesson": "math/补到十",
+    "step": 0,
+    "prompt": "班里要凑齐 10 张不同的叶片照片。已经拍好 6 张，但有 1 张重复，只能算一次。还要拍几张不同的照片？",
+    "reason": "扣除重复的那一张，已有五张不同照片。十格还空五格。",
+    "ask": "如果重复的照片也算进去，最后会缺几种叶片？",
+    "graphic": {
+      "kind": "fill",
+      "a": 5,
+      "b": 5
+    },
+    "items": [
+      {
+        "label": "原有",
+        "value": "6 张",
+        "note": "含重复"
+      },
+      {
+        "label": "能用",
+        "value": "5 张",
+        "note": "6 − 1"
+      },
+      {
+        "label": "还需",
+        "value": "5 张",
+        "note": "10 − 5"
+      }
+    ]
+  },
+  {
+    "id": "scene.bundle",
+    "lesson": "math/十个一和一个十",
+    "step": 0,
+    "prompt": "一条灯带正好有 10 盏灯。舞台边装了 1 条完整灯带和 6 盏单灯，接通后共有几盏灯亮？",
+    "reason": "灯带要按一整组十盏来数，再加上六盏单灯。",
+    "ask": "如果拆下灯带逐盏数，为什么答案不变？",
+    "graphic": {
+      "kind": "bundle",
+      "a": 10,
+      "b": 6
+    },
+    "items": [
+      {
+        "label": "一条灯带",
+        "value": "10 盏",
+        "note": "1 个十"
+      },
+      {
+        "label": "单灯",
+        "value": "6 盏",
+        "note": "6 个一"
+      },
+      {
+        "label": "合起来",
+        "value": "16 盏",
+        "note": "10 + 6"
+      }
+    ]
+  },
+  {
+    "id": "scene.tiles",
+    "lesson": "tile/整格数",
+    "step": 0,
+    "prompt": "一张贴纸完全盖住 6 个方格，另有两个方格各盖住一半。老师只登记被完全盖住的格子，登记多少格？如果算面积又是多少格？",
+    "reason": "两个半格可以合成一格的面积，但它们都没有被完整盖住。",
+    "ask": "只移动两个半格拼成一格，登记数和面积会怎样变？",
+    "graphic": {
+      "kind": "grid",
+      "a": 6
+    },
+    "items": [
+      {
+        "label": "完整覆盖",
+        "value": "6 格",
+        "note": "只数整格"
+      },
+      {
+        "label": "两半合计",
+        "value": "1 格",
+        "note": "按面积"
+      },
+      {
+        "label": "总面积",
+        "value": "7 格",
+        "note": "6 + 1"
+      }
+    ]
+  },
+  {
+    "id": "scene.plus",
+    "lesson": "num/加法",
+    "step": 0,
+    "prompt": "书架上层有 4 本书，下层有 5 本，其中 2 本带插图。两层一共有几本书？",
+    "reason": "带插图的两本已经在书架上，不能再加一次。",
+    "ask": "怎样在图里标出带插图的两本，又不多画圆点？",
+    "graphic": {
+      "kind": "plus",
+      "a": 4,
+      "b": 5
+    },
+    "items": [
+      {
+        "label": "上层",
+        "value": "4 本"
+      },
+      {
+        "label": "下层",
+        "value": "5 本"
+      },
+      {
+        "label": "合计",
+        "value": "9 本",
+        "note": "4 + 5"
+      }
+    ]
+  },
+  {
+    "id": "scene.minus",
+    "lesson": "num/减法",
+    "step": 0,
+    "prompt": "剧场后台有 9 把折椅。演员拿走 4 把放到台上，又在台上坐了 2 人。后台还剩几把？",
+    "reason": "只有搬上台的四把离开了后台。台上的椅子后来有没有人坐，不改变后台数量。",
+    "ask": "把台上的椅子搬回来，应当一共有几把？",
+    "graphic": {
+      "kind": "minus",
+      "a": 9,
+      "b": 4
+    },
+    "items": [
+      {
+        "label": "后台原有",
+        "value": "9 把"
+      },
+      {
+        "label": "搬走",
+        "value": "4 把"
+      },
+      {
+        "label": "后台剩余",
+        "value": "5 把",
+        "note": "9 − 4"
+      }
+    ]
+  },
+  {
+    "id": "scene.compare",
+    "lesson": "num/比较大小",
+    "step": 1,
+    "prompt": "小队要给两条相同长度的绳子挂旗子。甲绳挂了 9 面，乙绳挂了 6 面。只往一条绳上添旗子，要给哪条添几面才能一样多？",
+    "reason": "只往较少的乙绳添旗子，添上两条绳相差的三面即可。",
+    "ask": "如果改成从甲绳取下三面，两条绳也能一样多吗？",
+    "graphic": {
+      "kind": "compare",
+      "a": 9,
+      "b": 6
+    },
+    "items": [
+      {
+        "label": "甲绳",
+        "value": "9 面"
+      },
+      {
+        "label": "乙绳",
+        "value": "6 面"
+      },
+      {
+        "label": "补给乙",
+        "value": "3 面",
+        "note": "9 − 6"
+      }
+    ]
+  },
+  {
+    "id": "scene.case",
+    "lesson": "alpha/大小写",
+    "step": 0,
+    "prompt": "一张旧车票的代码为 HmT。机器只接收小写字母，顺序必须保持不变。应该输入什么？",
+    "reason": "逐个处理原来的位置，中间的 m 本来就是小写。",
+    "ask": "如果三位要全部改为大写，哪一位需要改？",
+    "graphic": null,
+    "items": [
+      {
+        "label": "第一位",
+        "value": "H → h"
+      },
+      {
+        "label": "第二位",
+        "value": "m → m"
+      },
+      {
+        "label": "第三位",
+        "value": "T → t"
+      }
+    ]
+  },
+  {
+    "id": "scene.order",
+    "lesson": "alpha/字母顺序",
+    "step": 1,
+    "prompt": "三块展板按英文字母顺序连续编号，最左边的编号是 P。中间和最右边应写什么？",
+    "reason": "起点 P 已经占了第一块。向后两步分别是 Q 和 R。",
+    "ask": "如果已知最右边是 R，怎样倒着检查？",
+    "graphic": null,
+    "items": [
+      {
+        "label": "左边",
+        "value": "P",
+        "note": "起点"
+      },
+      {
+        "label": "中间",
+        "value": "Q",
+        "note": "后移一步"
+      },
+      {
+        "label": "右边",
+        "value": "R",
+        "note": "再后移一步"
+      }
+    ]
+  },
+  {
+    "id": "scene.hello",
+    "lesson": "alpha/常用词",
+    "step": 0,
+    "prompt": "午后，你刚见到来访的同学。他递给你一张地图，你想表示感谢。请按发生顺序写两句简短的英语。",
+    "reason": "可以先说 Hi!，收到地图后再说 Thank you!。问候和感谢在这里有不同用途，其他得体说法也可以。",
+    "ask": "如果同学随后要离开，还可以接哪一句？",
+    "graphic": null,
+    "items": [
+      {
+        "label": "刚见面",
+        "value": "Hi!",
+        "note": "问候"
+      },
+      {
+        "label": "收到地图",
+        "value": "Thank you!",
+        "note": "感谢"
+      }
+    ]
+  },
+  {
+    "id": "scene.speaker",
+    "lesson": "eng/I 和 you 的指代",
+    "step": 0,
+    "prompt": "电台连线中，主持人 Jo 对来宾 Bo 说 “I can hear you.” 请写出 I 和 you 各指谁。",
+    "reason": "先确定此刻是谁开口。Jo 指自己时说 I，指正在通话的 Bo 时说 you。",
+    "ask": "如果 Bo 回答 “I can hear you, too.”，两个词分别指谁？",
+    "graphic": {
+      "kind": "talk",
+      "a": "Jo",
+      "b": "Bo"
+    },
+    "items": [
+      {
+        "label": "说话的人",
+        "value": "Jo",
+        "note": "I"
+      },
+      {
+        "label": "听话的人",
+        "value": "Bo",
+        "note": "you"
+      }
+    ]
+  },
+  {
+    "id": "scene.speaker2",
+    "lesson": "eng/I 和 you 的指代",
+    "step": 1,
+    "prompt": "球场边，Ana 说 “I can run.”，Ben 对她回答 “I can run with you.” 只看 Ben 的回答，I 和 you 分别是谁？",
+    "reason": "第二句的说话人是 Ben，听话人是 Ana。要先分清正在看的是哪一句。",
+    "ask": "第一句的 I 和第二句的 I 指同一个人吗？",
+    "graphic": {
+      "kind": "talk",
+      "a": "Ben",
+      "b": "Ana"
+    },
+    "items": [
+      {
+        "label": "第二句开口",
+        "value": "Ben",
+        "note": "I"
+      },
+      {
+        "label": "第二句听者",
+        "value": "Ana",
+        "note": "you"
+      }
+    ]
+  },
+  {
+    "id": "scene.am",
+    "lesson": "eng/I am 与 You are 的搭配",
+    "step": 0,
+    "prompt": "Zoe 在台上向 Leo 分配角色，指着自己说 “I ___ the pilot.” 再指向 Leo 说 “You ___ the cook.” 两个空各填什么？",
+    "reason": "先找每句话的主语。I 与 am 搭配，you 与 are 搭配。角色名称不决定这两个词。",
+    "ask": "两人交换职业以后，句中的 am 和 are 要交换吗？",
+    "graphic": {
+      "kind": "talk",
+      "a": "Zoe",
+      "b": "Leo"
+    },
+    "items": [
+      {
+        "label": "Zoe 说自己",
+        "value": "I am",
+        "note": "the pilot"
+      },
+      {
+        "label": "Zoe 对 Leo",
+        "value": "You are",
+        "note": "the cook"
+      }
+    ]
+  },
+  {
+    "id": "scene.dialog",
+    "lesson": "eng/换人后的短句含义",
+    "step": 0,
+    "prompt": "排练时，Mo 对 Li 说 “You are first.” Li 回答 “I am first.” 两句话各说谁排在第一位？",
+    "reason": "第一句 Mo 对 Li 说，you 指 Li。第二句换成 Li 自己说，I 仍指 Li。",
+    "ask": "同一个人为什么一会儿是 you，一会儿是 I？",
+    "graphic": null,
+    "items": [
+      {
+        "label": "Mo 说",
+        "value": "You → Li",
+        "note": "对方"
+      },
+      {
+        "label": "Li 答",
+        "value": "I → Li",
+        "note": "自己"
+      },
+      {
+        "label": "指向相同",
+        "value": "Li",
+        "note": "排第一"
+      }
+    ]
+  },
+  {
+    "id": "scene.mean",
+    "lesson": "data/平均值",
+    "step": 1,
+    "prompt": "三组同学收集了 2、5、8 枚贝壳。要把所有贝壳平均分给这三组，每组应有几枚？最少移动几枚就能分好？",
+    "reason": "一共十五枚，三组平分，每组五枚。从第三组移三枚到第一组，刚好补齐，第二组不用动。",
+    "ask": "如果把第一组和第三组互换位置，平均数会变吗？",
+    "graphic": {
+      "kind": "bars",
+      "v": [
+        2,
+        5,
+        8
+      ],
+      "mean": 5
+    },
+    "items": [
+      {
+        "label": "总量",
+        "value": "15 枚",
+        "note": "2 + 5 + 8"
+      },
+      {
+        "label": "平均每组",
+        "value": "5 枚",
+        "note": "15 ÷ 3"
+      },
+      {
+        "label": "最少移动",
+        "value": "3 枚",
+        "note": "8 − 5"
+      }
+    ]
+  },
+  {
+    "id": "scene.quality",
+    "lesson": "data/数据质量",
+    "step": 1,
+    "prompt": "借球登记表上，三班写着“今天没人借”，四班的值日生还没交表。老师要统计借出数量，两班的格子分别怎么处理？",
+    "reason": "三班已确认是零，四班的信息还缺失。先核对四班，再报告两班合计。",
+    "ask": "只知道三班是零，能不能直接说两个班都没人借球？",
+    "graphic": null,
+    "items": [
+      {
+        "label": "三班",
+        "value": "0 个",
+        "note": "已确认"
+      },
+      {
+        "label": "四班",
+        "value": "待核实",
+        "note": "未交表"
+      },
+      {
+        "label": "合计",
+        "value": "暂不能算",
+        "note": "先补记录"
+      }
+    ]
+  },
+  {
+    "id": "scene.explain",
+    "lesson": "idea/解释思路",
+    "step": 0,
+    "prompt": "社团规定只有同时带了水杯和帽子才能参加远足。小景带了帽子和雨伞。能根据现有信息确认他符合条件吗？请解释。",
+    "reason": "已知有帽子。没有说明带没带水杯，雨伞不能替代水杯。现在还不能确认，先问清楚水杯的情况。",
+    "ask": "“没说带水杯”和“肯定没带水杯”有什么区别？",
+    "graphic": null,
+    "items": [
+      {
+        "label": "规则",
+        "value": "水杯和帽子",
+        "note": "两项都要"
+      },
+      {
+        "label": "已知",
+        "value": "有帽子",
+        "note": "水杯未知"
+      },
+      {
+        "label": "结论",
+        "value": "待确认",
+        "note": "问清水杯"
+      }
+    ]
+  },
+  {
+    "id": "scene.classify",
+    "lesson": "idea/找不同",
+    "step": 0,
+    "prompt": "红色三角旗、绿色三角旗、红色方旗挂在一起。要求按形状找出不同的一面。选哪一面？如果改按颜色呢？",
+    "reason": "按形状，方旗单独一组。按颜色，绿色单独一组。改变标准会改变答案。",
+    "ask": "只说红色方旗不同，听的人能知道你用了哪个标准吗？",
+    "graphic": null,
+    "items": [
+      {
+        "label": "看形状",
+        "value": "红色方旗",
+        "note": "另外两面是三角形"
+      },
+      {
+        "label": "看颜色",
+        "value": "绿色三角旗",
+        "note": "另外两面是红色"
+      }
+    ]
+  },
+  {
+    "id": "scene.retrieve",
+    "lesson": "habit/主动回忆",
+    "step": 0,
+    "prompt": "你看过三张植物照片和它们的名称。现在想知道不看名称能否认出植物。请设计一个两步小测试。",
+    "reason": "一种做法是把名称遮住，打乱照片后逐张说出名字，再揭开名称核对并记下不确定的那一张。",
+    "ask": "如果每次都按原顺序摆放，你可能记住了什么？",
+    "graphic": null,
+    "items": [
+      {
+        "label": "先遮住",
+        "value": "植物名",
+        "note": "保留照片"
+      },
+      {
+        "label": "再尝试",
+        "value": "打乱后说名",
+        "note": "逐张作答"
+      },
+      {
+        "label": "最后核对",
+        "value": "揭开标签",
+        "note": "标记不确定处"
+      }
+    ]
+  },
+  {
+    "id": "scene.reflect",
+    "lesson": "habit/学习复盘",
+    "step": 1,
+    "prompt": "你背诵一段台词时，总在第二句后接到第四句。今晚只留五分钟练习。你准备重点练哪一步，明天如何检查？",
+    "reason": "可以专练第二句到第三句的衔接。先读第二句，合上稿子接第三句。明天不看提示再接一次，记录是否跳句。",
+    "ask": "明天如果仍然跳句，怎样把要练的片段再缩短一点？",
+    "graphic": null,
+    "items": [
+      {
+        "label": "卡住的地方",
+        "value": "二接三",
+        "note": "跳过第三句"
+      },
+      {
+        "label": "这次练",
+        "value": "合稿续说",
+        "note": "从第二句开始"
+      },
+      {
+        "label": "明天查",
+        "value": "有无跳句",
+        "note": "不看提示"
+      }
+    ]
+  },
+  {
+    "id": "scene.handoff",
+    "lesson": "work/交接动作与验收条件",
+    "step": 1,
+    "prompt": "留言写着“明早整理展览的 8 张海报”。你是小岚，要交给布展组。请改写为一条能核对进度和结果的交接留言。",
+    "reason": "一种写法是“小岚明早 9 点前把 8 张海报按展位编号放到布展台。布展组按清单核对 8 个编号，确认无缺漏。”时间、地点可另作约定。",
+    "ask": "接手人不问你，也能确认少了哪一张吗？",
+    "graphic": null,
+    "items": [
+      {
+        "label": "谁和何时",
+        "value": "小岚",
+        "note": "明早 9 点前"
+      },
+      {
+        "label": "交什么",
+        "value": "8 张海报",
+        "note": "按展位编号"
+      },
+      {
+        "label": "怎样查",
+        "value": "对清单",
+        "note": "核对编号和数量"
+      }
+    ]
+  },
+  {
+    "id": "scene.summary",
+    "lesson": "ai/摘要与原文的对应",
+    "step": 0,
+    "prompt": "原文写“图书馆拟在三楼试放 12 张新桌，目前到货 7 张”。摘要写“三楼已经摆好了 12 张新桌”。这句话能直接采用吗？请改成有原文依据的一句。",
+    "reason": "可以改为“图书馆计划在三楼试放 12 张新桌，已有 7 张到货。”到货不等于已摆好，计划数也不等于完成数。",
+    "ask": "要证实已经摆好，还需要哪一种记录？",
+    "graphic": null,
+    "items": [
+      {
+        "label": "计划",
+        "value": "12 张",
+        "note": "拟试放"
+      },
+      {
+        "label": "已知",
+        "value": "7 张",
+        "note": "已到货"
+      },
+      {
+        "label": "摆好几张",
+        "value": "未知",
+        "note": "没有记录"
+      }
+    ]
+  }
+]

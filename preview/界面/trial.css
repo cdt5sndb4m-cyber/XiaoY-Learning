@@ -1,0 +1,54 @@
+.trEntry,.trReport,.trTop,.trOptions,.trTools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.trEntry,.trReport{justify-content:space-between;border:1px solid #afd4ca;border-radius:13px;padding:14px 18px;background:linear-gradient(105deg,#fbfefd,#e6f6f0);color:#19584e}
+.trEntry>div{min-width:0;flex:1 1 260px}
+.trEntry p{font-size:14px}
+.trReport,.rcOlder .trEntry{margin-top:14px}
+.trPrimary{background:#10695c;color:#fff}
+#trialDialog{border:0;box-shadow:0 24px 80px #0b304662;margin:auto;padding:0;border-radius:19px;max-width:96vw;width:min(960px,96vw);max-height:94dvh;overflow:auto;color:var(--ink);background:#fff;overflow-wrap:anywhere}
+#trialDialog::backdrop{background:#112d4394;backdrop-filter:blur(4px)}
+#trialDialog h2,#trialDialog h3,#trialDialog p{margin:0}
+#trialDialog h2{font-size:22px;line-height:1.45;outline:none}
+#trialDialog h3{font-size:18px;line-height:1.5}
+#trialDialog p,.trGoal h3{white-space:pre-wrap}
+#trialDialog button{padding:8px 15px;font-size:14px;min-height:42px}
+.trWait{padding:25px}
+.trTop{position:sticky;top:0;z-index:2;padding:17px 25px;background:radial-gradient(ellipse at 100% 12%,#206f67,transparent 74%),#163c51;color:white;justify-content:space-between;flex-wrap:nowrap}
+.trTop>div{flex:1;min-width:0}
+.trTop small{display:block;color:#bce9da;font-weight:550;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.trClose{background:#ffffff0d;border-color:#ffffff60;color:white;flex:none}
+.trBody{padding:18px 24px 23px;font-size:15px;line-height:1.58}
+.trGoal{margin-bottom:15px}
+.trGoal small,.trHelp{font-size:13px;color:#536979;display:block;margin:3px 0 6px}
+.trPair{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.trSide{background:#f0f5f9;color:#183d55;border-radius:14px;padding:17px 19px;min-width:0}
+.trTarget{background:#edf7f3;color:#124f49}
+.trBlock{margin-top:12px}
+.trBlock strong{display:block;font-size:14px;margin-bottom:3px}
+.trBlock p{color:#1e374a}
+.trGap,.trResponse{background:#fff;border-radius:4px 10px 10px 4px;border-left:4px solid #d09546;color:#8a511a;padding:10px 13px}
+.trResponse{border-color:#509485;color:#10695c}
+.trTarget label{font-size:14px;margin:11px 0 5px}
+.trTarget select,.trTarget textarea,.trShare textarea{padding:10px 12px;resize:vertical;font-size:15px;color:var(--ink)}
+.trTarget .trStart{display:block;width:100%;margin:14px 0 8px}
+#trialDialog .trStatus:not(:empty){color:#922e1d;font-size:14px}
+.trTools:not(:empty){margin:15px 0}
+.trRule,.trAdvice{padding:11px 15px;border-radius:10px;background:#e5f5ef;color:#175b52}
+.trAdvice{color:#77460d;background:#fff6e6}
+.trEvidence,.trShare{margin-top:12px;font-size:14px}
+.trShare{background:#f2f6fa;border-radius:10px;padding:5px 14px}
+.trShare[open]{padding-bottom:14px}
+.trShare summary,.trEvidence summary{cursor:pointer;font-weight:650;color:#215772;padding:7px 0}
+.trOptions label{font-weight:500;font-size:14px;display:flex;align-items:center;gap:6px;margin:4px 0 10px}
+.trOptions input{width:17px;height:17px;accent-color:#176d60;margin:0}
+.trHelp:empty{display:none}
+@media(max-width:720px){
+ #trialDialog{border-radius:14px}
+ #trialDialog h2{font-size:19px}
+ #trialDialog h3{font-size:17px}
+ .trTop{padding:12px 15px}
+ .trPair{grid-template-columns:1fr;gap:12px}
+ .trEntry,.trReport,.trSide,.trBody{padding:14px}
+ .trTarget select,.trTarget textarea,.trShare textarea{font-size:16px}
+ .trTools button,.trEntry button,.trReport button{flex-grow:1}
+ .trOptions{gap:0 14px}
+}

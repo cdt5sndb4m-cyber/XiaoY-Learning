@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "type": "questions",
+  "batch_id": "xiaoy-application-basic-v1",
+  "records": [
+    {
+      "id": "xyapply.eng-001",
+      "version": 1,
+      "course": "基础英语",
+      "chapter": "认识字母",
+      "skill": "大小写",
+      "prompt": "名牌上写着大写字母 M。要在表格里填它的小写形式，应选哪个？",
+      "type": "single",
+      "options": [
+        "n",
+        "w",
+        "m"
+      ],
+      "answer": 2,
+      "points": 10,
+      "difficulty": "入门",
+      "source": "小小Y原创 · 举一反三补充题 · 大小写",
+      "explanation": "M 的小写形式是 m。n 对应 N，w 对应 W。",
+      "rubric": "",
+      "prerequisites": []
+    },
+    {
+      "id": "xyapply.eng-002",
+      "version": 1,
+      "course": "基础英语",
+      "chapter": "认识字母",
+      "skill": "字母顺序",
+      "prompt": "书架按英文字母从 A 到 Z 排列，连续三格标成 D、空格、F。中间缺哪个字母？",
+      "type": "single",
+      "options": [
+        "C",
+        "E",
+        "G"
+      ],
+      "answer": 1,
+      "points": 10,
+      "difficulty": "入门",
+      "source": "小小Y原创 · 举一反三补充题 · 字母顺序",
+      "explanation": "从 D 往后数一位是 E，再往后才是 F。",
+      "rubric": "",
+      "prerequisites": []
+    },
+    {
+      "id": "xyapply.eng-003",
+      "version": 1,
+      "course": "基础英语",
+      "chapter": "简单词义",
+      "skill": "常用词",
+      "prompt": "上午第一次见到新同学，下面哪些英文表达适合用来打招呼？",
+      "type": "multiple",
+      "options": [
+        "Good morning!",
+        "Goodbye!",
+        "Hello!",
+        "Good night!"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "points": 10,
+      "difficulty": "入门",
+      "source": "小小Y原创 · 举一反三补充题 · 常用词",
+      "explanation": "Good morning 和 Hello 都可以用来问候。Goodbye 用于道别，Good night 常在夜晚告别或睡前使用。",
+      "rubric": "",
+      "prerequisites": []
+    },
+    {
+      "id": "xyapply.math-001",
+      "version": 1,
+      "course": "基础数学",
+      "chapter": "加与减",
+      "skill": "减法",
+      "prompt": "公交车上原有 12 位乘客，到站后 5 人下车，没有人上车。车上还剩多少位乘客？",
+      "type": "single",
+      "options": [
+        "7 位",
+        "8 位",
+        "17 位"
+      ],
+      "answer": 0,
+      "points": 10,
+      "difficulty": "入门",
+      "source": "小小Y原创 · 举一反三补充题 · 减法",
+      "explanation": "下车会让人数减少。先从 12 减 2 得 10，再减 3，剩 7 位。",
+      "rubric": "",
+      "prerequisites": []
+    },
+    {
+      "id": "xyapply.math-002",
+      "version": 1,
+      "course": "基础数学",
+      "chapter": "数字大小",
+      "skill": "比较大小",
+      "prompt": "三条丝带分别长 18 厘米、12 厘米和 21 厘米。要挑最长的一条，应选哪条？",
+      "type": "single",
+      "options": [
+        "18 厘米",
+        "12 厘米",
+        "21 厘米"
+      ],
+      "answer": 2,
+      "points": 10,
+      "difficulty": "入门",
+      "source": "小小Y原创 · 举一反三补充题 · 比较大小",
+      "explanation": "单位相同，先比较十位。21 的十位是 2，比另外两个数的十位都大。",
+      "rubric": "",
+      "prerequisites": []
+    },
+    {
+      "id": "xyapply.math-003",
+      "version": 1,
+      "course": "基础数学",
+      "chapter": "加与减",
+      "skill": "加法",
+      "prompt": "上午借出 8 本书，下午又借出 5 本书。两次共借出多少本？",
+      "type": "single",
+      "options": [
+        "3 本",
+        "13 本",
+        "14 本"
+      ],
+      "answer": 1,
+      "points": 10,
+      "difficulty": "入门",
+      "source": "小小Y原创 · 举一反三补充题 · 加法",
+      "explanation": "两次借出的数量要合起来。把 5 拆成 2 和 3，先算 8 加 2 得 10，再加 3 得 13。",
+      "rubric": "",
+      "prerequisites": []
+    },
+    {
+      "id": "xyapply.logic-001",
+      "version": 1,
+      "course": "逻辑与表达",
+      "chapter": "学习方法",
+      "skill": "解释思路",
+      "prompt": "同学总是把两个新词弄混。请用两三句话给出一个区分它们的学习办法，并说明为什么这样做能帮他发现混淆。",
+      "type": "short",
+      "options": [],
+      "answer": null,
+      "points": 10,
+      "difficulty": "入门",
+      "source": "小小Y原创 · 举一反三补充题 · 解释思路",
+      "explanation": "先分别用两个词造句，再遮住词语，隔一会儿重新填空并核对。填错的位置可以暴露自己混淆的用法。",
+      "rubric": "给出具体可执行的区分办法 4 分，说明该办法怎样发现或减少混淆 4 分，表达清楚且前后相符 2 分。接受其他合理方法。",
+      "prerequisites": []
+    },
+    {
+      "id": "xyapply.logic-002",
+      "version": 1,
+      "course": "逻辑与表达",
+      "chapter": "分类",
+      "skill": "找不同",
+      "prompt": "按“能否直接用来在纸上写字”分类，下面哪件文具和另外三件不同？",
+      "type": "single",
+      "options": [
+        "铅笔",
+        "钢笔",
+        "橡皮",
+        "圆珠笔"
+      ],
+      "answer": 2,
+      "points": 10,
+      "difficulty": "入门",
+      "source": "小小Y原创 · 举一反三补充题 · 找不同",
+      "explanation": "铅笔、钢笔和圆珠笔能直接写字，橡皮主要用来擦除笔迹。分类时要一直使用题目给出的标准。",
+      "rubric": "",
+      "prerequisites": []
+    },
+    {
+      "id": "xyapply.study-001",
+      "version": 1,
+      "course": "学习方法",
+      "chapter": "记忆与复习",
+      "skill": "主动回忆",
+      "prompt": "读完一段故事后，哪些做法需要你先从记忆中找回内容？",
+      "type": "multiple",
+      "options": [
+        "照着原文逐字抄写",
+        "合上书画出事件顺序",
+        "对着原文画出人物名字",
+        "不看书说出故事结局再核对"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "points": 10,
+      "difficulty": "入门",
+      "source": "小小Y原创 · 举一反三补充题 · 主动回忆",
+      "explanation": "合书画顺序和不看书讲结局都需要先提取记忆。照抄和对照原文划线可以直接借助眼前的文字。",
+      "rubric": "",
+      "prerequisites": []
+    },
+    {
+      "id": "xyapply.study-002",
+      "version": 1,
+      "course": "学习方法",
+      "chapter": "专注",
+      "skill": "学习复盘",
+      "prompt": "你练了 10 分钟口算，做了 8 题，错的 2 题都是进位加法。写一条复盘，说明发现了什么、下次练什么、怎样检查效果。",
+      "type": "short",
+      "options": [],
+      "answer": null,
+      "points": 10,
+      "difficulty": "入门",
+      "source": "小小Y原创 · 举一反三补充题 · 学习复盘",
+      "explanation": "可以记录两处进位错误，下次专练新的进位题，并在不看答案时完成一小组再核对，比较同类错误是否减少。",
+      "rubric": "准确使用练习结果 3 分，提出针对进位加法的具体行动 4 分，说明可观察的检查方法 3 分。接受不同可行方案。",
+      "prerequisites": []
+    },
+    {
+      "id": "xyapply.data-001",
+      "version": 1,
+      "course": "数据分析入门",
+      "chapter": "数据与结论",
+      "skill": "数据质量",
+      "prompt": "每天只登记一次到馆人数。周二已登记 24 人，表里又出现一行完全相同的周二记录。做周统计前应先怎么处理？",
+      "type": "single",
+      "options": [
+        "两行都计入",
+        "核对原始记录，确认重复后只保留一条",
+        "把周二人数改成 0"
+      ],
+      "answer": 1,
+      "points": 10,
+      "difficulty": "入门",
+      "source": "小小Y原创 · 举一反三补充题 · 数据质量",
+      "explanation": "重复录入会让人数被多计。先核对日期和原始记录，确认属于同一次登记后再去重。",
+      "rubric": "",
+      "prerequisites": []
+    },
+    {
+      "id": "xyapply.data-002",
+      "version": 1,
+      "course": "数据分析入门",
+      "chapter": "统计描述",
+      "skill": "平均值",
+      "prompt": "四次练习分别用了 5、10、5、20 分钟。平均每次用了多久？",
+      "type": "single",
+      "options": [
+        "10 分钟",
+        "15 分钟",
+        "20 分钟",
+        "40 分钟"
+      ],
+      "answer": 0,
+      "points": 10,
+      "difficulty": "入门",
+      "source": "小小Y原创 · 举一反三补充题 · 平均值",
+      "explanation": "总时间是 40 分钟。平均每次的时间要用总时间除以练习次数，40 除以 4 得 10 分钟。",
+      "rubric": "",
+      "prerequisites": []
+    }
+  ]
+}

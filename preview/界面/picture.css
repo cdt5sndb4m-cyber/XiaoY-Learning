@@ -1,0 +1,162 @@
+#picDialog{width:min(810px,96vw);max-width:96vw;max-height:94dvh;margin:auto;padding:0;overflow:auto;border:0;border-radius:19px;background:white;color:#153650;box-shadow:0 26px 85px #0d294455;overflow-wrap:anywhere}
+#picDialog::backdrop{background:#0e2b44ac;backdrop-filter:blur(5px)}
+.picHead,.picLine,.picTools,.picDiff{display:flex;align-items:center;gap:12px}
+.picHead{justify-content:space-between;position:sticky;top:0;z-index:2;padding:15px 23px;background:linear-gradient(110deg,#e6f7ef,#f0f7fa);border-bottom:1px solid #cce4dc}
+.picCopy,.picWin,.picOther,.picPrompt,.picBody,.picCompare,.picSlot,.picValue{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;min-width:0}
+.picCopy{flex:1}
+#picDialog h2,#picDialog p{margin:0;line-height:1.5}
+#picDialog h2{outline:none;font-size:23px}
+#picDialog small,.picWeek small,.picLine small,#picDialog .picMessage{color:#4e6779;font-size:14px;line-height:1.55}
+#picDialog button,.picLine button{min-height:43px;padding:9px 15px;font-size:15px}
+.picBody{padding:19px 23px 22px;gap:15px;line-height:1.5}
+.picSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-weight:650;font-size:14px;color:#586f85}
+.picSteps span{padding-bottom:8px;border-bottom:3px solid #dde6ea}
+.picSteps [aria-current]{color:#116757;border-color:#198775}
+.picCue{font-size:21px}
+.picWin,.picOther,.picPrompt{padding:13px 16px;background:#e9f7f1;border-radius:12px;border-left:4px solid #208776;color:#135e51;font-size:17px}
+.picOther{background:#eff5fb;border-color:#4f89b4;color:#254866}
+.picOther p{white-space:pre-wrap}
+.picPrompt{background:#fff6e6;border-color:#d79129;color:#744515;font-size:16px}
+.picPrompt button{justify-self:start}
+.picSlots{display:flex;gap:18px}
+.picSlot{flex:1;align-content:end;position:relative;padding:14px 11px;background:#f0f6fa;border:1px solid #cddfe9;border-radius:13px}
+.picSlots .picSlot+.picSlot:before{content:"";position:absolute;top:50%;left:-19px;width:18px;border-top:2px solid #a6c5d1}
+.picSlot label{font-size:15px;font-weight:650}
+#picDialog input,#picDialog textarea{width:100%;min-width:0;font:inherit;font-size:16px;padding:11px;border:1px solid #79a6ab;border-radius:9px;background:white;color:#153650;scroll-margin-block:160px}
+#picDialog input:placeholder-shown{border-style:dashed}
+.picCompare{gap:8px}
+.picReplay{display:grid;gap:8px}
+.picPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.picFrame{display:grid;justify-items:center;gap:7px;background:#f2f6f9;padding:11px 5px;border-radius:12px}
+.picPieces{display:flex;align-items:center;gap:5px}
+.picFrame.picFull{color:#116151;background:#e7f6f0}
+.picPieces .vzTray{grid-template-columns:repeat(5,auto);gap:3px;padding:6px}
+.picPieces .vzTray i{width:clamp(12px,2vw,18px)}
+@media(max-width:580px){
+ .picPieces{flex-wrap:wrap;justify-content:center;max-width:100%}
+ .picPieces .vzTray{gap:2px;padding:4px}
+ .picPieces .vzTray i{width:10px}
+ .picPieces b{font-size:12px}
+ .picFrame strong{font-size:15px}
+}
+.picDiff{padding:10px 13px;background:#f3f7fa;border-radius:12px}
+.picDiff>strong,.picValue{flex:1;min-width:0}
+.picValue{align-self:stretch;align-content:start;gap:1px}
+.picValue.same b,#picDialog .picValue.same small:last-child{color:#106858}
+.picArt summary,.picList summary{color:#116757;font-weight:650;cursor:pointer;padding:8px 0}
+.picArt[open]>*+*{margin-top:12px}
+#picDialog .picArt .vzDiagram{margin-block:12px}
+.picMessage:empty,.picTools:empty{display:none}
+#picDialog .picBad{color:#9c381a}
+.picTools{flex-wrap:wrap;position:sticky;bottom:0;z-index:1;transform:translateZ(0);background:white;box-shadow:0 9px 0 white,0 -6px 0 white}
+#picDialog .picSubmit,#picDialog .picReturn{color:white;background:#116d60}
+.picWeek{margin-block:15px;padding:16px;border:1px solid #cee1e6;border-radius:14px;background:#f6fafb}
+.picWeek h3{margin:0 0 6px}
+.picProgress{display:grid;gap:10px;color:#f7fffe}
+.picCount{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;align-items:center;gap:10px;font-size:15px}
+.picCount progress{appearance:none;width:100%;height:11px;border:0;border-radius:10px;overflow:hidden;background:#ffffff26}
+.picCount progress::-webkit-progress-bar{background:transparent}
+.picCount progress::-webkit-progress-value{background:#8ce0c7}
+.picCount:last-child progress::-webkit-progress-value{background:#ffd583}
+.picCount progress::-moz-progress-bar{background:#8ce0c7}
+.picList{width:100%;min-width:0}
+.picLine{border-top:1px solid #d4e5e9;margin-top:10px;padding-top:11px;overflow-wrap:anywhere}
+#visualDialog .picPlan{background:#eaf7f1;color:#106456;border:1px solid #b1d6ca}
+@media(max-width:740px){
+ .picHead{padding:11px 13px}
+ #picDialog h2,.picCue{font-size:19px}
+ .picBody{padding:13px;gap:12px}
+ .picSteps{font-size:13px}
+ .picSlots{flex-direction:column;gap:10px}
+ .picSlot{padding:9px 12px}
+ .picSlot+.picSlot:before{left:24px;top:-11px;width:0;height:10px;border-left:2px solid #a6c5d1}
+ .picDiff{flex-wrap:wrap;gap:6px;padding:10px}
+ .picDiff>strong{flex-basis:100%}
+ .picValue{font-size:15px}
+ .picWin,.picPrompt,.picOther{padding:11px;font-size:16px}
+ .picTools{gap:6px}
+ #picDialog button,.picLine button{padding:9px;font-size:14px}
+ #picDialog .picTools button{flex:auto}
+ #picDialog .picSubmit{flex-basis:100%}
+}
+.picHelp,.picTraceTitle{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.picHelp{padding:6px 0;font-size:15px}
+#picSupport{width:auto;min-width:0;max-width:100%;min-height:43px;border:1px solid #aac6d0;border-radius:10px;background:#f7fafc;color:#163b55;font:inherit;padding:8px 12px}
+.picTrace{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.picTraceTitle strong{font-size:21px}
+.picTraceTitle span{color:#28526d;background:#e5f1fa;font-size:14px;border-radius:18px;padding:5px 12px;font-weight:650}
+.picTraceNote{background:#e7f7ef;color:#155c50;border-left:4px solid #16816d;padding:12px 15px;border-radius:12px;display:grid;gap:4px}
+.picTracePair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.picRound{border:1px solid #d2e1e9;background:#f3f7fa;border-radius:14px;padding:15px;display:grid;gap:6px;align-content:start;min-width:0;grid-template-columns:minmax(0,1fr)}
+.picRound:last-child{background:#f1faf7;border-color:#addace}
+@supports(grid-template-rows:subgrid){.picRound{grid-template-rows:subgrid}}
+.picRoles{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;background:white;border:1px solid #d5e5eb;border-radius:12px;padding:11px 8px}
+.picPerson{display:grid;justify-items:center;gap:4px}
+.picPerson b{display:grid;place-items:center;font-size:18px;background:#fce3ad;color:#5f431b;width:50px;height:50px;border-radius:50%}
+.picTalking b{background:#126e64;color:white;border-radius:50% 50% 50% 5px}
+.picArrow{color:#116e62;font-size:30px}
+.picRound>strong{font-size:18px}
+.picRound:last-child>strong,.picEntry.picMatch strong,#picDialog .picEntry.picMatch small:last-child{color:#116756}
+.picRound p{font-weight:600;padding-block:4px}
+.picRound .picFrame{background:white;border:1px solid #dae7ee;padding-block:9px}
+.picRound .picFull{border-color:#abd6c6;color:#0e6754}
+.picEntry{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr);align-items:center;gap:7px;border-top:1px solid #cddfe3;padding-top:7px}
+.picEntry strong{max-width:9em}
+.picEntry small:last-child{text-align:right}
+.picCurrent{border-block:1px solid #e0eaef;padding-block:4px}
+.picCurrent[open]{padding-bottom:14px}
+#picDialog .picRepeat,#picDialog .picSwitch{border:1px solid #bbdace;background:#f1f9f6;color:#145d51}
+@media(max-width:740px){
+ .picHelp{font-size:14px;padding:0}
+ #picSupport{padding:7px 5px;max-width:58%;font-size:15px}
+ .picTraceTitle strong{font-size:18px}
+ .picTracePair{gap:7px}
+ .picRound{padding:10px 8px;gap:6px}
+ .picRound>strong{font-size:16px}
+ .picRound p{font-size:14px}
+ #picDialog .picRound small{font-size:13px}
+ .picEntry{grid-template-columns:minmax(0,1fr) fit-content(45%);align-content:start;gap:1px 5px}
+ .picEntry small:last-child{grid-column:1/-1;text-align:left}
+ .picRoles{padding:9px 3px;gap:3px}
+ .picPerson b{width:34px;height:34px;font-size:14px}
+ .picPerson strong{font-size:14px}
+ .picArrow{font-size:20px}
+ .picEntry strong{max-width:none}
+ .picTraceNote{padding:10px 12px}
+ #picDialog .picTools:has(.picRepeat) button{padding-inline:6px;font-size:13px}
+}
+
+/* An open response always precedes the worked example. */
+.scPrompt,.scResponse,.scBridge,.scReview{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:15px 18px;border:1px solid #cddfe6;border-radius:14px;overflow-wrap:anywhere}
+.scPrompt{background:#eff6fb;color:#183e5b}
+.scPrompt strong{font-size:19px;line-height:1.6}
+#picDialog .scRetell{justify-self:start;padding:5px 0;min-height:34px;background:transparent;border:0;color:#116758;text-decoration:underline;text-underline-offset:4px}
+#picDialog [hidden]{display:none!important}
+.scResponse{background:#fafbf9;border-left:4px solid #49748a;white-space:pre-wrap}
+.scBridge{background:#f0faf6;border-color:#b0d8c6;color:#154f47;gap:9px}
+.scBridge>strong{font-size:19px}
+.scBridge .vzArt,.scBridge .vzNode{background-color:white}
+.scBridge .vzNode strong{font-size:18px}
+.scBridge .vzNode{padding:10px}
+.scReview{background:#fcfdfd}
+.scChoices{display:flex;flex-wrap:wrap;gap:7px}
+#picDialog .scChoice[aria-pressed=true]{color:#125748;background:#d9f3ec;border:1px solid #248b76}
+#picDialog .scStart{background:#0b645a;color:white;border:1px solid #0b645a}
+#picDialog .picTools:has(.scStart) .picReturn{color:#23495f;background:#f3f7f9;border:1px solid #c7d8e3}
+.scStatus:empty{display:none}
+.scOld{border-top:1px solid #c1dfd6}
+.scOld p{white-space:pre-wrap}
+.picLine:has(.scLink){flex-wrap:wrap}
+@media(max-width:740px){
+ .picLine:has(.scLink) .picCopy{flex-basis:100%}
+ .picLine:has(.scLink) button{flex:1}
+ .scPrompt,.scResponse,.scReview,.scBridge{padding:12px;font-size:15px}
+ .scPrompt strong,.scBridge>strong{font-size:17px}
+ .scChoices button{flex:auto}
+ .scBridge .vzNode{padding:8px 3px}
+ .scBridge .vzNode strong{font-size:16px}
+ .scBridge .vzGrid i{width:clamp(25px,9vw,39px);height:clamp(25px,9vw,39px)}
+ #picDialog .picTools:has(.scStart){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #picDialog .picTools:has(.scStart) button{font-size:14px;padding:7px 3px}
+ #picDialog .scStart{grid-column:1;grid-row:1}
+}

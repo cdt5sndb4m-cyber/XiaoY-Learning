@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "batch_id": "path.math.week1.1",
+  "type": "questions",
+  "records": [
+    {
+      "id": "path.math.ten.check",
+      "version": 1,
+      "course": "数学起步 · 从十个一到跨过十",
+      "chapter": "第 1 天 · 十个一和一个十",
+      "skill": "十个一和一个十",
+      "difficulty": "入门",
+      "type": "single",
+      "points": 1,
+      "prerequisites": [],
+      "prompt": "每包正好十枚纽扣。一包加四枚散的，总共多少枚？",
+      "options": [
+        "5",
+        "41",
+        "14"
+      ],
+      "answer": 2,
+      "explanation": "一包先换成十枚，再数十一、十二、十三、十四。5 把整包当成了一枚。",
+      "source": "原创 · math.md v1 L7 · 起点诊断"
+    },
+    {
+      "id": "path.math.ten.apply",
+      "version": 1,
+      "course": "数学起步 · 从十个一到跨过十",
+      "chapter": "第 1 天 · 十个一和一个十",
+      "skill": "十个一和一个十",
+      "difficulty": "入门",
+      "type": "single",
+      "points": 1,
+      "prerequisites": [],
+      "prompt": "盒上写着 17 枚。把十枚装成一包，余下散放。17 左边的 1 表示多少枚？",
+      "options": [
+        "10",
+        "1",
+        "7"
+      ],
+      "answer": 0,
+      "explanation": "左边的 1 表示一整包，也就是十枚。右边的 7 才是散放的枚数。",
+      "source": "原创 · math.md v1 L7 · 换例应用"
+    },
+    {
+      "id": "path.math.fill.check",
+      "version": 1,
+      "course": "数学起步 · 从十个一到跨过十",
+      "chapter": "第 2 天 · 补到十",
+      "skill": "补到十",
+      "difficulty": "入门",
+      "type": "single",
+      "points": 1,
+      "prerequisites": [
+        "path.math.ten.apply"
+      ],
+      "prompt": "一排十个车位已经停了八辆车。要填满，还能停几辆？",
+      "options": [
+        "2",
+        "3",
+        "8"
+      ],
+      "answer": 0,
+      "explanation": "八辆是起点，接着数九、十，正好两步。把八也算作一步就多算了一次。",
+      "source": "原创 · math.md v1 L17 · 起点诊断"
+    },
+    {
+      "id": "path.math.fill.apply",
+      "version": 1,
+      "course": "数学起步 · 从十个一到跨过十",
+      "chapter": "第 2 天 · 补到十",
+      "skill": "补到十",
+      "difficulty": "入门",
+      "type": "single",
+      "points": 1,
+      "prerequisites": [
+        "path.math.ten.apply"
+      ],
+      "prompt": "一盒能放十枚。已经放了四枚，再放一小袋刚好满。哪一袋合适？",
+      "options": [
+        "四枚",
+        "六枚",
+        "七枚"
+      ],
+      "answer": 1,
+      "explanation": "从四数到十要走六步。可以把四个实心点和六个空心点合起来核对。",
+      "source": "原创 · math.md v1 L17 · 换例应用"
+    },
+    {
+      "id": "path.math.bridge.check",
+      "version": 1,
+      "course": "数学起步 · 从十个一到跨过十",
+      "chapter": "第 4 天 · 凑十加法",
+      "skill": "凑十加法",
+      "difficulty": "入门",
+      "type": "single",
+      "points": 1,
+      "prerequisites": [
+        "path.math.fill.apply"
+      ],
+      "prompt": "算 9 + 4，先从四枚中移一枚给九枚。四枚那边还剩多少枚？",
+      "options": [
+        "1",
+        "4",
+        "3"
+      ],
+      "answer": 2,
+      "explanation": "四枚分成一枚和三枚。移走一枚后还剩三枚，所以最后是 10 + 3。",
+      "source": "原创 · math.md v1 L30 · 起点诊断"
+    },
+    {
+      "id": "path.math.bridge.apply",
+      "version": 1,
+      "course": "数学起步 · 从十个一到跨过十",
+      "chapter": "第 4 天 · 凑十加法",
+      "skill": "凑十加法",
+      "difficulty": "入门",
+      "type": "single",
+      "points": 1,
+      "prerequisites": [
+        "path.math.fill.apply"
+      ],
+      "prompt": "小林要算 7 + 6。哪种写法既先凑满十，又保留了原来的总数？",
+      "options": [
+        "7 + 3 + 6",
+        "7 + 3 + 3",
+        "7 + 2 + 4"
+      ],
+      "answer": 1,
+      "explanation": "七差三到十，六可以拆成三和三。第一项多算了三，第三项总数正确，但七加二只到九。",
+      "source": "原创 · math.md v1 L30 · 换例应用"
+    }
+  ]
+}

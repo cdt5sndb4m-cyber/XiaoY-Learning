@@ -1,0 +1,91 @@
+.txEntry,.txTop,.txTools,.txFlags,.txLabel{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.txEntry,.txTop{justify-content:space-between}
+.txEntry{border:1px solid #bbd4df;border-radius:13px;background:linear-gradient(105deg,#f7fbfe,#e6f1f7);padding:15px 18px;margin:13px 0;color:#1a4158;overflow-wrap:anywhere}
+.txEntry[data-state=ready],.txEntry[data-state=draft]{background:#e6f6ef;border-color:#acd8ca}
+.txEntry .txIntro,.txEntry>strong{flex:1 1 205px;min-width:0}
+.txIntro{display:grid;gap:3px}
+.txIntro small{color:#476781;font-size:14px}
+.txIntro strong{font-size:17px}
+.txEntry .txNote{margin:0}
+.txEntry button,.txTools .txStart,.txTools .txCheck,.txTools .txPlan,.txTools .txRetell{background:#12685e;color:white}
+.txEntry button:hover,.txTools button:not(.quiet):hover{background:#11524f}
+#transferDialog{width:min(1040px,96vw);max-width:96vw;max-height:94dvh;overflow:auto;color:var(--ink);background:#fff;border:0;box-shadow:0 28px 90px #0a283e4d;margin:auto;border-radius:19px;padding:0;overflow-wrap:anywhere}
+#transferDialog:has(.txForm),#transferDialog:not(:has(.txGrid)){width:min(660px,96vw)}
+#transferDialog::backdrop{background:#102b41a8;backdrop-filter:blur(4px)}
+.txTop{padding:19px 24px;background:linear-gradient(112deg,#f1f9f7,#eef4fc);border-bottom:1px solid #dce8ed}
+#transferDialog h2{font-size:23px;line-height:1.45;margin:0;outline:none}
+#transferDialog small{font-size:14px;color:#50677f}
+#transferDialog p{margin:0;white-space:pre-wrap}
+#transferDialog button{font-size:15px;min-height:42px}
+.txBody{padding:20px 24px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.txGoal,.txRecap,.txSupply{display:grid;gap:4px;background:#f1f7fa;border-radius:11px;padding:13px 17px}
+.txGoal{background:#eaf5f1;border-left:4px solid #268172}
+.txGoal strong{white-space:pre-wrap;font-size:17px;color:#184d49}
+.txForm,.txDates,.txGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.txDate{display:grid;gap:6px;background:#f3f7fb;border-radius:12px;padding:16px}
+.txDate strong{font-size:22px;font-variant-numeric:tabular-nums;color:#174d69}
+.txDate+.txDate{background:#e6f6ef}
+.txField{display:grid;gap:6px;min-width:0}
+.txField:last-child{grid-column:1/-1}
+.txField label,.txFlags label{font-weight:600;font-size:15px;margin:0}
+#transferDialog textarea,#transferDialog select{width:100%;min-width:0;font:inherit;line-height:1.6;border:1px solid #adc7d4;border-radius:9px;background:white;padding:9px 12px;color:var(--ink)}
+#transferDialog textarea{resize:vertical}
+.txNote,.txStatus{color:#50657b;font-size:14px;line-height:1.6}
+.txStatus{color:var(--bad);font-weight:600}
+.txStatus:empty,.txFlags:empty{display:none}
+.txSupply{background:#fff5e4}
+.txGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.txCard{min-width:0;display:flex;gap:6px;align-items:start;flex-direction:column;padding:15px;border-radius:13px;background:#fafcfe;border:1px solid #dae5ed}
+.txCard:last-child{border-color:#78baaf;background:#f4fcf9}
+.txLabel{font-size:17px;gap:9px}
+.txLabel b{color:#fff;background:#315877;font-size:13px;display:grid;place-items:center;width:29px;height:29px;border-radius:9px}
+.txCard:last-child .txLabel b{background:#156b61}
+.txScore{padding:3px 10px;border-radius:8px;background:#ebeff4;color:#3a546e;font-size:14px;margin:4px 0;font-variant-numeric:tabular-nums}
+.txCard[data-state=correct] .txScore{background:#d8f2e6;color:#135b4a}
+.txCard[data-state=wrong] .txScore{background:#ffeed2;color:#824606}
+.txCard .txResponse,.txCard .txPrompt{font-size:15px;line-height:1.55}
+.txPrompt{min-height:4.65em}
+.txCard .txNote{margin-top:auto!important}
+.txRecap{gap:7px}
+.txRecap>.txTools{margin-top:4px}
+#transferDialog summary,#transferDesk summary{cursor:pointer;color:#194663;font-weight:600}
+.txShare[open] summary,.txFlags{margin-bottom:9px}
+.txFlags label{display:flex;align-items:center;gap:6px}
+.txShare button{margin:8px 12px 0 0}
+.txJumps{display:none}
+.txMap{width:min(100%,302px);padding:11px 12px;background:#f3f8fa;border:1px solid #d1dfe8;border-radius:11px;margin:12px auto}
+.txMapGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#46637b;gap:1px;padding:1px}
+.txSquare{position:relative;display:grid;place-items:center;isolation:isolate;aspect-ratio:1;background:white}
+.txSquare:before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(-45deg,#95d8ca 0 5px,#5db6a9 5px 7px)}
+.txSquare:nth-child(3):before{right:25%}
+.txSquare:nth-child(6):before{right:75%}
+.txSquare span{font-size:16px;font-weight:700;color:#122f43;text-shadow:0 0 4px white}
+.txMap figcaption{font-size:13px;color:#35566b;margin-top:5px}
+.txCard details{width:100%}
+.txCard .txMap{margin:8px 0 0}
+@media(max-width:780px){
+ .txTop{position:sticky;top:0;z-index:2}
+ .txJumps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #transferDialog .txJump{font-size:14px;padding:7px 2px;background:#e9f1f7;color:#1b4966}
+ .txJump small{display:block}
+ .txCard{scroll-margin-top:105px}
+ .txMap{max-width:247px}
+
+ .txGrid{grid-template-columns:1fr}
+ .txEntry,.txTop,.txBody{padding:14px}
+ .txTop .txIntro{min-width:0;flex:1}
+ #transferDialog h2{font-size:19px}
+ #transferDialog button,.txEntry button{min-height:44px}
+ .txCard{padding:13px;gap:5px}
+ .txPrompt{min-height:0}
+ .txBody{gap:12px}
+ .txForm,.txDates{gap:9px}
+ .txForm{grid-template-columns:1fr}
+ .txDate{padding:10px}
+ .txDate strong{font-size:16px}
+ .txEntry .txOpen,.txEntry .txOffer{width:100%}
+ .txTools{gap:8px}
+ .txTools .txPlan,.txTools .txStart{width:100%}
+ .txGoal,.txRecap,.txSupply{padding:12px}
+ .txFlags{align-items:start;flex-direction:column}
+}

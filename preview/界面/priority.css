@@ -1,0 +1,56 @@
+.pfBoard,#priorityDesk,.pfResult{border:1px solid #bcded9;border-radius:16px;background:#f3faf8;padding:20px;margin:18px 0;overflow-wrap:anywhere}
+.pfBoard,#priorityDesk{color:var(--ink);min-width:0;scroll-margin:16px}
+.pfBoard h3{font-size:21px;margin:0;letter-spacing:.02em}
+.pfBoard small,#priorityDesk small{color:#496571;font-size:14px}
+.pfRow,.pfTools,.pfResult{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pfRow,.pfResult{justify-content:space-between}
+.pfCount{border-radius:20px;background:#daeee9;color:#175951;font-size:14px;font-weight:650;padding:4px 12px}
+.pfBoard .pfRow+.pfRow,.pfEvidence,.pfOutcome,.pfBoard details,.pfBoard select,.pfFields{margin-top:14px}
+.pfEvidence,.pfOutcome{border-radius:12px;border:1px solid #d6e7e5;background:#fff;padding:18px}
+.pfTopic{display:grid;gap:3px;flex:1 1 235px;min-width:0}
+.pfTopic strong{font-size:18px;white-space:pre-wrap}
+.pfTopic span{font-size:14px;color:var(--muted)}
+.pfPrompt,.pfRead{font-size:15px;margin:12px 0;white-space:pre-wrap}
+.pfPair,.pfFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pfCell{border-radius:10px;display:grid;align-content:start;gap:2px;padding:12px 15px;background:#eff4fa}
+.pfCell strong{font-size:17px;color:#164d67}
+.pfCell span{font-size:14px;color:#485e71}
+.pfCell+.pfCell{background:#fff5e4}
+.pfCell+.pfCell strong{color:#8a4d16}
+.pfChange{display:block;color:#195d58;margin-top:12px}
+.pfOutcome[data-result="correct"] .pfCell+.pfCell{background:#e6f5ef}
+.pfOutcome[data-result="correct"] .pfCell+.pfCell strong{color:#175951}
+.pfBoard summary{font-weight:600;color:var(--brand);cursor:pointer;padding:6px 0}
+.pfBoard textarea,.pfBoard select{width:100%;min-width:0;max-width:100%;font-size:16px;line-height:1.5;color:var(--ink);padding:9px 11px;background:white;border:1px solid #bbced6;border-radius:9px}
+.pfBoard textarea{resize:vertical;min-height:81px}
+.pfBoard label{font-size:15px;font-weight:600;display:inline;color:#1e435b;margin:0}
+.pfFields{gap:5px 14px}
+.pfFields label{grid-row:1}
+.pfForm .pfTools{margin:14px 0 9px}
+.pfTools select{width:auto;max-width:100%;margin:0}
+.pfSave{margin-left:auto}
+.pfSave,.pfLaunch{background:#196c64;color:white;padding:11px 20px}
+.pfSave:hover,.pfLaunch:hover{background:#13564f}
+.pfAsk small,.pfExcluded{display:block;margin-top:8px}
+.pfStatus{color:var(--bad);font-weight:600;margin:6px 0}
+.pfStatus:empty{display:none}
+@media(max-width:740px){
+ .pfBoard,#priorityDesk{padding:12px}
+ .pfBoard h3{font-size:18px}
+ .pfCount{padding:3px 8px;font-size:13px}
+ .pfEvidence,.pfOutcome{padding:12px}
+ .pfPair,.pfFields{grid-template-columns:1fr;gap:6px}
+ .pfBoard textarea{min-height:68px;padding:7px 9px}
+ .pfBoard .pfFields,.pfBoard .pfAsk,.pfForm .pfTools{margin-top:9px}
+ .pfBoard .pfPrompt{margin:8px 0}
+ .pfBoard .pfEvidence{margin-top:9px}
+ .pfBoard .pfAsk summary{font-size:15px;padding:4px 0}
+ .pfFields label{grid-row:auto}
+ .pfRow,.pfTools{gap:8px}
+ .pfCell{padding:10px 12px}
+ .pfSave,.pfLaunch{width:100%}
+ .pfTools{width:100%}
+ .pfTools select{flex:1}
+ .pfTopic strong{font-size:17px}
+ .pfBoard button,#priorityDesk button{min-height:44px}
+}

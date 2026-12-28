@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "batch_id": "path.eng.week1.1",
+  "type": "questions",
+  "records": [
+    {
+      "id": "path.eng.speaker.check",
+      "version": 1,
+      "course": "英语起步 · 读懂两个人的自我介绍",
+      "chapter": "第 1 天 · I 和 you 的指代",
+      "skill": "I 和 you 的指代",
+      "difficulty": "入门",
+      "type": "single",
+      "points": 1,
+      "prerequisites": [],
+      "prompt": "小安正在对小林说话。小安说的 I 指谁？",
+      "options": [
+        "小林",
+        "小安",
+        "两个人"
+      ],
+      "answer": 1,
+      "explanation": "说话的是小安。从她的位置出发，“我”就是小安，和谁排在左边无关。",
+      "source": "原创 · eng.md v1 L7 · 起点诊断"
+    },
+    {
+      "id": "path.eng.speaker.apply",
+      "version": 1,
+      "course": "英语起步 · 读懂两个人的自我介绍",
+      "chapter": "第 1 天 · I 和 you 的指代",
+      "skill": "I 和 you 的指代",
+      "difficulty": "入门",
+      "type": "single",
+      "points": 1,
+      "prerequisites": [],
+      "prompt": "小林对小安说 You。小安接着对小林也说 You。两个 You 依次指谁？",
+      "options": [
+        "小安、小安",
+        "小林、小安",
+        "小安、小林"
+      ],
+      "answer": 2,
+      "explanation": "每轮都要重新找听话人。第一轮小安听，第二轮小林听。",
+      "source": "原创 · eng.md v1 L7 · 换例应用"
+    },
+    {
+      "id": "path.eng.pair.check",
+      "version": 1,
+      "course": "英语起步 · 读懂两个人的自我介绍",
+      "chapter": "第 2 天 · I am 与 You are 的搭配",
+      "skill": "I am 与 You are 的搭配",
+      "difficulty": "入门",
+      "type": "single",
+      "points": 1,
+      "prerequisites": [
+        "path.eng.speaker.apply"
+      ],
+      "prompt": "小林要说“我是小林”。I ___ Lin. 空格放哪个词？",
+      "options": [
+        "am",
+        "are",
+        "you"
+      ],
+      "answer": 0,
+      "explanation": "I 后面用 am。名字放在最后，完整句子是 I am Lin.",
+      "source": "原创 · eng.md v1 L17 · 起点诊断"
+    },
+    {
+      "id": "path.eng.pair.apply",
+      "version": 1,
+      "course": "英语起步 · 读懂两个人的自我介绍",
+      "chapter": "第 2 天 · I am 与 You are 的搭配",
+      "skill": "I am 与 You are 的搭配",
+      "difficulty": "入门",
+      "type": "single",
+      "points": 1,
+      "prerequisites": [
+        "path.eng.speaker.apply"
+      ],
+      "prompt": "这次小安说“你是小林”。哪张纸条可以直接给小林看？",
+      "options": [
+        "You am Lin.",
+        "I am Lin.",
+        "You are Lin."
+      ],
+      "answer": 2,
+      "explanation": "“你”开头选 You，再配 are。I am Lin. 虽然通顺，却把小安自己说成小林了。",
+      "source": "原创 · eng.md v1 L17 · 换例应用"
+    },
+    {
+      "id": "path.eng.dialog.check",
+      "version": 1,
+      "course": "英语起步 · 读懂两个人的自我介绍",
+      "chapter": "第 4 天 · 换人后的短句含义",
+      "skill": "换人后的短句含义",
+      "difficulty": "入门",
+      "type": "single",
+      "points": 1,
+      "prerequisites": [
+        "path.eng.pair.apply"
+      ],
+      "prompt": "小林对小安说 I am Lin. You are An. 第二句在介绍谁？",
+      "options": [
+        "小林",
+        "小安",
+        "另一个人"
+      ],
+      "answer": 1,
+      "explanation": "第二句以 You 开头，指听话的小安。An 是小安的名字。",
+      "source": "原创 · eng.md v1 L28 · 起点诊断"
+    },
+    {
+      "id": "path.eng.dialog.apply",
+      "version": 1,
+      "course": "英语起步 · 读懂两个人的自我介绍",
+      "chapter": "第 4 天 · 换人后的短句含义",
+      "skill": "换人后的短句含义",
+      "difficulty": "入门",
+      "type": "single",
+      "points": 1,
+      "prerequisites": [
+        "path.eng.pair.apply"
+      ],
+      "prompt": "Bo 是小博，Yu 是小雨。小博说 I am Bo. 小雨要回应“你是小博。我是小雨。”应选哪一组？",
+      "options": [
+        "You are Bo. I am Yu.",
+        "I am Bo. You are Yu.",
+        "You are Yu. I am Bo."
+      ],
+      "answer": 0,
+      "explanation": "现在由小雨说话。她先指着对面说 You are Bo.，再指自己说 I am Yu.",
+      "source": "原创 · eng.md v1 L28 · 换例应用"
+    }
+  ]
+}

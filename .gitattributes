@@ -1,7 +1,17 @@
 * text=auto
+.gitattributes text eol=lf
+.gitignore text eol=lf
 *.cmd text eol=crlf
 *.py text eol=lf
 *.js text eol=lf
 *.css text eol=lf
 *.html text eol=lf
 *.json text eol=lf
+
+*.cjs text eol=lf
+*.md text eol=lf
+*.sha256 text eol=lf
+preview/内容/*.txt text eol=lf
+*.png binary
+*.pdf binary
+*.docx binary

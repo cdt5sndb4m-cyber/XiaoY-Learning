@@ -1,0 +1,2133 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>小小Y · 看图记忆</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#143555;background:#f4f7fa;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+body,h1,h2,p{margin:0}
+main{max-width:1080px;padding:26px 24px 45px;margin:auto}
+button,select{cursor:pointer;font:inherit}
+button{font-weight:650;border-radius:10px;background:#146c62;color:white;border:1px solid transparent;padding:9px 15px}
+button.quiet{background:#f1f6fa;border-color:#c8dce5;color:#235274}
+button:focus-visible,select:focus-visible{outline:3px solid #b87c1f;outline-offset:3px}
+button:disabled{opacity:.54;cursor:default}
+small{color:#557186;font-size:14px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:10px}
+header strong{display:flex;align-items:center;gap:10px}
+header b{color:white;background:#116b61;font-size:23px;display:grid;place-items:center;border-radius:12px;width:44px;height:44px}
+.intro{background:linear-gradient(115deg,#143350,#165e5b);color:white;display:flex;gap:22px;border-radius:22px;padding:28px 32px;align-items:center;justify-content:space-between}
+.intro p{margin:7px 0 18px;color:#dcf6ef}
+.intro button{background:white;color:#105752}
+.intro small{color:#d6f4ec}
+.intro h1{font-size:clamp(24px,4vw,32px);letter-spacing:1px}
+.intro .vzTray{gap:9px;padding:14px}
+.intro .vzTray i{width:26px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+nav button{color:#37566c;background:white;border-color:#cedee6;font-size:14px}
+nav [aria-pressed=true]{background:#16685f;color:white;border-color:#16685f}
+#gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{position:relative;display:grid;justify-items:start;text-align:left;align-content:start;gap:9px;color:#1a4059;padding:18px;background:#fff;border:1px solid #cfdee6;border-radius:16px;min-height:146px}
+.card:hover{border-color:#208274;box-shadow:0 6px 16px #21635a12}
+.card strong{font-size:18px}
+.card small{font-weight:500}
+.card b{display:inline-flex;align-items:center;min-height:38px;padding:4px 12px;background:#e6f5f1;border-radius:10px;color:#13675d;font-size:17px;letter-spacing:1px}
+.card:nth-child(3n+2) b{background:#fff1d8;color:#8c5615}
+.card:nth-child(3n+3) b{background:#e8f0fa;color:#245487}
+[hidden]{display:none!important}
+@media(max-width:850px){#gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){main{padding:15px 13px}.intro{padding:18px}.intro .vzTray{display:none}#gallery{grid-template-columns:1fr;gap:10px}.card{min-height:0;gap:4px}.card b{position:absolute;right:12px;top:10px;font-size:14px}.card strong{margin-top:12px}nav{margin:15px 0;gap:6px}nav button{padding:8px 12px}header{margin-bottom:14px}header small{font-size:12px}}
+#visualDialog{width:min(795px,96vw);max-width:96vw;max-height:94dvh;margin:auto;padding:0;overflow:auto;color:#153650;background:white;box-shadow:0 26px 85px #0d294455;border:none;border-radius:20px;overflow-wrap:anywhere}
+#visualDialog::backdrop{background:#0e2b44ac;backdrop-filter:blur(5px)}
+.vzHead,.vzNav,.vzTools,.vzLabel,.vzPreview,.vzFeedback{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vzHead{padding:14px 24px;background:#eff8f5;position:sticky;top:0;z-index:2;border-bottom:1px solid #d4e8e2}
+#visualDialog h2,#visualDialog h3,#visualDialog p{margin:0;line-height:1.5}
+#visualDialog h2{font-size:20px}
+#visualDialog h3{font-size:25px;outline:none}
+#visualDialog small,.vzPreview p,.todayPair .tdTools small{font-size:14px;line-height:1.55;color:#4e6779}
+#visualDialog button,.vzFeedback button,.vzLink{min-height:43px;padding:9px 17px;font-size:15px}
+.vzNav{padding:15px 24px 0}
+#vzPick{width:min(68%,430px);min-width:0;padding:8px 12px;font-size:16px;border-radius:10px;border:1px solid #a6c7ce;background:#fff;color:#193f59;font-weight:600}
+.vzBody{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;min-width:0;padding:17px 24px 23px}
+.vzSteps{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr));font-size:14px;font-weight:650;color:#627384}
+.vzSteps span{padding:0 3px 8px;border-bottom:3px solid #dce6ec}
+.vzSteps [aria-current]{border-color:#198778;color:#106457}
+#visualDialog .vzCue{font-size:17px;margin-top:-7px}
+.vzDiagram{display:grid;grid-template-columns:minmax(0,1fr);gap:15px}
+.vzArt{display:flex;align-items:center;justify-content:center;gap:22px;min-height:130px;padding:18px 15px;color:#173f58;background:radial-gradient(#b2cfd955 1px,transparent 1px) 0 0/16px 16px,#f2f7fa;border:1px solid #d4e3ec;border-radius:14px}
+.vzStage{display:grid;justify-items:center;gap:12px;flex:1;min-width:0}
+.vzStage strong{font-size:20px;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.vzPieces{display:flex;align-items:center;gap:9px;min-height:65px}
+.vzArrow{font-size:29px;color:#217266}
+.vzTray{display:grid;grid-template-columns:repeat(5,auto);gap:4px;align-items:center;padding:8px;background:#fff;box-shadow:0 2px 6px #1b485414;border:1px solid #c1d8e0;border-radius:10px;width:fit-content}
+.vzTray i{display:block;width:clamp(13px,2.45vw,20px);aspect-ratio:1;border-radius:50%;background:#16796e;border:1px solid #10685e;box-shadow:inset 0 -3px 0 #092b3830}
+.vzTray i.gold{background:#f5b851;border-color:#c88822}
+.vzTray i.empty{background:#f3f8f9;border:1.5px dashed #8daeb6;box-shadow:none}
+.vzMinus i.gold{background:linear-gradient(135deg,#ffe5b9 45%,#894b19 46% 54%,#ffe5b9 55%)}
+.vzBars{display:flex;align-items:end;gap:7px;border-bottom:2px solid #547780;padding:0 6px}
+.vzBars b{width:33px;text-align:center;background:#218177;color:#fff;border-radius:7px 7px 0 0}
+.vzBars:last-child b{background:#e8ae45;color:#47371b}
+.vzPerson{display:flex;align-items:center;gap:14px;font-size:23px}
+.vzPerson b{border-radius:50%;display:grid;place-items:center;width:66px;height:66px;background:#186d62;color:white}
+.vzPerson:last-child b{background:#ffcb74;color:#563d16}
+.vzGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.vzGrid i{width:41px;height:41px;border:1px solid #a4bcca;background:white;display:grid;place-items:center;border-radius:4px;font-style:normal}
+.vzGrid .whole{background:#16796e;border-color:#176b60;color:white}
+.vzGrid .half{background:linear-gradient(135deg,#f4bd59 50%,white 50%)}
+.vzNodes{display:flex;gap:17px}
+.vzNode{display:grid;gap:6px;text-align:center;align-content:center;position:relative;flex:1;min-width:0;padding:15px 10px;background:#f4f8fb;border:1px solid #d3e3eb;border-radius:13px}
+.vzNode:last-child{background:#ecf8f4;border-color:#b1dace;color:#125d52}
+.vzNode strong{font-size:22px;line-height:1.4}
+.vzNode span{font-size:15px}
+.vzNode+.vzNode:before{content:"";width:17px;border-top:2px solid #bad3dc;position:absolute;left:-18px;top:50%}
+.vzNode.redShape strong{color:#af3438;font-size:32px}
+.vzNode.blueShape strong{color:#286cc0;font-size:32px}
+.vzTip,.vzGood{padding:12px 16px;border-radius:10px;line-height:1.55;background:#fff6e6;color:#744515;border-left:4px solid #de9b31;font-size:15px}
+.vzGood{background:#e9f7f1;color:#145e50;border-color:#218c7a}
+.vzTools{justify-content:flex-start;flex-wrap:wrap}
+.vzBody>.vzTools{position:sticky;bottom:0;z-index:1;isolation:isolate;background:white;box-shadow:0 9px 0 white,0 -5px 0 white;transform:translateZ(0)}
+#visualDialog .vzMove~.vzTools .vzTry{display:none}
+#visualDialog .vzMove .vzTools button{scroll-margin-block:90px}
+#visualDialog .vzQuery{scroll-margin-block:90px}
+.vzMove{display:grid;gap:12px;background:#eaf5ef;color:#16584c;padding:15px;border-radius:10px}
+#visualDialog .vzTools button{min-height:44px}
+#visualDialog .vzMove .vzTools button{padding:9px 12px}
+.vzTools button:first-child{background:#106c60;color:white}
+.vzQuery{display:grid;gap:8px}
+.vzLabel small{font-weight:650}
+.vzChoices{display:flex;gap:8px}
+#visualDialog .vzChoice{flex:1;min-width:0;overflow-wrap:anywhere;background:white;color:#21495f;border:1px solid #b4cad7}
+#visualDialog .vzChoice[aria-pressed=true]{background:#e4f3fb;border:2px solid #2d7097;padding-block:8px}
+#visualDialog [data-state=ok] .vzChoice[aria-pressed=true]{background:#e3f6ec;color:#165c4c;border-color:#197c68;opacity:1}
+#visualDialog [data-state=miss] .vzChoice[aria-pressed=true]{background:#fff4df;color:#864210;border-color:#c08022}
+#visualDialog [data-state=miss] small{color:#995808}
+#visualDialog [data-state=ok] small{color:#126454}
+.vzStatus{background:#eff5fb;color:#2f536d;border-radius:10px;padding:10px 13px;font-size:15px}
+.vzFeedback{border-radius:13px;margin:14px 0;padding:16px;background:#e9f6f1;border:1px solid #bfdfd2;justify-content:flex-start}
+.vzFeedback .tdCopy{flex:1;font-size:15px}
+.vzFeedback strong{font-size:18px;color:#135c51}
+.vzMark,.vzMini b{display:grid;place-items:center;background:#146958;color:white;width:39px;height:39px;font-size:22px;font-weight:650;border-radius:50%}
+.vzLink{margin-top:9px}
+.vzPreview{width:100%;flex:1}
+#mapTeaser{background:linear-gradient(125deg,#fff 15%,#f0f8fa);border-color:#c4dfe5}
+#mapTeaser p{margin:0}
+.vzMini{display:flex;align-items:center;gap:5px;padding:10px;border-radius:14px;background:#dfedf3}
+.vzMini .vzTray i{width:15px}
+.vzMini .vzArt{padding:0;min-height:0}
+.vzMini .vzGrid i{width:17px;height:17px;font-size:10px}
+@media(max-width:970px){.vzMini{padding:6px}.vzMini .vzTray i{width:12px}.vzPreview{flex-wrap:wrap}}
+@media(max-width:740px){
+ .vzHead{padding:10px 15px}
+ .vzNav{padding:12px 14px 0;gap:7px}
+ #vzPick{padding:9px 6px;font-size:15px;width:65%}
+ #visualDialog .vzNav small{font-size:12px}
+ .vzBody{gap:11px;padding:14px}
+ #visualDialog h3{font-size:21px}
+ #visualDialog .vzCue{font-size:16px;margin-top:-4px}
+ .vzSteps{font-size:13px}
+ .vzSteps span{padding-inline:0}
+ .vzNodes{gap:6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .vzNodes:has(> :nth-child(4)),.vzNodes:not(:has(> :nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vzNode{padding:10px 4px;gap:4px}
+ .vzNode+.vzNode:before{display:none}
+ .vzNode strong{font-size:17px}
+ .vzNode span{font-size:13px}
+ .vzArt{padding:11px 6px;gap:10px;min-height:100px}
+ .vzArt:has(.vzStage){flex-direction:column;gap:0}
+ .vzStage{gap:3px}
+ .vzArt:has(.vzStage) .vzArrow{line-height:1;transform:rotate(90deg);font-size:21px}
+ .vzStage strong{font-size:16px}
+ .vzPieces{min-height:51px}
+ .vzTray i{width:16px}
+ .vzTray{padding:6px}
+ .vzPerson{font-size:17px;gap:7px}
+ .vzPerson b{width:45px;height:45px}
+ #visualDialog button{padding:9px 12px}
+ #visualDialog .vzTools{gap:6px}
+ #visualDialog .vzTools button{padding:9px 8px;font-size:14px}
+ #visualDialog .vzMove .vzTools button{flex:1 1 43%}
+ #visualDialog .vzChoice{padding-inline:5px}
+ .vzTip,.vzGood{padding:10px 12px}
+ .vzFeedback{flex-wrap:wrap;padding:13px}
+ .vzFeedback .tdCopy{min-width:75%}
+ .vzMark{width:30px;height:30px;font-size:18px}
+ .vzFeedback button{width:100%}
+ .vzPreview{flex-wrap:nowrap;gap:7px}
+ .vzMini b{width:28px;height:28px;font-size:15px}
+ .vzMini .vzTray i{width:10px}
+}
+@media(max-width:360px){.vzMini{display:none}.vzBars b{width:24px}.vzTray i{width:12px}.vzSteps{font-size:12px}}
+
+#picDialog{width:min(810px,96vw);max-width:96vw;max-height:94dvh;margin:auto;padding:0;overflow:auto;border:0;border-radius:19px;background:white;color:#153650;box-shadow:0 26px 85px #0d294455;overflow-wrap:anywhere}
+#picDialog::backdrop{background:#0e2b44ac;backdrop-filter:blur(5px)}
+.picHead,.picLine,.picTools,.picDiff{display:flex;align-items:center;gap:12px}
+.picHead{justify-content:space-between;position:sticky;top:0;z-index:2;padding:15px 23px;background:linear-gradient(110deg,#e6f7ef,#f0f7fa);border-bottom:1px solid #cce4dc}
+.picCopy,.picWin,.picOther,.picPrompt,.picBody,.picCompare,.picSlot,.picValue{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;min-width:0}
+.picCopy{flex:1}
+#picDialog h2,#picDialog p{margin:0;line-height:1.5}
+#picDialog h2{outline:none;font-size:23px}
+#picDialog small,.picWeek small,.picLine small,#picDialog .picMessage{color:#4e6779;font-size:14px;line-height:1.55}
+#picDialog button,.picLine button{min-height:43px;padding:9px 15px;font-size:15px}
+.picBody{padding:19px 23px 22px;gap:15px;line-height:1.5}
+.picSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-weight:650;font-size:14px;color:#586f85}
+.picSteps span{padding-bottom:8px;border-bottom:3px solid #dde6ea}
+.picSteps [aria-current]{color:#116757;border-color:#198775}
+.picCue{font-size:21px}
+.picWin,.picOther,.picPrompt{padding:13px 16px;background:#e9f7f1;border-radius:12px;border-left:4px solid #208776;color:#135e51;font-size:17px}
+.picOther{background:#eff5fb;border-color:#4f89b4;color:#254866}
+.picOther p{white-space:pre-wrap}
+.picPrompt{background:#fff6e6;border-color:#d79129;color:#744515;font-size:16px}
+.picPrompt button{justify-self:start}
+.picSlots{display:flex;gap:18px}
+.picSlot{flex:1;align-content:end;position:relative;padding:14px 11px;background:#f0f6fa;border:1px solid #cddfe9;border-radius:13px}
+.picSlots .picSlot+.picSlot:before{content:"";position:absolute;top:50%;left:-19px;width:18px;border-top:2px solid #a6c5d1}
+.picSlot label{font-size:15px;font-weight:650}
+#picDialog input,#picDialog textarea{width:100%;min-width:0;font:inherit;font-size:16px;padding:11px;border:1px solid #79a6ab;border-radius:9px;background:white;color:#153650;scroll-margin-block:160px}
+#picDialog input:placeholder-shown{border-style:dashed}
+.picCompare{gap:8px}
+.picReplay{display:grid;gap:8px}
+.picPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.picFrame{display:grid;justify-items:center;gap:7px;background:#f2f6f9;padding:11px 5px;border-radius:12px}
+.picPieces{display:flex;align-items:center;gap:5px}
+.picFrame.picFull{color:#116151;background:#e7f6f0}
+.picPieces .vzTray{grid-template-columns:repeat(5,auto);gap:3px;padding:6px}
+.picPieces .vzTray i{width:clamp(12px,2vw,18px)}
+@media(max-width:580px){
+ .picPieces{flex-wrap:wrap;justify-content:center;max-width:100%}
+ .picPieces .vzTray{gap:2px;padding:4px}
+ .picPieces .vzTray i{width:10px}
+ .picPieces b{font-size:12px}
+ .picFrame strong{font-size:15px}
+}
+.picDiff{padding:10px 13px;background:#f3f7fa;border-radius:12px}
+.picDiff>strong,.picValue{flex:1;min-width:0}
+.picValue{align-self:stretch;align-content:start;gap:1px}
+.picValue.same b,#picDialog .picValue.same small:last-child{color:#106858}
+.picArt summary,.picList summary{color:#116757;font-weight:650;cursor:pointer;padding:8px 0}
+.picArt[open]>*+*{margin-top:12px}
+#picDialog .picArt .vzDiagram{margin-block:12px}
+.picMessage:empty,.picTools:empty{display:none}
+#picDialog .picBad{color:#9c381a}
+.picTools{flex-wrap:wrap;position:sticky;bottom:0;z-index:1;transform:translateZ(0);background:white;box-shadow:0 9px 0 white,0 -6px 0 white}
+#picDialog .picSubmit,#picDialog .picReturn{color:white;background:#116d60}
+.picWeek{margin-block:15px;padding:16px;border:1px solid #cee1e6;border-radius:14px;background:#f6fafb}
+.picWeek h3{margin:0 0 6px}
+.picProgress{display:grid;gap:10px;color:#f7fffe}
+.picCount{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;align-items:center;gap:10px;font-size:15px}
+.picCount progress{appearance:none;width:100%;height:11px;border:0;border-radius:10px;overflow:hidden;background:#ffffff26}
+.picCount progress::-webkit-progress-bar{background:transparent}
+.picCount progress::-webkit-progress-value{background:#8ce0c7}
+.picCount:last-child progress::-webkit-progress-value{background:#ffd583}
+.picCount progress::-moz-progress-bar{background:#8ce0c7}
+.picList{width:100%;min-width:0}
+.picLine{border-top:1px solid #d4e5e9;margin-top:10px;padding-top:11px;overflow-wrap:anywhere}
+#visualDialog .picPlan{background:#eaf7f1;color:#106456;border:1px solid #b1d6ca}
+@media(max-width:740px){
+ .picHead{padding:11px 13px}
+ #picDialog h2,.picCue{font-size:19px}
+ .picBody{padding:13px;gap:12px}
+ .picSteps{font-size:13px}
+ .picSlots{flex-direction:column;gap:10px}
+ .picSlot{padding:9px 12px}
+ .picSlot+.picSlot:before{left:24px;top:-11px;width:0;height:10px;border-left:2px solid #a6c5d1}
+ .picDiff{flex-wrap:wrap;gap:6px;padding:10px}
+ .picDiff>strong{flex-basis:100%}
+ .picValue{font-size:15px}
+ .picWin,.picPrompt,.picOther{padding:11px;font-size:16px}
+ .picTools{gap:6px}
+ #picDialog button,.picLine button{padding:9px;font-size:14px}
+ #picDialog .picTools button{flex:auto}
+ #picDialog .picSubmit{flex-basis:100%}
+}
+.picHelp,.picTraceTitle{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.picHelp{padding:6px 0;font-size:15px}
+#picSupport{width:auto;min-width:0;max-width:100%;min-height:43px;border:1px solid #aac6d0;border-radius:10px;background:#f7fafc;color:#163b55;font:inherit;padding:8px 12px}
+.picTrace{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.picTraceTitle strong{font-size:21px}
+.picTraceTitle span{color:#28526d;background:#e5f1fa;font-size:14px;border-radius:18px;padding:5px 12px;font-weight:650}
+.picTraceNote{background:#e7f7ef;color:#155c50;border-left:4px solid #16816d;padding:12px 15px;border-radius:12px;display:grid;gap:4px}
+.picTracePair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.picRound{border:1px solid #d2e1e9;background:#f3f7fa;border-radius:14px;padding:15px;display:grid;gap:6px;align-content:start;min-width:0;grid-template-columns:minmax(0,1fr)}
+.picRound:last-child{background:#f1faf7;border-color:#addace}
+@supports(grid-template-rows:subgrid){.picRound{grid-template-rows:subgrid}}
+.picRoles{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;background:white;border:1px solid #d5e5eb;border-radius:12px;padding:11px 8px}
+.picPerson{display:grid;justify-items:center;gap:4px}
+.picPerson b{display:grid;place-items:center;font-size:18px;background:#fce3ad;color:#5f431b;width:50px;height:50px;border-radius:50%}
+.picTalking b{background:#126e64;color:white;border-radius:50% 50% 50% 5px}
+.picArrow{color:#116e62;font-size:30px}
+.picRound>strong{font-size:18px}
+.picRound:last-child>strong,.picEntry.picMatch strong,#picDialog .picEntry.picMatch small:last-child{color:#116756}
+.picRound p{font-weight:600;padding-block:4px}
+.picRound .picFrame{background:white;border:1px solid #dae7ee;padding-block:9px}
+.picRound .picFull{border-color:#abd6c6;color:#0e6754}
+.picEntry{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr);align-items:center;gap:7px;border-top:1px solid #cddfe3;padding-top:7px}
+.picEntry strong{max-width:9em}
+.picEntry small:last-child{text-align:right}
+.picCurrent{border-block:1px solid #e0eaef;padding-block:4px}
+.picCurrent[open]{padding-bottom:14px}
+#picDialog .picRepeat,#picDialog .picSwitch{border:1px solid #bbdace;background:#f1f9f6;color:#145d51}
+@media(max-width:740px){
+ .picHelp{font-size:14px;padding:0}
+ #picSupport{padding:7px 5px;max-width:58%;font-size:15px}
+ .picTraceTitle strong{font-size:18px}
+ .picTracePair{gap:7px}
+ .picRound{padding:10px 8px;gap:6px}
+ .picRound>strong{font-size:16px}
+ .picRound p{font-size:14px}
+ #picDialog .picRound small{font-size:13px}
+ .picEntry{grid-template-columns:minmax(0,1fr) fit-content(45%);align-content:start;gap:1px 5px}
+ .picEntry small:last-child{grid-column:1/-1;text-align:left}
+ .picRoles{padding:9px 3px;gap:3px}
+ .picPerson b{width:34px;height:34px;font-size:14px}
+ .picPerson strong{font-size:14px}
+ .picArrow{font-size:20px}
+ .picEntry strong{max-width:none}
+ .picTraceNote{padding:10px 12px}
+ #picDialog .picTools:has(.picRepeat) button{padding-inline:6px;font-size:13px}
+}
+
+/* An open response always precedes the worked example. */
+.scPrompt,.scResponse,.scBridge,.scReview{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:15px 18px;border:1px solid #cddfe6;border-radius:14px;overflow-wrap:anywhere}
+.scPrompt{background:#eff6fb;color:#183e5b}
+.scPrompt strong{font-size:19px;line-height:1.6}
+#picDialog .scRetell{justify-self:start;padding:5px 0;min-height:34px;background:transparent;border:0;color:#116758;text-decoration:underline;text-underline-offset:4px}
+#picDialog [hidden]{display:none!important}
+.scResponse{background:#fafbf9;border-left:4px solid #49748a;white-space:pre-wrap}
+.scBridge{background:#f0faf6;border-color:#b0d8c6;color:#154f47;gap:9px}
+.scBridge>strong{font-size:19px}
+.scBridge .vzArt,.scBridge .vzNode{background-color:white}
+.scBridge .vzNode strong{font-size:18px}
+.scBridge .vzNode{padding:10px}
+.scReview{background:#fcfdfd}
+.scChoices{display:flex;flex-wrap:wrap;gap:7px}
+#picDialog .scChoice[aria-pressed=true]{color:#125748;background:#d9f3ec;border:1px solid #248b76}
+#picDialog .scStart{background:#0b645a;color:white;border:1px solid #0b645a}
+#picDialog .picTools:has(.scStart) .picReturn{color:#23495f;background:#f3f7f9;border:1px solid #c7d8e3}
+.scStatus:empty{display:none}
+.scOld{border-top:1px solid #c1dfd6}
+.scOld p{white-space:pre-wrap}
+.picLine:has(.scLink){flex-wrap:wrap}
+@media(max-width:740px){
+ .picLine:has(.scLink) .picCopy{flex-basis:100%}
+ .picLine:has(.scLink) button{flex:1}
+ .scPrompt,.scResponse,.scReview,.scBridge{padding:12px;font-size:15px}
+ .scPrompt strong,.scBridge>strong{font-size:17px}
+ .scChoices button{flex:auto}
+ .scBridge .vzNode{padding:8px 3px}
+ .scBridge .vzNode strong{font-size:16px}
+ .scBridge .vzGrid i{width:clamp(25px,9vw,39px);height:clamp(25px,9vw,39px)}
+ #picDialog .picTools:has(.scStart){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #picDialog .picTools:has(.scStart) button{font-size:14px;padding:7px 3px}
+ #picDialog .scStart{grid-column:1;grid-row:1}
+}
+
+/* Shared by the learner and the portable, in-memory practice. */
+.pcBody{gap:13px}
+.pcBody textarea{resize:vertical}
+.pcSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0;padding:0 0 4px;color:#536e81;isolation:isolate}
+.pcSteps li{display:flex;gap:8px;position:relative;align-items:center;justify-content:center;font-weight:650;font-size:15px}
+.pcSteps li::after{content:"";position:absolute;background:#dbe6ea;height:2px;inset-inline:0;top:50%;z-index:-1}
+.pcSteps li:first-child::after{left:45%}
+.pcSteps li:last-child::after{right:45%}
+.pcSteps b{background:#f1f5f9;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;border:1px solid #ccdce5;box-shadow:0 0 0 5px white}
+.pcSteps span{padding-right:7px;background:white}
+.pcSteps .pcPassed b{background:#147669;border-color:#147669;color:white}
+.pcSteps [aria-current] b{background:#ffe8b8;color:#804e0e;border-color:#fac16a}
+.pcSteps .pcPassed,.pcSteps [aria-current]{color:#135d54}
+.pcSteps .pcPassed::after{background:#65b69e}
+.pcQueue,.pcShare,.pcAdvice,.pcPlan,.pcMoment,.pcPayoff,.pcSuggestion,.pcFollow,.pcStat{display:grid;min-width:0;grid-template-columns:minmax(0,1fr);gap:8px}
+.pcQueue{margin-top:13px;padding-top:13px;border-top:1px solid #c8dfe4;align-self:stretch;width:100%}
+.pcQueue .pcLine{margin-top:0}
+.pcQueue>.pcLine{padding-top:0;border:0}
+.pcLine button{flex-shrink:0}
+.pcLine small,.pcQueue summary{font-size:14px}
+.pcQueue details{min-width:0}
+.pcShare{border-radius:13px;background:#f3f8fa;border:1px solid #d9e6eb;padding:13px 16px}
+.pcOptions,.pcTitleLine{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.pcTitleLine{justify-content:space-between}
+.pcTitleLine strong{font-size:19px}
+.pcOptions label{display:flex;align-items:center;gap:8px;border-radius:10px;padding:6px 10px;font-size:15px;font-weight:600;color:#315570;border:1px solid #c6d9e2;background:white;cursor:pointer;min-height:41px}
+.pcOptions label:has(:checked){background:#def4eb;color:#115d52;border-color:#6cb09a}
+#picDialog .pcOptions input{width:18px;height:18px;margin:0;padding:0;accent-color:#147669}
+.pcPreview{padding:12px 14px;border-radius:10px;background:white;white-space:pre-wrap;user-select:text;color:#213f58}
+.pcBody .pcMore{border-bottom:1px solid #dce7ec;padding-bottom:5px;min-width:0}
+.pcBody .pcMore[open]{padding-bottom:13px}
+.pcMore[open]>summary{color:#123f58}
+.pcPlan{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px}
+.pcPlan>:last-child{grid-column:2;grid-row:1/span 2}
+.pcField select{padding:10px;border:1px solid #80a6b3;background:white;min-width:0;width:100%;font:inherit;font-size:16px;border-radius:9px;color:#123952;scroll-margin-block:160px}
+.pcField{align-content:start;background:#f6f9fa;padding:13px 15px}
+.pcField:focus-within{background:#f3faf7;border-color:#72b2a3}
+.pcSuggestion{padding-top:6px;gap:5px;font-size:15px;color:#145f54}
+.pcAdvice,.pcFollow{border-left:4px solid #e5a334;border-radius:12px;background:#fff6e3;color:#754617;padding:14px 16px;white-space:pre-wrap}
+.pcAdvice strong{font-size:19px}
+.pcFollow{gap:3px}
+#picDialog .pcEnter,#picDialog .pcReady,#picDialog .pcCopy,#picDialog .pcInsert,#picDialog .pcAdopt{justify-self:start;background:#e6f6f0;color:#0e5a4e;border:1px solid #82bcae}
+#picDialog .pcEnter,#picDialog .pcReady{background:#176f63;color:white;border:1px solid #176f63}
+#picDialog .pcPause{justify-self:start;padding:3px 0;border:0;background:transparent;text-decoration:underline;text-underline-offset:4px;color:#4b667b;font-size:14px}
+.pcBody .scPrompt p,.pcBody .scPrompt strong,.pcBody .pcMoment p{white-space:pre-wrap}
+.pcPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pcMoment{background:#f4f8fa;border:1px solid #d3e1e8;border-radius:14px;padding:14px;grid-template-rows:auto 1fr auto}
+.pcMoment:last-child{background:#eef9f6;border-color:#a9d6c8}
+.pcMoment .scResponse{padding:10px;background:white;font-size:15px}
+.pcMoment:last-child .scResponse{border-left-color:#218879}
+.pcAnswer mark{background:#ffdf92;color:#533500;border-radius:3px;box-decoration-break:clone}
+.pcPayoff{position:relative;background:linear-gradient(115deg,#163e56,#16695f);color:#fbffff;border-radius:16px;padding:18px 20px}
+#picDialog .pcPayoff small{color:#d9f2ec}
+.pcPayoff blockquote{margin:0;font-size:21px;line-height:1.5;color:#ffdf9b;font-weight:700;white-space:pre-wrap}
+.pcPayoff blockquote::before{content:"「"}
+.pcPayoff blockquote::after{content:"」"}
+.pcPayoff .pcNote{white-space:pre-wrap;padding-top:9px;border-top:1px solid #dfffff40}
+.pcStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.pcStat{padding:10px 12px;background:white;border-radius:12px;border:1px solid #d6e6ed;color:#154e68}
+.pcStat strong{font-size:20px}
+.pcStat progress{width:100%;height:10px;accent-color:#1a7168}
+.pcStat:last-child progress{accent-color:#d18a20}
+#picDialog .pcBody :is(input,textarea,button,select,summary):focus-visible{outline:3px solid #ae7417;outline-offset:2px}
+@media(max-width:740px){
+ .pcSteps li{font-size:14px;gap:4px}
+ .pcSteps b{width:23px;height:23px;box-shadow:0 0 0 2px white}
+ .pcSteps span{padding-right:4px}
+ .pcBody{gap:10px}
+ .pcPlan,.pcPair{grid-template-columns:minmax(0,1fr);gap:9px}
+ .pcPlan>:last-child{grid-area:auto}
+ .pcShare,.pcPayoff,.pcMoment,.pcAdvice,.pcFollow{padding:11px 12px}
+ .pcAdvice strong,.pcPayoff strong{font-size:17px}
+ .pcPayoff blockquote{font-size:19px}
+ .pcOptions{gap:6px}
+ .pcOptions label{padding:6px 7px;font-size:14px}
+ .pcPreview{font-size:15px;padding:9px 10px}
+ .pcStats{gap:6px}
+ .pcStat{padding:8px}
+ .pcStat strong{font-size:17px}
+ .pcLine{gap:7px}
+ #picDialog .pcBody .picTools{display:flex;gap:6px}
+ #picDialog .pcBody .picTools button{font-size:14px;padding-inline:9px}
+}
+@media(max-width:360px){
+ .pcSteps li{display:grid;justify-items:center}
+ .pcSteps li::after{top:13px}
+ .pcLine{flex-wrap:wrap}
+ .pcLine .picCopy{min-width:105px}
+}
+
+/* A shared table for manipulating objects and replaying the saved first check. */
+#labDialog{--ink:#133752;--mint:#10675d;width:min(830px,96vw);max-width:96vw;max-height:94dvh;margin:auto;padding:0;overflow:auto;overflow-wrap:anywhere;border:0;border-radius:20px;color:var(--ink);background:white;box-shadow:0 24px 90px #071d3152;line-height:1.55}
+#labDialog::backdrop{background:#112b4199;backdrop-filter:blur(4px)}
+#labDialog :is(p,h2){margin:0;line-height:1.55}
+#labDialog h2{font-size:24px;outline:none}
+#labDialog small{font-size:14px;line-height:1.5;color:#506b7c}
+#labDialog [hidden]{display:none!important}
+#labDialog button{min-height:44px;border-radius:11px;font-size:15px;padding:9px 16px;font-weight:650;cursor:pointer;touch-action:manipulation;line-height:1.45}
+#labDialog button:disabled{cursor:default;opacity:.54}
+#labDialog :is(button,summary):focus-visible{outline:3px solid #af7214;outline-offset:3px}
+#labDialog button:active:not(:disabled){transform:translateY(1px)}
+#labDialog summary{cursor:pointer;color:var(--mint);font-weight:650;padding-block:6px}
+.lbHead,.lbFooter,.lbScene,.lbControls,.lbChoices,.lbTowers,.lbOrder,.lbLetters,.lbActors,.lbMemo{display:flex;gap:12px;align-items:center;justify-content:center}
+.lbBody,.lbArea,.lbPlate,.lbBoard,.lbTrace,.lbAsk,.lbPraise,.lbTip,.lbSlot,.lbPhrase,.lbRows,.lbBefore,.lbAfter,.lbMemoCell,.lbLabels{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+.lbHead{position:sticky;top:0;z-index:3;justify-content:space-between;padding:15px 23px;background:linear-gradient(120deg,#e6f5ee,#eaf6fa);border-bottom:1px solid #c6dfd9}
+.lbLabels{gap:2px}
+#labDialog .lbCategory{color:#12645b;font-weight:650}
+.lbClose{flex-shrink:0}
+.lbBody{padding:20px 24px 23px;gap:15px}
+.lbQuestion{font-size:18px;font-weight:600}
+.lbFooter{position:sticky;bottom:0;z-index:2;flex-wrap:wrap;justify-content:flex-start;gap:8px;background:white;box-shadow:0 -8px 0 white,0 7px 0 white}
+/* Repaint the controls and note when an explanation expands a centered dialog. */
+#labDialog .lbFooter,#labDialog .lbBody>small{transform:translateZ(0)}
+.lbBoard{background:radial-gradient(circle,#99bace49 1px,transparent 1px) 0 0/17px 17px,#f1f7fa;border:1px solid #cbdfe9;padding:22px;border-radius:17px;gap:17px;justify-items:center;container-type:inline-size}
+.lbBoard>small{text-align:center}
+.lbTip,.lbAsk,.lbLive,.lbPraise,.lbTrace{padding:14px 17px;border-radius:13px;background:#eaf7f2;color:#135e51}
+.lbTip,.lbAsk{background:#fff6e5;border-left:4px solid #e7a740;color:#724619;gap:4px}
+.lbLive:empty{display:none}
+.lbLive[data-state=retry]{background:#fff3de;color:#704313;border-left:4px solid #d7942f}
+.lbPraise,.lbIntro{background:linear-gradient(116deg,#143752,#17695f);color:white}
+.lbPraise strong{font-size:20px}
+#labDialog :is(.lbPraise,.lbIntro) small{color:#c8f2e7}
+.lbIntro{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px 20px;padding:17px 20px;border-radius:15px}
+.lbIntro strong{font-size:28px;line-height:1.25;color:#ffe1a0}
+.lbIntro progress{grid-column:1/-1;width:100%;border:0;border-radius:10px;height:9px;appearance:none;background:#ffffff35;accent-color:#f5c671}
+.lbIntro progress::-webkit-progress-bar{background:#ffffff35;border-radius:10px}
+.lbIntro progress::-webkit-progress-value{background:#ffda8b;border-radius:10px}
+.lbGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#labDialog .lbTile{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;align-content:start;gap:4px;background:white;border:1px solid #c8dbe4;border-radius:13px;color:#143f5a;text-align:left;padding:14px;min-height:105px}
+.lbTile strong{font-size:17px}
+#labDialog .lbTile span{font-weight:450;color:#456379;font-size:14px}
+#labDialog .lbTile[data-stored=true]{background:#ecfaf2;border-color:#9ed7bd;color:#11645a}
+#labDialog .lbTile:hover{border-color:#17685f;background:#f2fcf9}
+.lbScene{width:100%;min-height:142px;gap:22px}
+.lbScene>strong,.lbCompare>b{font-size:23px;color:var(--mint)}
+.lbPlate{justify-items:center;gap:12px;text-align:center;align-items:end;flex:1}
+.lbTray{width:max-content;display:grid;grid-template-columns:repeat(5,auto);align-items:center;align-content:center;gap:6px;min-height:88px;border:1px solid #b7cfdc;background:white;padding:10px;border-radius:13px;box-shadow:0 3px 0 #143b5512}
+.lbTray i{width:clamp(10px,5.55cqw,28px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#197d70;color:white;border:1px solid #076353;box-shadow:inset 0 -4px 0 #062b3528;font-style:normal;font-size:clamp(10px,4.2cqw,18px)}
+.lbTray i.warm{background:#f8bc54;border-color:#ca861e}
+.lbTray i.vacant{background:#edf5f8;border:1px dashed #8ca6b5;box-shadow:none}
+.lbTray i.over{background:#e28348;border-color:#a84620;outline:2px dashed #bc5b24;outline-offset:1px}
+.lbTray:empty{width:clamp(65px,32cqw,145px);border-style:dashed}
+.lbSquare i,.lbTape i{border-radius:4px}
+.lbBadge.lbTray{grid-template-columns:repeat(2,auto)}
+.lbControls{padding:7px 8px;background:white;border:1px solid #ccdee6;border-radius:15px}
+.lbControls strong{min-width:48px;text-align:center;font-size:21px;font-variant-numeric:tabular-nums}
+.lbRibbons{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:14px}
+.lbTape.lbTray{grid-template-columns:repeat(10,auto);min-height:0;gap:4px;padding:7px}
+.lbTape i{width:clamp(10px,7.5cqw,33px)}
+.lbTowers{width:min(100%,480px);align-items:stretch;gap:12px}
+#labDialog .lbTower{display:grid;gap:6px;grid-template-rows:auto 1fr auto;flex:1;min-width:0;padding:13px 6px;border-radius:15px;font-size:16px;color:var(--ink);text-align:center;background:white;border:1px solid #b8d1dd;position:relative;box-shadow:0 3px 0 #d9e8ee;align-items:end}
+#labDialog .lbTower[aria-pressed=true]{border-color:#117367;outline:2px solid #117367;background:#e2f7ef;box-shadow:0 4px 0 #9bd4c3}
+.lbTower strong{font-size:22px;font-variant-numeric:tabular-nums}
+.lbStack{height:184px;display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;gap:3px;padding:0 2px 2px;border-bottom:2px solid #bfd4df}
+.lbStack i{display:block;background:#578dc7;box-shadow:inset 0 -3px #16375e27;border-radius:4px;flex:none;height:calc((100% + 3px) / var(--stack-units) - 3px);width:min(100%,86px)}
+.lbMint i{background:#23a08c}
+.lbGold i{background:#f3b34f}
+.lbTower[aria-pressed=true] i:last-child{transform:translateY(-6px);outline:2px solid #133e57;outline-offset:1px}
+.lbTrace{background:#f4f8fb;border:1px solid #d3e3ea}
+.lbCompare{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.lbBefore,.lbAfter{gap:4px;background:white;border-radius:10px;padding:10px 12px;align-self:stretch}
+.lbBefore{color:#425e70}.lbAfter{background:#daf4e9;color:#10594e}
+.lbLetters,.lbTiles{width:min(100%,410px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#labDialog .lbPiece{font-size:clamp(22px,9cqw,36px);font-weight:700;position:relative;padding:2px;display:grid;place-items:center;aspect-ratio:1;background:white;border:1px solid #b6d0df;box-shadow:0 3px 0 #cedfe7;color:#173d57;border-radius:10px}
+#labDialog .lbPiece[data-on=true]{outline:3px solid #0c6e5d;outline-offset:1px}
+#labDialog .lbPiece b{width:52%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:white;color:#105e50;box-shadow:0 0 0 2px #115e55;font-size:.78em}
+#labDialog .lbPiece.lbfull{background:#649ada}
+#labDialog .lbPiece.lbhalf{background:linear-gradient(135deg,#649ada 50%,white 50%)}
+.lbRows{width:100%;gap:10px}
+.lbChoiceRow{display:flex;align-items:center;justify-content:space-between;gap:12px;background:white;border:1px solid #d1e1e9;border-radius:13px;padding:13px 15px}
+.lbChoices{gap:7px;flex-wrap:wrap;max-width:100%}
+.lbActors{justify-content:start;font-size:14px;gap:9px;color:#395870}
+.lbActors b{padding:3px 10px;background:#dbf5e9;color:#116457;border-radius:10px 10px 10px 2px}
+.lbPick{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px;color:#135e51;font-weight:650}
+#labDialog .lbPick[aria-pressed=true]{background:#dcf5eb;border:1px solid #228c7c;box-shadow:inset 0 -2px #228c7c;color:#105e4f}
+.lbSymbol{width:19px;aspect-ratio:1;background:#eda633;border:1px solid #b57710;flex-shrink:0}
+.lbShape0,.lbShape1{border-radius:50%}
+.lbShape1,.lbShapeblueSquare,.lbShapeblueRound{background:#507fbf;border-color:#2c64a6}
+.lbShapeblueRound{border-radius:50%}
+.lbTransfer{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;border-radius:15px;border:1px solid #bad8cc;padding:15px;background:#ecf8f3}
+.lbTransfer>strong{color:#135e51;font-size:19px}
+.lbTransfer .lbCompare{align-items:stretch}
+.lbTransfer .lbCompare>b{align-self:center}
+.lbTransfer .lbAfter,.lbTransfer .lbBefore{align-content:start}
+#labDialog .lbNext{background:#12695d;color:white}
+@media(max-width:550px){.lbTransfer{padding:10px}.lbTransfer>strong{font-size:17px}.lbTransfer .lbCompare{gap:5px}.lbTransfer .lbCompare>b{font-size:15px}.lbTransfer .lbCompare strong{font-size:15px}}
+.lbMemo{width:100%}
+.lbMemoCell,.lbSlot{padding:13px 10px;align-content:start;justify-items:center;flex:1;text-align:center;background:white;border-radius:13px;border:1px solid #c6dce5}
+.lbMemoCell strong{font-size:25px;color:var(--mint)}
+.lbProof{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.lbOralTools{display:flex;flex-wrap:wrap;gap:7px}
+.lbOralLead,.lbOralGuide,.lbOralShare{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;min-width:0;border-radius:11px;background:#fff;padding:12px}
+.lbOralLead{border-left:4px solid #d89b2f}
+#labDialog .lbOralGuide{background:#e1f4ec;border:1px solid #acd9c7;color:#144b43}
+#labDialog .lbOralGuide small{font-weight:650;color:#195e55}
+.lbOralPoint{border-top:1px solid #b3d9cd;padding-top:9px;margin-top:3px}
+#labDialog .lbOralTools button,#labDialog .lbOralShare button{font-size:14px;min-height:42px;padding:7px 12px}
+#labDialog .lbOralTools button[aria-expanded=true]{background:#fff;border:1px solid #177365;color:#165c50}
+#labDialog .lbOralCopy{white-space:pre-wrap;user-select:text;overflow-wrap:anywhere;line-height:1.6;font-size:15px;color:#173d57;padding:10px;border:1px solid #ccdee8;border-radius:8px;background:#f4f8fa}
+#labDialog .lbOralShare button{justify-self:start}
+#labDialog .lbOralTitle{font-size:17px}
+.lbFilter,.lbReviewTools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#labDialog .lbOnly[aria-pressed=true],#labDialog .lbSpeak[aria-expanded=false]{color:#105948;background:#e5f6ef;border:1px solid #6face2}
+#labDialog .lbReviewTools button,#labDialog .lbFilter button{font-size:14px;min-height:40px;padding:7px 12px}
+.lbDrawing{display:block;width:min(100%,104px);height:auto;border-radius:10px}
+.lbPictureLabel{display:flex;align-items:center;gap:12px}
+.lbPictureLabel .lbDrawing{width:62px}
+.lbMini{display:flex;width:100%;align-items:flex-end;justify-content:center;gap:7px;margin:4px 0}
+.lbMiniTower{display:flex;flex-direction:column-reverse;gap:2px;width:min(24%,45px);height:78px;border-bottom:1px solid #7999a7}
+.lbMiniTower i{display:block;width:100%;height:calc((100% - 2px * (var(--rows) - 1)) / var(--rows));background:#528ac6;border-radius:2px}
+.lbMiniTower.lbMint i{background:#208e7c}
+.lbMiniTower.lbGold i{background:#e9a133}
+.lbMini .lbLetters,.lbMini .lbTiles{max-width:120px;gap:4px}
+#labDialog .lbMini .lbPiece{border-radius:3px;font-size:13px;padding:0}
+#labDialog .lbMini .lbPiece[data-on=true]{outline-width:1px}
+.lbMini .lbPiece b{font-size:12px}
+.lbMini>small{display:none}
+.lbMiniStrip{display:flex;flex-wrap:wrap;gap:3px;width:100%}
+.lbMiniStrip i{flex:1;min-width:3px;height:17px;background:#c6dce7;border-radius:2px}
+.lbMiniStrip i.lbOn{background:#267e74}
+.lbDelta{font-weight:600;color:#125d53}
+.lbMini+strong{font-size:16px}
+.lbOrder{width:100%;align-items:stretch}
+.lbRoute{align-items:center;max-width:510px}
+.lbEmpty{display:grid;place-items:center;min-height:45px;border:2px dashed #bfd4df;border-radius:11px;width:100%;color:#557288;font-size:17px}
+#labDialog .lbPlaced{padding-inline:8px;width:100%}
+@media(max-width:700px){
+ #labDialog h2{font-size:19px}
+ #labDialog button{font-size:14px;padding:8px 12px}
+ .lbHead{padding:12px 14px}
+ .lbBody{padding:14px;gap:12px}
+ .lbGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #labDialog .lbTile{padding:11px;min-height:100px}
+ .lbTile strong{font-size:16px}
+ .lbIntro{padding:14px;grid-template-columns:minmax(0,1fr);gap:7px}
+ .lbIntro strong{font-size:24px}
+ .lbQuestion{font-size:16px}
+ .lbPraise strong{font-size:17px}
+ .lbTip,.lbAsk,.lbLive,.lbPraise,.lbTrace{padding:10px 12px}
+ .lbFooter{gap:6px}
+ #labDialog .lbFooter button{flex:auto;padding-inline:9px}
+ .lbCompare{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:5px}
+ .lbBefore,.lbAfter{padding:8px;font-size:15px}
+ .lbCompare>b{font-size:18px}
+ .lbBoard{padding:13px 10px;gap:14px}
+ .lbTowers{gap:7px}
+ .lbStack{height:160px}
+ .lbScene{min-height:111px;gap:4px}
+ .lbScene>strong{font-size:19px}
+ .lbTray{padding:6px;min-height:64px;gap:3px}
+ .lbTape.lbTray{gap:2px}
+ .lbPlate strong{font-size:14px}
+ .lbSlot{padding:7px 5px}
+ .lbOrder{gap:7px}
+ .lbOrder:not(.lbRoute){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lbOrder:has(.lbSlot:nth-child(3):last-child) .lbSlot:last-child{grid-column:1/-1}
+ .lbChoiceRow{flex-direction:column;align-items:stretch;padding:11px;gap:8px}
+ .lbChoiceRow .lbChoices{justify-content:flex-start}
+ .lbPhrase{gap:4px}
+ .lbChoices{gap:6px}
+ #labDialog .lbPick{padding-inline:9px;gap:5px;flex:1}
+ .lbSymbol{width:15px}
+ .lbControls{gap:6px;padding:5px}
+ .lbControls strong{font-size:18px}
+ .lbMemo{gap:7px}
+}
+@media(max-width:360px){.lbCompare{grid-template-columns:minmax(0,1fr)}.lbCompare>b{display:none}.lbGrid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){
+ .lbTower[aria-pressed=true] i:last-child{transition:transform .2s ease}
+ .lbPraise{animation:labAppear .28s ease-out}
+ @keyframes labAppear{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+}
+
+.intro #tryScene{background:#ffe1a4;color:#5d3e12}
+.intro .labIntro{display:flex;align-items:center;gap:18px;justify-content:space-between;background:#ffffff0e;color:#fff9e7;border:1px solid #ffffff45;padding:16px 20px;border-radius:16px;text-align:left}
+.labIntro:hover{background:#ffffff1e}
+.labIntro span{display:grid;gap:3px}
+.labIntro b{font-size:18px}
+.labBars{display:flex;gap:5px;align-items:flex-end;padding-bottom:5px;border-bottom:2px solid #b5e6de}
+.labBars i{width:22px;height:22px;background:repeating-linear-gradient(#9acbff 0 9px,#ffffff00 9px 11px);border-radius:3px}
+.labBars i:nth-child(2){height:44px;background:repeating-linear-gradient(#91f0ce 0 9px,#ffffff00 9px 11px)}
+.labBars i:last-child{height:99px;background:repeating-linear-gradient(#ffdb8c 0 9px,#ffffff00 9px 11px)}
+#labCount{background:#ffffff12;color:#e5fff4;border:1px solid #a8e7d8}
+.startGroup{display:flex;gap:7px;flex-wrap:wrap}
+.card b{max-width:100%}
+@media(max-width:850px){.intro{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.intro .labIntro{padding:10px 14px}.labBars i{height:10px}.labBars i:nth-child(2){height:20px}.labBars i:last-child{height:45px}.labBars i{background:repeating-linear-gradient(#9acbff 0 4px,transparent 4px 5px)}.labBars i:nth-child(2){background:repeating-linear-gradient(#91f0ce 0 4px,transparent 4px 5px)}.labBars i:last-child{background:repeating-linear-gradient(#ffdb8c 0 4px,transparent 4px 5px)}.labIntro b{font-size:16px}}
+@media(max-width:660px){.intro h1{font-size:22px}.intro p{font-size:15px;margin-bottom:12px}.startGroup button{padding:8px 10px;font-size:14px;flex:auto;min-height:43px}.intro .labIntro{gap:8px}.intro .labIntro small{font-size:13px}.labBars i{width:16px}.card small{max-width:calc(100% - 110px)}}
+@media(max-width:360px){header{gap:6px}header strong{font-size:14px;gap:6px}header b{flex:none;width:34px;height:34px;font-size:19px}header small{font-size:11px;text-align:right;max-width:9em;line-height:1.4}.intro{padding:15px}.intro h1{font-size:20px;letter-spacing:0;text-wrap:balance}.intro .labIntro{padding:10px}.labIntro b{font-size:15px}.labBars i{width:12px}nav button{padding-inline:9px}}
+#picDialog textarea{resize:vertical}
+#picDialog .picSlot{align-content:start}
+header strong small{display:block;text-align:left;max-width:none;font-weight:450;color:#426079}
+#labPlan{min-height:42px;display:flex;align-items:center;gap:7px;border-color:#aacdc9;background:#fff;color:#165f56;padding:7px 13px;font-size:15px}
+#labPlan:hover{background:#e6f5ef}
+.lbPrepPick,.lbPrepRounds{display:flex;gap:10px;align-items:center}
+.lbPrepPick label{font-size:15px;color:#385e70}
+.lbPrepPick select{min-width:0;flex:1;max-width:100%;font-weight:650;background:white;color:#183e55;border:1px solid #aecada;border-radius:10px;padding:9px 5px;min-height:44px}
+.lbPrepRounds{gap:5px}
+#labDialog .lbPrepRounds [aria-pressed=true]{color:white;background:#10675d;border-color:#10675d}
+.lbPrepTopic{display:grid;gap:6px;background:#eff6fa;border-radius:14px;padding:15px 16px}
+#labDialog .lbPrepTopic small{color:#315e7a;font-weight:650}
+@media(max-width:660px){
+ .lbPrepPick{display:grid;grid-template-columns:auto minmax(0,1fr)}
+ .lbPrepRounds{grid-column:1/-1}
+ .lbPrepRounds button{flex:1}
+ .lbPrepTopic{padding:11px 13px}
+ #labPlan{font-size:14px;padding-inline:10px}
+}
+</style>
+<main>
+<header><strong><b>Y</b><span>小小Y · 知识图解<small>离线自练　·　不记录成绩</small></span></strong><button id="labPlan"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10 5Q6 2 1.5 3v13q4.5-1 8.5 1.5 4-2.5 8.5-1.5V3Q14 2 10 5v12.5"/></svg>备课卡</button></header>
+<section class="intro"><div><small>21 个知识点　/　42 个例子</small><h1>看懂一张图，合上再讲一遍</h1><p>移一移、合上图，再讲讲为什么。</p><div class="startGroup"><button id="demo">试试凑十</button><button id="tryScene">试个新情境</button><button id="labCount">21 个动手实验</button></div></div><button class="labIntro" id="labIntro"><span><small>平均值　/　动手试</small><b>移积木，分均匀　→</b></span><div class="labBars" aria-hidden="true"><i></i><i></i><i></i></div></button></section>
+<nav aria-label="选择类别"></nav><section id="gallery" aria-label="图解练习"></section>
+<noscript>请在浏览器中打开文件并允许此页面运行脚本。</noscript>
+</main>
+<dialog id="picDialog" aria-labelledby="caseHeading"></dialog>
+<dialog id="visualDialog" aria-labelledby="visualTitle"></dialog>
+<script>
+"use strict";
+const active=null,$=id=>document.getElementById(id);
+function node(tag,txt,cls){const el=document.createElement(tag);if(txt!==undefined)el.textContent=txt;if(cls)el.className=cls;return el}
+"use strict";
+// Worked examples for ungraded recall. They never read a live paper or write a rating.
+const Visual=(()=>{
+ const courses={math:"数学起步 · 从十个一到跨过十",eng:"英语起步 · 读懂两个人的自我介绍",tile:"方格实验",work:"专业通用 · 做一次可核对的交接",ai:"AI 素养 · 核对一段自动摘要",num:"基础数学",alpha:"基础英语",idea:"逻辑与表达",habit:"学习方法",data:"数据分析入门"};
+ const deck=[];
+ function lesson(book,skill,title,rule,ask,make){deck.push({book,skill,title,rule,ask,make,course:courses[book]})}
+ const q=(label,right,...others)=>({label,right:String(right),options:[right,...others].map(String)});
+ const panel=(label,value,note="")=>({label,value:String(value),note});
+ const example=(cue,items,questions,graphic=null)=>({cue,items,questions,graphic});
+ lesson("math","凑十加法","先把十格填满","把第二堆分成两份。移过去的已经算在十里面，只加剩下的。","为什么不能再把第二堆整个加一遍？",i=>{
+   const [a,b]=i?[6,7]:[8,5],move=10-a,left=b-move;
+   return example(a+" + "+b+"，从第二堆移几枚到第一堆？",[
+     panel("补满十",move+" 枚","10 − "+a+" = "+move),panel("还剩下",left+" 枚",b+" − "+move+" = "+left),panel("合起来",a+b,"10 + "+left+" = "+(a+b))],
+     [q("移几枚",move,move+1,move-1),q("还剩几枚",left,b,move),q("一共几枚",a+b,10+b,a+b+1)],{kind:"ten",a,b});
+ });
+ lesson("math","补到十","空位就是还缺的数","每行五格，两行一共十格。数空位，再把原有的和补上的合起来检查。","从起点往后数，为什么第一步不能再数起点？",i=>{
+   const a=i?3:7;
+   return example("十格框里已经有 "+a+" 枚。",[panel("已经放好",a+" 枚"),panel("还有空位",10-a+" 格"),panel("填满以后",10+" 枚")],
+     [q("需要补几枚",10-a,a,11-a),q("填满后共几枚",10,9,11)],{kind:"fill",a,b:10-a});
+ });
+ lesson("math","十个一和一个十","一整框，几个散的","满十个就打成一包。十位数整包，个位数散的，总数不变。","把整包重新拆开，数量会变吗？",i=>{
+   const b=i?8:5;
+   return example("一包十枚，另有 "+b+" 枚散放。",[panel("十位","1","一整包"),panel("个位",b,"散放的"),panel("一共",10+b,"10 + "+b)],
+     [q("十位上的 1 表示几枚",10,1,b),q("合起来是多少",10+b,1+b,10*b+1)],{kind:"bundle",a:10,b});
+ });
+ lesson("tile","整格数","哪些格子能算进去？","整格必须被完全覆盖。两块半格的面积可以相加，但都不能计入整格数。","两块半格能凑出一个单位的面积，为什么整格数不变？",i=>{
+   const a=i?5:3;
+   return example("一张纸盖住 "+a+" 个整格和两个半格。",[panel("完整覆盖",a+" 格"),panel("各盖一半","2 格"),panel("计入整格数",a+" 格")],
+     [q("整格数",a,a+1,a+2),q("面积相当于几格",a+1,a,a+2)],{kind:"grid",a});
+ });
+ for(const skill of ["加法","减法","比较大小"]){
+   const add=skill==="加法",minus=skill==="减法";
+   lesson("num",skill,add?"两堆合在一起":minus?"拿走后还剩多少？":"排齐以后看哪边多",
+     add?"把两堆放在一起，每一枚只数一次。":minus?"从原来的数量里去掉拿走的，再把剩下的和拿走的合起来核对。":"两行从左边对齐，先一一配对，再看谁还有多余的。",
+     add?"把两堆交换位置再数，总数会变吗？":minus?"怎样用加法检查结果？":"把两行对调，要怎样改比较符号？",i=>{
+       const [a,b]=i?[6,2]:[5,3],left=!add&&!minus&&i?b:a,right=!add&&!minus&&i?a:b;
+       return example(add?a+" 枚又放入 "+b+" 枚。":minus?a+" 枚拿走 "+b+" 枚。":"甲有 "+left+" 枚，乙有 "+right+" 枚。",
+         [panel(add?"第一堆":minus?"原有":"甲",left),panel(add?"第二堆":minus?"拿走":"乙",right),panel(add?"合计":minus?"剩下":"比较",add?a+b:minus?a-b:left+(i?" < ":" > ")+right)],
+         add?[q("两堆合计",a+b,a-b,a+b+1),q("去掉第二堆还剩",a,a+b,b)]:
+         minus?[q("剩下几枚",a-b,a+b,a),q("放回拿走的后有几枚",a,b,a+b)]:
+         [q("哪一行多",i?"乙":"甲",i?"甲":"乙","一样多"),q("相差几枚",a-b,a+b,b+2+(i?1:0))],
+         {kind:minus?"minus":add?"dots":"compare",a:left,b:right});
+   });
+ }
+ lesson("alpha","大小写","同一个字母，两种写法","先找同一列，再按要求读上排或下排。换写法时，字母本身和顺序不变。","如果改成找下一个字母，你要换列吗？",i=>{
+   const line=i?"RST":"JKL",a=line[1],b=a.toLowerCase();
+   return example(i?"把小写 "+b+" 改成大写，再反向检查。":"把大写 "+a+" 改成小写，再反向检查。",
+     Array.from(line,t=>panel(t===a?"同一列":"邻列",t+" ↕ "+t.toLowerCase())),
+     i?[q("大写形式",a,line[0],line[2]),q("再换回小写",b,"r","t")]:[q("小写形式",b,"j","l"),q("再换回大写",a,line[2],line[0])]);
+ });
+ lesson("alpha","字母顺序","往前一格，往后一格","从左到右按字母顺序排列。先定位题目给的字母，再看左邻或右邻。","如果把字母都改成小写，左右的顺序会变化吗？",i=>{
+   const [a,b,c]=i?"UVW":"FGH";
+   return example("以 "+b+" 为起点，找出前后相邻的字母。",[panel("前一个",a),panel("起点",b),panel("后一个",c)],
+     [q("前一个",a,b,c),q("后一个",c,a,b)]);
+ });
+ lesson("alpha","常用词","把话放回场景里","见面时打招呼，得到帮助时致谢，离开时告别。","如果刚见面就说再见，对方会怎么理解？",i=>{
+   const hello=i?"Hi":"Hello",bye=i?"Bye":"Goodbye";
+   return example(i?"新同学进门，随后又离开。":"早上见到邻居，邻居帮你捡起了笔。",[panel("见面",hello),panel("致谢","Thanks"),panel("告别",bye)],
+     [q("先打招呼",hello,bye,"Thanks"),i?q("离开时",bye,hello,"Thanks"):q("得到帮助后","Thanks",hello,bye)]);
+ });
+ for(const skill of ["I 和 you 的指代","I am 与 You are 的搭配","换人后的短句含义"]){
+   const pair=skill.includes("搭配");
+   lesson("eng",skill,pair?"主语和动词要配对":"换个说话人，箭头也要换",
+     pair?"介绍自己用 I am，指向对面的人用 You are。":"一对一说话时，I 指说话人，you 指听话人。换个人开口，两个词所指的人也跟着换。",
+     "现在请对面的人开口，完整说一遍两句话。",i=>{
+       const a=i?"Kai":"Mei",b=i?"Mei":"Kai";
+       return example(a+" 对 "+b+" 说话，先介绍自己，再指向对方。",
+         [panel("说话人",a,"I am "+a+"."),panel("听话人",b,"You are "+b+".")],
+         pair?[q("I ___ "+a,"am","are","is"),q("You ___ "+b,"are","is","am")]:
+         [q("I 指谁",a,b),q("You 指谁",b,a)],{kind:"talk",a,b});
+     });
+ }
+ lesson("data","平均值","高的匀给低的","把总量平均分给每一组，先加再除。移多补少时总量不变。","如果再加一天，为什么要重新算除数？",i=>{
+   const v=i?[1,5,6]:[2,3,4],mean=i?4:3;
+   return example("三天各读了 "+v.join("、")+" 页。",[panel("总量",mean*3+" 页"),panel("平分成","3 份"),panel("每天平均",mean+" 页")],
+     [q("三天合计",mean*3,mean,mean*3+1),q("每天平均",mean,mean+1,mean*3)],{kind:"bars",v,mean});
+ });
+ function flow(book,skill,title,rule,ask,scenes){
+   lesson(book,skill,title,rule,ask,i=>{
+     const [cue,rows,queries]=scenes[i];
+     return example(cue,rows.map(row=>panel(...row)),queries.map(row=>q(...row)));
+   });
+ }
+ flow("data","数据质量","空白和零不一样","零是已确认没有，空白可能还没有记录。先核实，再决定是否参与计算。","把所有空白都写成零，结果可能会怎样变化？",[
+   ["周一确认没有花钱，周二还没填。",[["周一","0 元","确认没有"],["周二","空白","尚未记录"],["下一步","查周二"]],[["周一怎么填","0","空白"],["哪天需核实","周二","周一"]]],
+   ["周四未登记，周五确认没有借书。",[["周四","空白","尚未记录"],["周五","0 本","确认没有"],["下一步","查周四"]],[["周四应保留","空白","0"],["哪天确认是零","周五","周四"]]]
+ ]);
+ flow("idea","解释思路","让理由连上结论","先说观察到的事实，再说依据的规则，最后说出结论。","拿掉中间那条规则，别人还能跟上你的判断吗？",[
+   ["只收蓝色纸片，手里有一张红纸。",[["事实","红纸"],["规则","只收蓝色"],["结论","不收"]],[["判断看什么","颜色","大小"],["应不应该收","不收","收"]]],
+   ["只收圆形纽扣，红纽扣是圆的。",[["事实","圆纽扣"],["规则","只收圆形"],["结论","收"]],[["判断看什么","形状","颜色"],["应不应该收","收","不收"]]]
+ ]);
+ flow("idea","找不同","先选标准，再找例外","同一组物品，按颜色和形状分类可能有不同答案。","改一个分类标准，能让另一件东西变成例外吗？",[
+   ["红圆、红方、蓝圆，按颜色分类。",[["红圆","●"],["红方","■"],["蓝圆","●"]],[["哪一个不同","蓝圆","红方","红圆"],["共同点","红色","圆形"]]],
+   ["红圆、红方、蓝圆，按形状分类。",[["红圆","●"],["红方","■"],["蓝圆","●"]],[["哪一个不同","红方","红圆","蓝圆"],["共同点","圆形","红色"]]]
+ ]);
+ flow("habit","主动回忆","把记得的先取出来","先遮住材料，自己试着复述，再打开对照漏掉了什么。","不翻回去，你能说出今天最关键的两步吗？",[
+   ["读完一段讲义，想知道合上书还能说出什么。",[["先","合上书"],["再","自己讲"],["最后","对原文"]],[["讲之前","合上书","抄原文"],["讲完以后","核对遗漏","一直重读"]]],
+   ["想知道能不能凭记忆画出一条流程。",[["先","遮住图"],["再","自己画"],["最后","查缺口"]],[["第一步","遮住图","照着描"],["核对什么","遗漏的步骤","纸张大小"]]]
+ ]);
+ flow("habit","学习复盘","只改一个可检查的动作","对照目标找出具体卡点，再约定下次如何检查。","下次做完题，哪句话能证明你试过这个动作？",[
+   ["读题时把“至少”看成“正好”。",[["目标","读清限制"],["卡点","漏了至少"],["下次","圈限定词"]],[["卡在哪里","读条件","写数字"],["下次试试","圈限定词","多写一页"]]],
+   ["讲题时只报了答案，没说为什么。",[["目标","解释思路"],["卡点","缺少理由"],["下次","补一句因为"]],[["缺少什么","理由","题号"],["下次试试","补一句因为","重复答案"]]]
+ ]);
+ flow("work","交接动作与验收条件","交给谁，怎么查","一次交接交代负责人、动作、期限和可检查的结果。","对方明天怎么证明这件事完成了？",[
+   ["小青周五前整理书目，交一份编号表。",[["负责人","小青"],["动作","整理书目"],["期限","周五前"],["交付物","编号表"]],[["谁来做","小青","未说明"],["拿什么验收","编号表","周五"]]],
+   ["周三前由阿明清点画笔，提交库存单。",[["负责人","阿明"],["动作","清点画笔"],["期限","周三前"],["交付物","库存单"]],[["何时完成","周三前","周五前"],["拿什么验收","库存单","画笔颜色"]]]
+ ]);
+ flow("ai","摘要与原文的对应","原话能支持这句摘要吗？","把时间、范围和确定程度逐项对齐。只保留原文能支持的说法。","请指出摘要多说了哪一层意思。",[
+   ["原文写“打算周六开放”。摘要写“周六已经开放”。",[["原文","打算开放"],["摘要","已经开放"],["差异","计划变事实"]],[["原文只说明","计划","已完成"],["能确认开放了吗","不能","能"]]],
+   ["原文写“部分展台提供讲解”。摘要写“每个展台都有讲解”。",[["原文","部分"],["摘要","每个"],["差异","范围扩大"]],[["原文限定","部分","全部"],["能确认每个都有吗","不能","能"]]]
+ ]);
+ const box=cls=>node("div",undefined,cls),button=(s,fn,cls="quiet")=>{const b=node("button",s,cls);b.type="button";b.onclick=fn;return b};
+ const match=(course,skill)=>deck.find(x=>x.course===course&&x.skill===skill);
+ const forBook=(book,skill)=>book.revision===1?match(book.title,skill):null;
+ function dots(n,m=0,empty=0){
+   const tray=box("vzTray");
+   for(let i=0;i<n+m+empty;i++)tray.append(node("i",undefined,i<n?"":i<n+m?"gold":"empty"));
+   return tray;
+ }
+ function illustration(g,moved=null){
+   const el=box("vzArt");
+   el.setAttribute("aria-hidden","true");
+   const arrow=node("strong","→","vzArrow");
+   if(["ten","fill","bundle"].includes(g.kind)){
+     const {a,b}=g,move=10-a;
+     function step(after){
+       const grid=box("vzStage"),wrap=box("vzPieces");
+       const amount=after?(moved??move):0,left=b-amount;
+       wrap.append(dots(a,amount,move-amount));
+       if(left)wrap.append(node("b","+"),dots(0,left));
+       grid.append(wrap,node("strong",(a+amount)+(left?" + "+left:"")+" = "+(a+b)));return grid;
+     }
+     el.append(step(false));
+     if(g.kind!=="bundle")el.append(arrow,step(true));
+   }else if(g.kind==="grid"){
+     const grid=box("vzGrid");
+     for(let i=0;i<10;i++)grid.append(node("i",i<g.a?i+1:"",i<g.a?"whole":i<g.a+2?"half":""));
+     el.append(grid);
+   }else if(g.kind==="talk"){
+     for(const [i,v] of [g.a,g.b].entries()){
+       if(i)el.append(arrow);
+       const person=box("vzPerson");person.append(node("b",i?"you":"I"),node("span",v));el.append(person);
+     }
+   }else if(g.kind==="bars"){
+     function bars(vals){
+       const wrap=box("vzBars");
+       vals.forEach(n=>{const bar=node("b",n);bar.style.height=n*12+22+"px";wrap.append(bar)});return wrap;
+     }
+     el.append(bars(g.v),arrow,bars([g.mean,g.mean,g.mean]));
+   }else if(g.kind==="minus"){
+     const from=dots(g.a-g.b,g.b);from.classList.add("vzMinus");el.append(from,arrow,dots(g.a-g.b));
+   }else el.append(dots(g.a),node("b",g.kind==="compare"?"与":"+"),dots(0,g.b));
+   return el;
+ }
+ function tryMoving(root,g,guide){
+   let moved=0;
+   const diagram=root.querySelector(".vzDiagram"),steps=diagram.querySelector(".vzNodes"),tray=box("vzMove");
+   const status=node("strong");status.setAttribute("role","status");
+   const controls=box("vzTools");
+   const move=button("移入一枚",()=>{moved++;paint()},"vzMoveOne");
+   const undo=button("撤回一枚",()=>{moved--;paint()},"quiet vzUndo");
+   const reset=button("重来",()=>{moved=0;paint()},"quiet vzReset");
+   const back=button("看完整图",()=>{tray.remove();steps.hidden=false;guide.hidden=false;diagram.firstChild.replaceWith(illustration(g))},"quiet");
+   controls.append(move,undo,reset,back);tray.append(status,controls);
+   function paint(){
+     const gap=10-g.a-moved;
+     steps.hidden=guide.hidden=gap!==0;
+     move.disabled=!gap;undo.disabled=reset.disabled=!moved;
+     status.textContent=gap?"还空 "+gap+" 格。右边还有 "+(g.b-moved)+" 枚。":
+       "填满了！移了 "+moved+" 枚，总数仍是 "+(g.a+g.b)+"。";
+     diagram.firstChild.replaceWith(illustration(g,moved));
+   }
+   guide.before(tray);paint();move.focus({preventScroll:true});
+ }
+ function diagram(e){
+   const wrap=box("vzDiagram");
+   if(e.graphic)wrap.append(illustration(e.graphic));
+   const row=box("vzNodes");
+   for(const [i,x] of e.items.entries()){
+     const part=box("vzNode");
+     part.append(node("small",x.label),node("strong",x.value));
+     if(x.note)part.append(node("span",x.note));
+     if(["红方","红圆","蓝圆"].includes(x.label))part.classList.add(i===2?"blueShape":"redShape");
+     row.append(part);
+   }
+   wrap.append(row);return wrap;
+ }
+ function open(lesson=deck[0]){
+   const modal=$("visualDialog");if(active||modal.open)return;
+   let index=0,stage=0,e,missed=0,peek=false;
+   const head=box("vzHead"),nav=box("vzNav"),root=box("vzBody"),heading=node("h2","知识图解"),pick=node("select");
+   heading.id="visualTitle";pick.id="vzPick";pick.setAttribute("aria-label","选择知识点");
+   const groups=new Map();
+   for(const [i,x] of deck.entries()){
+     if(!groups.has(x.course)){const group=node("optgroup");group.label=x.course;groups.set(x.course,group);pick.append(group)}
+     groups.get(x.course).append(new Option(x.skill,String(i)));
+   }
+   pick.onchange=()=>{lesson=deck[Number(pick.value)];reset(0)};
+   head.append(heading,button("关闭",()=>modal.close(),"quiet vzClose"));
+   nav.append(pick,node("small","图解自练 · 不计分"));
+   modal.replaceChildren(head,nav,root);modal.onclose=()=>{if(!modal.open)modal.replaceChildren()};
+   function reset(which,blind=false){
+     index=which;peek=false;missed=0;e=lesson.make(index);
+     pick.value=String(deck.indexOf(lesson));show(blind?1:0);
+   }
+   function show(n){
+     stage=n;root.replaceChildren();
+     const steps=box("vzSteps");
+     ["看懂关系","遮图还原","说给别人听"].forEach((s,i)=>{
+       const tag=node("span",(i<stage?"✓ ":i+1+"  ")+s);
+       if(i===stage)tag.setAttribute("aria-current","step");steps.append(tag);
+     });
+     const title=node("h3",n===1?"凭记忆补出来":n===2?"你还原了这张图":lesson.title);
+     title.tabIndex=-1;root.append(steps,title,node("p",e.cue,"vzCue"));
+     if(n===1)challenge();
+     else{
+       if(n===2){
+         const good=box("vzGood");good.setAttribute("role","status");
+         good.append(node("strong",peek?"回看后补全了所有关系":missed?"修正了卡住的地方":"第一次就全部选对了"),
+           node("p",e.questions.map(x=>x.label+" → "+x.right).join("　·　")));
+         root.append(good);
+       }
+       root.append(diagram(e));
+       const guide=box("vzTip");
+       guide.append(node("strong",n===2?"和 Dot 或老师讲一讲":"看图时留意"),node("p",n===2?lesson.ask:lesson.rule));root.append(guide);
+       const actions=box("vzTools");
+       if(!n)actions.append(button(peek?"再遮住试试":"遮住图，自己还原",()=>show(1),"vzTest"));
+       else actions.append(button("遮住图再讲一次",()=>{
+         const picture=root.querySelector(".vzDiagram"),b=actions.firstChild;
+         picture.hidden=!picture.hidden;b.textContent=picture.hidden?"展开图核对":"遮住图再讲一次";
+       },"vzSpeak"));
+       if(!n&&["ten","fill"].includes(e.graphic?.kind)){
+         const tryIt=button("自己移一移",()=>{
+           const old=root.querySelector(".vzMove");
+           if(old){old.querySelector(".vzReset").click();return}
+           tryMoving(root,e.graphic,guide);
+         },"quiet vzTry");
+         actions.append(tryIt);
+       }
+       if(typeof TinyLab!=="undefined")actions.append(button("动手实验",()=>TinyLab.open(lesson.book+"/"+lesson.skill),"quiet vzLab"));
+       if(typeof PictureRecall!=="undefined")PictureRecall.offer(actions,lesson,index);
+       actions.append(button(n===2?"换个例子直接试":lesson.book==="eng"?"交换说话人":"换个例子",()=>reset(1-index,n===2),"quiet vzSwap"));root.append(actions);
+     }
+     modal.scrollTop=0;title.focus({preventScroll:true});
+   }
+   function challenge(){
+     const answers=[],groups=[],live=box("vzStatus"),tools=box("vzTools");
+     live.setAttribute("role","status");live.textContent="先在脑中画一遍，再选出每一步。";
+     const check=button("核对还原",()=>{
+       if(e.questions.some((_,i)=>!answers[i])){live.textContent="还有没选的步骤。";groups[answers.findIndex(x=>!x)].querySelector("button").focus();return}
+       let correct=0;const retry=[];
+       for(const [i,row] of groups.entries()){
+         const ok=answers[i]===e.questions[i].right;
+         row.dataset.state=ok?"ok":"miss";
+         row.querySelector("small").textContent=ok?"✓ 已对":"再试试";
+         if(ok){correct++;for(const b of row.querySelectorAll("button"))b.disabled=true}
+         else{retry.push(e.questions[i].label);answers[i]=null}
+       }
+       if(correct===groups.length){show(2);return}
+       missed++;
+       live.textContent=(correct?"已保留答对的 "+correct+" 步。":"还可以再试。")+"再想想「"+retry[0]+"」。"+(missed>=2?"可以回看图解，再合上试一次。":"");
+       groups[answers.findIndex(x=>!x)].querySelector("button").focus();
+     },"vzCheck");
+     for(const [i,q] of e.questions.entries()){
+       const row=box("vzQuery"),label=box("vzLabel"),choices=box("vzChoices");
+       answers.push(null);groups.push(row);
+       label.append(node("strong",(i+1)+"　"+q.label),node("small",""));
+       choices.setAttribute("role","group");choices.setAttribute("aria-label",q.label);
+       const start=Math.floor(Math.random()*q.options.length);
+       const order=q.options.slice(start).concat(q.options.slice(0,start));
+       for(const s of order){
+         const b=button(s,()=>{
+           answers[i]=s;for(const x of choices.children)x.setAttribute("aria-pressed",String(x===b));
+           row.dataset.state="";label.lastChild.textContent="已选";
+         },"quiet vzChoice");
+         b.setAttribute("aria-pressed","false");choices.append(b);
+       }
+       row.append(label,choices);root.append(row);
+     }
+     tools.append(check,button("回看图解",()=>{peek=true;show(0)},"quiet vzPeek"));
+     root.append(live,tools);
+   }
+   reset(0);modal.showModal();root.querySelector("h3").focus({preventScroll:true});
+ }
+ function home(root,d){
+   const skill=d.path?.steps?.find(x=>x.id===d.path.next?.skill);
+   const related=skill&&deck.find(x=>x.book===skill.source.course&&x.skill===skill.name);
+   const masked=d.picture_coach?.items.some(x=>x.stage==="try"&&!x.paused)||d.picture_cases?.length||d.pictures?.some(x=>x.stage==="first")||d.guide?.method_hidden||d.methods.some(x=>!x.submitted)||d.transfers.some(x=>!x.submitted)||d.recall?.due;
+   const win=d.today.gain,course=win&&d.history.find(x=>x.attempt_id===win.attempt_id)?.course;
+   const recent=win?.version===1&&match(course,win.skill);
+   const choice=masked?null:(related||recent||match(d.guide?.course,d.guide?.skill)||deck[0]);
+   const demo=box("vzPreview"),copy=box("tdCopy"),tools=box("tdTools");
+   if(!choice){
+     copy.append(node("h3","先试一遍，交卷后再看图"),node("p","有约好的练习。先收起图解，给自己一次凭记忆作答的机会。"));
+     tools.append(button("自行选择图解",()=>open(deck[0]),"quiet vzHome"));
+     root.replaceChildren(node("small","知识图解"),copy,tools);return;
+   }
+   copy.append(node("h3",choice.title),node("p","先看一遍，再遮住图，试着还原每一步。"));
+   demo.append(copy);
+   const mini=box("vzMini");mini.setAttribute("aria-hidden","true");
+   if(choice.book==="math")mini.append(dots(8,2));
+   else if(choice.skill==="大小写")mini.append(node("b","K"),node("span","↔"),node("b","k"));
+   else if(choice.book==="eng")mini.append(node("b","I"),node("span","→"),node("b","you"));
+   else if(choice.book==="tile")mini.append(illustration({kind:"grid",a:4}));
+   else mini.append(node("b","A"),node("span","→"),node("b","B"));
+   demo.append(mini);
+   tools.append(button("看图记忆",()=>open(choice),"vzHome"),node("small",deck.length+" 个知识点可选"));
+   root.replaceChildren(node("small","知识图解　/　"+choice.skill),demo,tools);
+ }
+ function reference(root,x){
+   const card=x.version===1&&match(x.course,x.skill);
+   if(card&&x.status==="graded")root.append(button("图解 · "+x.skill,()=>open(card),"quiet vzLink"));
+ }
+ function feedback(root,r){
+   const actual=r.items.filter(x=>x.response!=null&&String(x.response).trim()!=="");
+   if(!actual.length)return;
+   const right=actual.filter(x=>x.status==="graded"&&x.score===x.points);
+   const won=right.find(x=>x.recovered),help=r.guide?.hint;
+   const words=r.guide?.reasoning?.trim();
+   let x=won||right[0]||actual[0],title,body;
+   if(won){
+     title="这道题，你改对了";
+     body="「"+x.skill+"」这道题以前有过失分，这次拿到了满分。试着说说这次多检查了什么。";
+   }else if(right.length&&["method","transfer","verify"].includes(r.guide?.step)){
+     title="这次换题，你答对了";
+     body="在「"+x.skill+"」的新题里，你给出了正确答案。再说说新题和原题有什么共同点。";
+   }else if(right.length){
+     title="你答对了「"+x.skill+"」这道题";
+     body=right.length>1?"这份作答里有 "+right.length+" 道题拿到满分。挑一道，合上讲解再讲一遍。":"试着说出让你确定答案的那条线索。";
+   }else if(words){
+     title="你留下了自己的判断依据";
+     body="现在可以对照这句话找出下一步。先检查题目里的条件有没有用全。";
+   }else if(actual.every(v=>v.status==="pending")){
+     title="你的回答已经留下来了";body="等老师批改后，再一起核对这次的思路。";
+   }else{
+     title="你留下了可以核对的作答";body="先挑「"+x.skill+"」这一题，找出第一处拿不准的地方。";
+   }
+   const wrap=box("vzFeedback"),copy=box("tdCopy"),mark=node("span",won?"↗":right.length?"✓":"✎","vzMark");
+   mark.setAttribute("aria-hidden","true");
+   copy.append(node("strong",title),node("span",body));
+   if(help)copy.append(node("small","这次请求过系统提示。下次可以先试着回忆这一步。"));
+   const review=actual.find(v=>v.status==="graded"&&v.score<v.points&&v.version===1&&match(v.course,v.skill))||x;
+   const card=review.status==="graded"&&review.version===1&&match(review.course,review.skill);
+   wrap.append(mark,copy);
+   if(card)wrap.append(button("看图练「"+card.skill+"」",()=>open(card),"quiet vzFromResult"));
+   root.append(wrap);
+ }
+ function retell(dialog,reply,proof){
+   const button=node("button","遮住答案，再讲一次","quiet scRetell");
+   button.type="button";button.setAttribute("aria-expanded","true");
+   button.onclick=()=>{
+     const hide=!reply.hidden;
+     reply.hidden=proof.hidden=hide;
+     button.textContent=hide?"展开答案，核对理由":"遮住答案，再讲一次";
+     button.setAttribute("aria-expanded",String(!hide));
+     dialog.scrollTop=0;
+   };
+   return button;
+ }
+ return {open,home,forBook,reference,feedback,deck,diagram,dots,retell};
+})();
+
+const groups={math:"数学",num:"数学",tile:"数学",eng:"英语",alpha:"英语",data:"数据",idea:"逻辑",habit:"学习方法",work:"工作",ai:"AI 素养"};
+const motifs=["8 + 5","7 + □","10 + 5","▥ ◩","＋","－","＞","K ↔ k","F G H","Hello","I → you","am / are","Mei → Kai","▃ ▅ ▇","0 ≠ 空","因 → 果","● ■ ●","看 → 想","试 → 改","谁 → 做","原文 ↔ 摘要"];
+function show(group){
+ for(const b of document.querySelectorAll("nav button"))b.setAttribute("aria-pressed",String(b.textContent===group));
+ $("gallery").replaceChildren();
+ Visual.deck.forEach((lesson,i)=>{
+   const name=groups[lesson.book];if(group!=="全部"&&name!==group)return;
+   const btn=node("button",undefined,"card"),symbol=node("b",motifs[i]);
+   symbol.setAttribute("aria-hidden","true");btn.append(symbol,node("small",name+"　/　"+lesson.skill),node("strong",lesson.title));
+   btn.onclick=()=>Visual.open(lesson);$("gallery").append(btn);
+ });
+}
+for(const group of ["全部",...new Set(Object.values(groups))]){
+ const b=node("button",group);b.onclick=()=>show(group);document.querySelector("nav").append(b);
+}
+$("demo").onclick=()=>Visual.open();show("全部");
+// Generated from 动手实验.json and 实验口述.json by 构建图解体验.js
+const LabData={"edition":1,"list":[{"lesson":"math/凑十加法","kind":"ten","title":"一盘刚好放十颗","prompt":"把右边的糖移到左盘。左盘要装满十颗，总数不能变。","hint":"先数左盘的空位。移过去几颗，右边就少几颗。","praise":"你把 3 颗糖移进了空位。左边 10 颗，右边 3 颗，合起来仍是 13 颗。","ask":"如果左盘一开始多一颗，右边还要移几颗？","a":7,"b":6,"goal":[3],"limit":6},{"lesson":"math/补到十","kind":"fill","title":"点亮十扇窗","prompt":"已经有 4 扇窗亮了。再点亮几扇，正好让十扇窗全亮？","hint":"把两排都点满。只数新亮起的窗。","praise":"你补亮了 6 扇窗。4 扇原来就亮着，4 和 6 刚好合成 10。","ask":"如果关掉两扇，怎样不必从头数就知道该补几扇？","a":4,"b":8,"goal":[6],"limit":8},{"lesson":"math/十个一和一个十","kind":"bundle","title":"把散珠串成一个十","prompt":"把 14 颗珠子分成一串和几颗散珠。一串要穿满十颗。","hint":"每排有 5 个位置。穿满两排正好是一串。","praise":"你把 10 个一串成了 1 个十。加上剩下的 4 个一，一共还是 14。","ask":"把这一串拆开，总数会改变吗？","a":0,"b":14,"goal":[10],"limit":14},{"lesson":"tile/整格数","kind":"tiles","title":"哪些算完整的一格？","prompt":"只点亮被蓝色完全盖住的格子。两块半格先别拼起来。","hint":"看每格的四个角。还有白色空隙，就先留在原处。","praise":"你找到了 4 个整格。两块半格加起来面积有一格，原来的整格数仍是 4。","ask":"如果把两块半格拼进同一个空格，整格数会怎样变化？","cells":["full","half","full","empty","half","full","empty","full"],"goal":[1,0,1,0,0,1,0,1]},{"lesson":"num/加法","kind":"plus","title":"把两盒徽章放到一起","prompt":"蓝绿徽章 4 枚，橙色徽章 3 枚。点选合并后的总数。带星星的 2 枚已在第一盒里。","hint":"星星只是徽章上的图案。先数第一盒，再接着数第二盒。","praise":"你把 4 枚和 3 枚合成了 7 枚。星星只做标记，没有多算两枚。","ask":"把星星画到另外两枚上，总数会变吗？","a":4,"b":3,"goal":[7],"limit":10},{"lesson":"num/减法","kind":"minus","title":"把借出的球取走","prompt":"器材篮里有 8 个球。借出 3 个，用按钮把它们放到场上。","hint":"每从篮里取出一个，场上就会多一个。","praise":"你把 3 个球放到了场上，篮里还剩 5 个。放回去就能还原原来的 8 个。","ask":"如果先还回来一个，篮里和场上各有几个？","a":8,"b":0,"goal":[3],"limit":8},{"lesson":"num/比较大小","kind":"compare","title":"让两条彩带一样长","prompt":"两条彩带用同样大的方片拼成。只给第二条添方片，让它和第一条一样长。","hint":"把起点对齐，看看第二条末尾离第一条末尾还差几格。","praise":"你给第二条添了 3 格。原来的 5 格现在和 8 格一样长。","ask":"如果只许从第一条取下，应该取走几格？","a":8,"b":5,"goal":[3],"limit":5},{"lesson":"alpha/大小写","kind":"letters","title":"给行李牌换字形","prompt":"点字母翻面，把编号 f R m Q 全部变成大写。位置和字母都要保留。","hint":"大写字母原样保留，找到还没变成大写的字母。","praise":"你只改了 f 和 m，编号变成 FRMQ。字形变了，字母顺序保留下来。","ask":"如果只留最后一个字母大写，又该翻哪几个？","letters":["f","R","m","Q"],"goal":[1,0,1,0]},{"lesson":"alpha/字母顺序","kind":"order","title":"修复一段字母路标","prompt":"在 H 和 L 之间，按字母顺序放回三块路标。点路标放入空位，点已放好的路标可以取回。","hint":"从左边念 H 后面的字母，最后从右边 L 倒着检查。","praise":"你排出了 H、I、J、K、L。每一块都和左右两边相邻。","ask":"从 K 往回走两步，会到哪个字母？","cards":["K","I","J"],"bounds":["H","L"],"goal":[1,2,0]},{"lesson":"alpha/常用词","kind":"order","title":"把三句话送回对话里","prompt":"先见面打招呼，收到礼物后道谢，最后挥手告别。按顺序点选三句话。","hint":"先找见面时会说的话，再把结束对话的那句放到最后。","praise":"你把 Hello!、Thank you! 和 Goodbye! 放回了相应的场景。","ask":"如果同学还没有离开，最后一句需要现在说吗？","cards":["Thank you!","Goodbye!","Hello!"],"slots":["见面","收到礼物","离开"],"goal":[2,0,1]},{"lesson":"eng/I 和 you 的指代","kind":"talk","title":"同一句话，换人开口","prompt":"两人轮流说 “I see you.” 点出每一轮 I 指的是谁。","hint":"先找每句话从谁那里说出来。I 指当时说话的人。","praise":"你在第一句找到了 Sam，第二句换成了 Rui。说话人换了，I 也跟着换了。","ask":"每一轮的 you 又分别指谁？","people":["Sam","Rui"],"rows":["I see you.","I see you."],"options":["Sam","Rui"],"goal":[0,1]},{"lesson":"eng/I am 与 You are 的搭配","kind":"talk","title":"给台词补上动词","prompt":"Kai 和 May 在确认队长人选。只看每句的主语，选 am 或 are。","hint":"用手遮住 captain，先看紧挨着空格的 I 或 You。","praise":"你让 am 跟着 I，are 跟着 You。哪怕交换了角色，主语和动词仍然配得上。","ask":"如果把 captain 换成 leader，需要改变前面的动词吗？","people":["Kai","May"],"rows":["You ___ the captain.","I ___ the captain."],"options":["am","are"],"goal":[1,0]},{"lesson":"eng/换人后的短句含义","kind":"talk","title":"两个人说的是谁？","prompt":"Ada 和 Max 在门口交谈。点出每句话里提到的那个人。","hint":"第一句先看听话的人。第二句再找现在开口的人。","praise":"你发现两句话都在说 Max。他先是听话人，随后自己开口。","ask":"如果 Ada 改说 I am ready.，这句又指谁？","people":["Ada","Max"],"rows":["You are ready.","I am ready."],"options":["Ada","Max"],"goal":[1,1]},{"lesson":"data/平均值","kind":"balance","title":"把积木分得一样多","prompt":"三座塔共有 15 块积木。先点一座取出一块，再点另一座放下去，让三座塔一样高。","hint":"找出最高和最低的两座。每次移动一块，总数仍然是 15。","praise":"你没有添减积木，就让每座塔都有 5 块。平均值可以看成重新分配后每份的数量。","ask":"如果再来 3 块，怎样分才能还一样高？","start":[2,4,9],"goal":[5,5,5]},{"lesson":"data/数据质量","kind":"rows","title":"把记录放回表格","prompt":"周二收集各组的故障数。为每一行选择可以填写的记录。","hint":"只有明确说明没有故障时才填 0。未交表的情况先标为待补。","praise":"你把确认没有故障和还不清楚分开了。待补的组仍要去核实。","ask":"要统计全班总数，还缺哪个小组的消息？","rows":["一组 · 检查完，一切正常","二组 · 还没有交表","三组 · 发现两处损坏"],"options":["0","2","待补"],"goal":[0,2,1]},{"lesson":"idea/解释思路","kind":"rows","title":"还缺哪条线索？","prompt":"拿到借书卡需要填表并拍照。记录只说「小林已经填表」。把条件和结论分开判断。","hint":"只看记录明确说过的内容。没写到的事，还需要确认。","praise":"你找到了填表的记录。是否拍照还要再问，暂时不能确认两项都完成了。","ask":"如果找到小林拍照的记录，哪两处可以一起更新？","rows":["已填表","已拍照","满足领卡的两个条件"],"options":["能确认","还不能确认"],"goal":[0,1,1]},{"lesson":"idea/找不同","kind":"shapes","title":"换个标准再看一遍","prompt":"同样三枚徽章，分别按形状和颜色找出不同的一枚。点一枚放到对应行。","hint":"先只看轮廓，再只看颜色。每一轮都要找到另两枚的共同点。","praise":"你按形状找出方形，按颜色找出蓝色。换了标准，答案也会变。","ask":"怎样只改一枚徽章，让三枚的形状都一样？","rows":["按形状","按颜色"],"options":["橙圆","蓝圆","橙方"],"goal":[2,1]},{"lesson":"habit/主动回忆","kind":"memory","title":"打乱顺序还能认出来吗？","prompt":"记住三张图的代号，再盖住文字。图案会换位置，请把代号找回来。","hint":"试着把图案和代号连成一句话。可以再看一眼，然后重新盖住。","praise":"你在图案换位后重新找回了代号。现在可以试着不给选项，直接说出三个词。","ask":"如果只记住了位置，换序后会在哪一步遇到困难？","rows":["小船","山峰","新月"],"options":["云","松","海"],"goal":[2,1,0]},{"lesson":"habit/学习复盘","kind":"order","title":"把练习缩到一个卡点","prompt":"朗读时总漏掉一句。按「找卡点、只练连接、隔天验证」排好这次练习。","hint":"先找到漏读的位置，下一步只练相邻的部分，最后检查记忆。","praise":"你把练习缩小到一句的衔接，还给第二天留下了一个能检查的动作。","ask":"明天仍然漏读，怎样把要练的部分再缩短？","cards":["隔天合书再接","只练前后两句","圈出漏读处"],"slots":["先定位","再练习","后验证"],"goal":[2,1,0]},{"lesson":"work/交接动作与验收条件","kind":"order","title":"拼出能验收的交接单","prompt":"把交接留言的四段分别放到「谁负责、何时、交什么、怎样核对」下面。","hint":"数量和编号能帮助对方查漏。先找人名，再找时间。","praise":"你把负责人、时间、交付物和核对方法都摆清楚了。接手人可以逐项检查。","ask":"如果少了一张图，接手人怎样说明到底缺哪张？","cards":["交 6 张展板图","小宁","按 01–06 核对","周三中午前"],"slots":["谁负责","何时","交什么","怎样核对"],"goal":[1,3,0,2]},{"lesson":"ai/摘要与原文的对应","kind":"rows","title":"让摘要回到原文","prompt":"原文说「社团计划开 3 场讲座，目前已确定 1 场的日期」。逐句核对摘要。","hint":"把表示计划的词和表示已经发生的词分别圈出来。","praise":"你保留了计划场次和已确定的日期数量，没有把计划改写成完成。","ask":"还需要什么记录，才能写「3 场都已举办」？","rows":["计划开 3 场","3 场都已举办","有 1 场确定了日期"],"options":["有依据","依据不足"],"goal":[0,1,0]}],"variants":[{"lesson":"math/凑十加法","kind":"ten","title":"先看蓝盘还差多少","a":9,"b":5,"limit":5,"goal":[1],"prompt":"蓝盘现在有 9 颗糖，右盘有 5 颗。仍然只能往蓝盘移，刚好装满十颗就停。","hint":"只在蓝盘里找空位。别按上次移动的数量来。","praise":"你只移了一颗，蓝盘装满十颗，右盘还剩四颗。","ask":"如果又移一颗，哪一条要求就不满足了？"},{"lesson":"math/补到十","kind":"fill","title":"再亮几扇就够了？","a":7,"b":5,"limit":5,"goal":[3],"prompt":"这一层已经亮了 7 扇窗。最多能亮十扇，用按钮把这一层点满。","hint":"先看第二排还空多少个位置。","praise":"原来的 7 扇加上补亮的 3 扇，正好是 10 扇。","ask":"换成已经亮了 8 扇，该少按几次？"},{"lesson":"math/十个一和一个十","kind":"bundle","title":"一串十颗以外还剩什么？","a":0,"b":18,"limit":18,"goal":[10],"prompt":"桌上换成了 18 颗珠子。请穿好一串十颗的手链，看看还剩几颗。","hint":"手链的容量和上次一样。多出来的珠子留在外面。","praise":"一串还是 10 颗，散珠变成了 8 颗。一个十和八个一合起来是十八。","ask":"珠子总数变了，为什么穿进手链的数量没变？"},{"lesson":"tile/整格数","kind":"tiles","title":"给新图盖整格章","cells":["half","full","empty","half","full","half","full","half"],"goal":[0,1,0,0,1,0,1,0],"prompt":"这幅图多了几块半格。仍然只给完全盖住的格子盖章。","hint":"缺了一个角也不能盖整格章。半格拼起来的面积另算。","praise":"你只选了 3 个整格。4 个半格的面积加起来还有 2 格。","ask":"这里按整格数和按覆盖面积算，为什么会相差两格？"},{"lesson":"num/加法","kind":"plus","title":"图案变了，总数怎么算？","a":5,"b":4,"limit":12,"goal":[9],"prompt":"第一盒有 5 枚徽章，其中 2 枚带星星。第二盒有 4 枚。两盒合起来有多少枚？","hint":"看星星下面是不是已经有徽章。","praise":"你合并了 5 枚和 4 枚，得到了 9 枚。星星没有增加徽章的数量。","ask":"第一盒所有徽章都画上星星，还会是九枚吗？"},{"lesson":"num/减法","kind":"minus","title":"借出更多球","a":9,"b":0,"limit":9,"goal":[6],"prompt":"篮里有 9 个球，两个小队各借走 3 个。把两个队借走的球都放到场上。","hint":"每个队各借 3 个，先确定一共拿走几个。","praise":"两个小队一共借走 6 个，篮里还剩 3 个。","ask":"一个小队把球全部还回来，现在篮里有几个？"},{"lesson":"num/比较大小","kind":"compare","title":"第二条要添多少？","a":7,"b":6,"limit":4,"goal":[1],"prompt":"这次第一条彩带用了 7 格，第二条用了 6 格。还是只给第二条添方片，长度要相同。","hint":"起点对齐后，两条彩带的末尾差多少？","praise":"你只补了一格，两条彩带就都是 7 格了。","ask":"如果两条同时再加两格，长度还相等吗？"},{"lesson":"alpha/大小写","kind":"letters","title":"换成小写通行码","letters":["D","p","Y","c"],"goal":[1,0,1,0],"prompt":"通行码 D p Y c 只接收小写。点按需要翻面的字母，保持原来的顺序。","hint":"这次要求小写。找出大写的字母再翻面。","praise":"你把 D 和 Y 翻成了 d 和 y，保留了 p 和 c。顺序仍是 dpyc。","ask":"如果只把第一位改回大写，哪一位需要翻面？"},{"lesson":"alpha/字母顺序","kind":"order","title":"补上晚几站的路标","cards":["T","U","S"],"bounds":["R","V"],"goal":[2,0,1],"prompt":"从 R 出发，路过三站后到 V。按字母顺序放置中间三块路标。","hint":"R 的下一个字母是哪一个？从 V 往前也能检查。","praise":"你接出了 R、S、T、U、V，三张路标正好补齐了中间的位置。","ask":"从 V 往回走两步，会先后经过哪两个字母？"},{"lesson":"alpha/常用词","kind":"order","title":"晚会上的三句话","cards":["Good night!","Good evening!","Thanks!"],"slots":["晚间见面","得到帮助","临睡告别"],"goal":[1,2,0],"prompt":"晚上先见到朋友，他帮你拿了行李。睡前你们道晚安。把三句话放回对应时刻。","hint":"Good evening 常用于晚间问候，Good night 可以在睡前说。","praise":"你分清了晚间见面和睡前告别，还把 Thanks! 放在得到帮助之后。","ask":"如果刚到晚会见到朋友，你会先用哪句？"},{"lesson":"eng/I 和 you 的指代","kind":"talk","title":"这次找 you","people":["Kim","Jun"],"rows":["I can help you.","I can help you, too."],"options":["Kim","Jun"],"goal":[1,0],"prompt":"两个人轮流开口。这次改找 you 指谁，请点选每句话的听话人。","hint":"沿着箭头看每句话是对谁说的。","praise":"Kim 说的 you 是 Jun，Jun 回答时的 you 又换成了 Kim。","ask":"两句话里 I 分别指谁？"},{"lesson":"eng/I am 与 You are 的搭配","kind":"talk","title":"换职业再补词","people":["Tao","Zia"],"rows":["I ___ a baker.","You ___ a baker."],"options":["am","are"],"goal":[0,1],"prompt":"Tao 介绍自己，Zia 在确认他的职业。请选择空格中的动词。","hint":"只看主语 I 和 You，不要根据职业作选择。","praise":"你把 am 放在 I 后面，把 are 放在 You 后面。两句话都可以在说同一个人。","ask":"这两句话都在说谁是面包师？"},{"lesson":"eng/换人后的短句含义","kind":"talk","title":"都用 I，说的是谁？","people":["Noa","Tim"],"rows":["I am here.","I am here, too."],"options":["Noa","Tim"],"goal":[0,1],"prompt":"两人分别说自己到了。点出每句话在说谁。","hint":"第二句话换了开口的人。再看一遍 I 指谁。","praise":"两句都用了 I，第一句是 Noa，第二句是 Tim。相同的词可以指不同的人。","ask":"如果 Tim 说 You are here.，这句话说的是谁？"},{"lesson":"data/平均值","kind":"balance","title":"新积木，新平均数","start":[7,2,3],"goal":[4,4,4],"prompt":"这次共有 12 块积木。请把三座塔分得一样高，再说说每座塔有几块。","hint":"先找出比平均高度高的塔，检查三座塔的积木加起来还是不是 12 块。","praise":"你把 12 块积木重新分成了 3 份，每份 4 块。这次平均数变成了 4。","ask":"和上一次相比少了三块，为什么每座平均少一块？"},{"lesson":"data/数据质量","kind":"rows","title":"没有签到，还是没有收到表？","rows":["甲班 · 表格没有送来","乙班 · 已交表，共两人缺席","丙班 · 已到齐"],"options":["0","2","待补"],"goal":[2,1,0],"prompt":"统计各班的缺席人数。根据收到的消息决定每一格怎样填。","hint":"先找谁已经确认到齐，再看谁没有交表。","praise":"你记下乙班缺两人，丙班缺零人，甲班的缺席数还要等表。","ask":"现在能确认三个班总共只缺两人吗？"},{"lesson":"idea/解释思路","kind":"rows","title":"这次两个条件都提到了吗？","rows":["已经报名","已经交作品","满足两个参展条件"],"options":["能确认","还不能确认"],"goal":[0,0,0],"prompt":"参加画展需要报名并交作品。收件单写着「小宁已报名，画作已收到」。标记每项能否确认。","hint":"分别找「已报名」和「已收到」。二者能不能支持结论？","praise":"你找到了两条明确记录，这一次可以确认两个条件都满足。","ask":"如果只写「准备交作品」，哪两处要重新判断？"},{"lesson":"idea/找不同","kind":"shapes","title":"换一组图案","rows":["按形状","按颜色"],"options":["橙方","蓝圆","蓝方"],"shapes":["orangeSquare","blueRound","blueSquare"],"goal":[1,0],"prompt":"徽章换了一组。按形状和颜色分别点出不同的一枚。","hint":"拿手遮住颜色词看形状，再遮住形状词看颜色。","praise":"按形状不同的是蓝圆，按颜色不同的是橙方。你用两种标准检查了同一组物品。","ask":"如果把橙方也改成蓝色，还能按颜色分出不同吗？"},{"lesson":"habit/主动回忆","kind":"memory","title":"换一套代号","rows":["小船","山峰","新月"],"options":["甲","乙","丙"],"goal":[1,0,2],"prompt":"给三张图换一套新代号。看一遍，再盖住文字，把它们配回去。","hint":"可以把代号连进一个短故事里。","praise":"你换了一套代号，也按图案重新找到了对应关系。","ask":"这一次，你记住的是顺序，还是某个具体的图和词？"},{"lesson":"habit/学习复盘","kind":"order","title":"查一处容易算错的地方","cards":["明天换题试","圈出漏加的数","专练这一步"],"slots":["先定位","再练习","后验证"],"goal":[1,2,0],"prompt":"算式里总漏加一个数。把三张行动卡依次放入定位问题、练习、隔天验证三个位置。","hint":"先弄清哪里出了问题，再决定怎样练。","praise":"你把漏加的位置找出来，针对这一步练习，又保留了明天换题验证的机会。","ask":"明天怎样检查自己有没有再漏掉一个数？"},{"lesson":"work/交接动作与验收条件","kind":"order","title":"交接一次检查任务","cards":["周五放学前","按编号点数","交回 4 个球","小禾"],"slots":["谁负责","何时","交什么","怎样核对"],"goal":[3,0,2,1],"prompt":"四张卡片组成一条器材交接留言。请按对应位置摆放。","hint":"先选能回答「谁来做」的卡，再确定时间、物品和核对方法。","praise":"这条留言能找到小禾、截止时间、四个球和编号检查方法。","ask":"如果球有破损，还需要补充什么验收条件？"},{"lesson":"ai/摘要与原文的对应","kind":"rows","title":"分清收到与发出","rows":["已经发出 8 本书","已收到 8 本书","计划全部发给同学"],"options":["有依据","依据不足"],"goal":[1,0,0],"prompt":"原文写「班级已收到 8 本书，计划全部发给同学」。请逐条检查摘要。","hint":"收到、计划、发出是三件不同的事。哪一件还没被记录为完成？","praise":"你分清了收到和发出，也保留了「计划」这个限定词。","ask":"要写已经发出八本书，还需要哪一条新记录？"}],"oral":{"如果左盘一开始多一颗，右边还要移几颗？":{"lesson":"math/凑十加法","given":"左盘原有 7 颗糖，右盘有 6 颗，目标是让左盘刚好装满十颗。","lead":"左盘多了一颗，空位会多一个还是少一个？","example":"左盘从 7 颗变成 8 颗，离 10 还差 2 颗，所以从右盘移 2 颗。","listen":"能把左盘增加的数量和空位减少的数量联系起来。"},"如果又移一颗，哪一条要求就不满足了？":{"lesson":"math/凑十加法","given":"从右盘向蓝盘移糖，蓝盘刚好十颗就该停下，此时右盘还有 4 颗。","lead":"再移一颗，蓝盘里会有几颗？","example":"蓝盘就有 11 颗，超过了刚好十颗的要求。两盘合起来仍是 14 颗。","listen":"能分别检查蓝盘是否装满十颗、两盘总数是否改变。"},"如果关掉两扇，怎样不必从头数就知道该补几扇？":{"lesson":"math/补到十","given":"这一层窗户原来亮了 4 扇，后来把十扇全部点亮。","lead":"关掉两扇以后，暗下去的是哪几扇？","example":"刚才全亮，现在只有关掉的两扇是暗的。把它们点亮就够了。","listen":"能从刚刚发生的变化推回缺少的数量。"},"换成已经亮了 8 扇，该少按几次？":{"lesson":"math/补到十","given":"十扇窗已经亮了 7 扇。每按一次，点亮一扇。","lead":"比较两次一开始亮着的窗，哪一次离十更近？","example":"原来从 7 补到 10 要按 3 次，从 8 补到 10 只按 2 次，少按 1 次。","listen":"能区分还要按几次和比上次少按几次。"},"把这一串拆开，总数会改变吗？":{"lesson":"math/十个一和一个十","given":"14 颗珠子中，10 颗穿成一串，另有 4 颗散珠。","lead":"拆线时，有没有加进或拿走珠子？","example":"拆开后，手链上的十颗也成了散珠。10 加 4 仍然是 14，只有分组方式变了。","listen":"能说清一串与十颗散珠是同一批珠子。"},"珠子总数变了，为什么穿进手链的数量没变？":{"lesson":"math/十个一和一个十","given":"上次有 14 颗珠子，这次有 18 颗。两次都要穿一串恰好十颗的手链。","lead":"题目里哪个数字规定了一串的大小？","example":"一串规定穿 10 颗，两次都够穿一串。总数多了 4 颗，散珠从 4 颗变成 8 颗。","listen":"能把每串的固定颗数和剩下的散珠分开说明。"},"如果把两块半格拼进同一个空格，整格数会怎样变化？":{"lesson":"tile/整格数","given":"图里有 4 个完全涂满的格子和两个半格，另有空格。原来只数完整涂满的格子。","lead":"拼好以后，有几个原本不完整的位置变成了整格？","example":"两块半格刚好拼满一个空格。整格从 4 个变成 5 个，涂色总面积没变。","listen":"能区分完整格子的个数和涂色面积。"},"这里按整格数和按覆盖面积算，为什么会相差两格？":{"lesson":"tile/整格数","given":"图里有 3 个整格和 4 个半格，其他地方都是空白。","lead":"先只看半格，两块半格能合成多少面积？","example":"整格只有 3 个。4 个半格合起来有 2 格面积，所以涂色面积共 5 格，比整格数多 2。","listen":"能指明两种算法的差额来自哪些半格。"},"把星星画到另外两枚上，总数会变吗？":{"lesson":"num/加法","given":"第一盒里有 4 枚徽章，其中 2 枚有星星。第二盒里有 3 枚。","lead":"画星星时，有没有放进新的徽章？","example":"仍然是 4 加 3，一共 7 枚。星星画在已有的徽章上，换位置也不会增加枚数。","listen":"能指出图案属于已有物品，避免重复计数。"},"第一盒所有徽章都画上星星，还会是九枚吗？":{"lesson":"num/加法","given":"第一盒 5 枚徽章，已有 2 枚带星星。第二盒 4 枚。","lead":"把每枚徽章翻到背面，再想一想要数的是什么。","example":"还是 9 枚。第一盒只是图案变了，仍有 5 枚，再加第二盒的 4 枚。","listen":"能在图案改变后，仍按徽章的枚数求和。"},"如果先还回来一个，篮里和场上各有几个？":{"lesson":"num/减法","given":"篮里原有 8 个球，借到场上 3 个。现在有一个球从场上还回篮里。","lead":"这个球从哪里来，又回到哪里？","example":"篮里原来剩 5 个，还回来 1 个就有 6 个。场上从 3 个变成 2 个，加起来仍是 8 个。","listen":"能同时说清归还时两边数量的变化。"},"一个小队把球全部还回来，现在篮里有几个？":{"lesson":"num/减法","given":"篮里原有 9 个球，两个小队各借 3 个。现在一个小队把它借的球全还了。","lead":"只看还没归还的小队，它手里有几个球？","example":"另一个队还留着 3 个，所以篮里有 9 减 3，也就是 6 个。也可以从剩下的 3 个加回 3 个。","listen":"能分清一个队借走的数量和两个队合计的数量。"},"如果只许从第一条取下，应该取走几格？":{"lesson":"num/比较大小","given":"回到原来的两条彩带。第一条有 8 格，第二条有 5 格，方格一样大，要求两条等长。","lead":"把起点对齐，第一条多出来的部分有多长？","example":"从第一条取下 3 格，8 格就变成 5 格，和第二条同样长。","listen":"能把两条的差距转化为从较长一条取下的数量。"},"如果两条同时再加两格，长度还相等吗？":{"lesson":"num/比较大小","given":"第一条彩带有 7 格，第二条补齐后也有 7 格。每格一样长。","lead":"把新加的格子两两对齐，哪条会多出一格？","example":"两条都从 7 格变成 9 格，增加的长度一样，仍然相等。","listen":"能用两边同时增加相同数量解释为什么依然相等。"},"如果只留最后一个字母大写，又该翻哪几个？":{"lesson":"alpha/大小写","given":"编号刚从 f R m Q 全部改成了大写的 F R M Q。每次翻面只改变大小写。","lead":"从现在的编号开始，先圈出唯一要保留的大写字母。","example":"最后的 Q 保持大写，前面 F、R、M 都翻成小写，结果是 f r m Q。","listen":"能依照当前字形逐位检查，保留字母本身和顺序。"},"如果只把第一位改回大写，哪一位需要翻面？":{"lesson":"alpha/大小写","given":"通行码已经从 D p Y c 全部改为小写 d p y c。每次翻面只改变大小写。","lead":"试着指出哪一个字符的位置要保持在最前面。","example":"只翻第一位 d，变成 D p y c。后面的三个字母不用动。","listen":"能保留另外三位，只改变要求的位置。"},"从 K 往回走两步，会到哪个字母？":{"lesson":"alpha/字母顺序","given":"字母路标从 H 依次排到 L，每走一步经过一个相邻字母。","lead":"站在 K 上，往回第一步先踩到哪块路标？","example":"从 K 先退到 J，再从 J 退到 I。走两步到 I。","listen":"能说出中间经过的字母，起点不算一步。"},"从 V 往回走两步，会先后经过哪两个字母？":{"lesson":"alpha/字母顺序","given":"路标从 R 依次排到 V，往回走时每步退一个字母。","lead":"先说出排在 V 前面的那个字母。","example":"第一步从 V 到 U，第二步从 U 到 T，依次经过 U 和 T。","listen":"能按后退的方向依次报出两站。"},"如果同学还没有离开，最后一句需要现在说吗？":{"lesson":"alpha/常用词","given":"见面时说 Hello!，收到礼物后说 Thank you!，分别时说 Goodbye!。现在两个人仍在聊天。","lead":"最后一句通常用来做什么？","example":"可以先不说 Goodbye!。我们还在聊，等准备结束谈话或离开时再告别。","listen":"能根据是否准备结束谈话来选择用语。"},"如果刚到晚会见到朋友，你会先用哪句？":{"lesson":"alpha/常用词","given":"晚上参加聚会，可选 Good night!、Good evening! 或 Thanks!。","lead":"这是打招呼、道谢还是睡前道别？","example":"刚见面可以说 Good evening! 打招呼。Good night! 留到睡前道别时。","listen":"能用当时在做的事区分两句晚间用语。"},"每一轮的 you 又分别指谁？":{"lesson":"eng/I 和 you 的指代","given":"第一轮 Sam 对 Rui 说 I see you.，第二轮 Rui 对 Sam 说同一句话。","lead":"用手从说话人的名字指向听话人的名字。","example":"第一轮 Sam 面对 Rui，you 指 Rui。第二轮换 Rui 开口，you 指 Sam。","listen":"能在每次开口时重新找到听话人。"},"两句话里 I 分别指谁？":{"lesson":"eng/I 和 you 的指代","given":"Kim 对 Jun 说 I can help you.，Jun 回答 I can help you, too.","lead":"先把两句台词各放回说话人身边。","example":"第一句由 Kim 说，I 是 Kim。第二句由 Jun 说，I 就是 Jun。","listen":"能沿着每轮对话重新确定 I 指谁。"},"如果把 captain 换成 leader，需要改变前面的动词吗？":{"lesson":"eng/I am 与 You are 的搭配","given":"Kai 对 May 说 You are the captain.，May 回答 I am the captain.","lead":"替换职业或身份以后，看一看动词前面的词。","example":"不用改。主语仍然是 You 和 I，所以说 You are the leader. 和 I am the leader.","listen":"能指出决定 am 或 are 的是主语。"},"这两句话都在说谁是面包师？":{"lesson":"eng/I am 与 You are 的搭配","given":"Tao 对 Zia 说 I am a baker.，Zia 回答 You are a baker.","lead":"先找第一句的说话人，再找第二句的听话人。","example":"两句都说 Tao 是面包师。Tao 用 I 说自己，Zia 对 Tao 说的 you 也指 Tao。","listen":"能说明不同的主语在这段对话中怎样指向同一个人。"},"如果 Ada 改说 I am ready.，这句又指谁？":{"lesson":"eng/换人后的短句含义","given":"Ada 对 Max 说 You are ready.，Max 回答 I am ready.","lead":"现在是谁开口说 I？","example":"改成 I am ready. 后说的是 Ada 自己。说话人是 Ada，她用 I 指自己。","listen":"能说清哪一个词改变了句子所指的人。"},"如果 Tim 说 You are here.，这句话说的是谁？":{"lesson":"eng/换人后的短句含义","given":"Noa 和 Tim 面对面。Noa 先说 I am here.，Tim 原来回答 I am here, too.","lead":"Tim 说这句时，谁在听？","example":"Tim 是说话人，听话人是 Noa。You are here. 里的 you 指 Noa。","listen":"能从改过的台词里找到听话人。"},"如果再来 3 块，怎样分才能还一样高？":{"lesson":"data/平均值","given":"15 块积木刚好平均放在 3 座塔上，每一块大小都一样。","lead":"先只看新来的 3 块，能让每座塔分到同样多吗？","example":"三座塔原来各有 5 块。再给每座 1 块，就都变成了 6 块。3 个 6 合起来正好是 18。","listen":"能把新增的 3 块分别放到 3 座塔上，再用总数检查。"},"和上一次相比少了三块，为什么每座平均少一块？":{"lesson":"data/平均值","given":"上次把 15 块积木均分给 3 座塔，这次把 12 块均分给同样的 3 座塔。","lead":"假如每座塔都拿走相同块数，总共拿走 3 块，该怎样拿？","example":"三座塔的数量没变。从原来每座 5 块中各拿走 1 块，一共少 3 块，现在每座 4 块。","listen":"能把总数少了 3 块和每座少了 1 块联系起来，并说清塔数没变。"},"要统计全班总数，还缺哪个小组的消息？":{"lesson":"data/数据质量","given":"全班分三组。一组检查完一切正常，二组未交表，三组发现两处损坏。需要统计全班故障数。","lead":"先把明确报过结果的组圈出来。","example":"还缺二组的消息。一组能写 0，二组要等表，不能先把没交表当成没有故障。","listen":"能说清哪个零有证据、哪一项应该留待核实。"},"现在能确认三个班总共只缺两人吗？":{"lesson":"data/数据质量","given":"甲班的表格没送来，乙班缺席 2 人，丙班到齐了。","lead":"如果甲班后来报了一个人缺席，总数会改变吗？","example":"还不能。已知两个班合计缺席 2 人，甲班未知。目前只能确认至少缺席 2 人。","listen":"能区分目前已知的数量和三个班的最终总数。"},"如果找到小林拍照的记录，哪两处可以一起更新？":{"lesson":"idea/解释思路","given":"领取借书卡要填表并拍照，原记录只确认小林填了表。表格三行分别核对填表、拍照和两个条件是否都满足。","lead":"新证据直接补了哪一行？哪一行要同时看两个条件？","example":"已拍照这一行可以确认了。已填表也有记录，所以两个条件都满足这一行也能确认。","listen":"能从一条新证据推到包含两个条件的结论。"},"如果只写「准备交作品」，哪两处要重新判断？":{"lesson":"idea/解释思路","given":"参加画展需报名并交作品。原记录是「小宁已报名，画作已收到」。保留已报名，把后半句改为「准备交作品」。","lead":"准备做一件事能说明它已经完成了吗？","example":"已交作品和满足两个参展条件都要改成暂时不能确认。已报名这一条仍有明确记录。","listen":"能准确缩小不确定的范围，保留已有证据支持的部分。"},"怎样只改一枚徽章，让三枚的形状都一样？":{"lesson":"idea/找不同","given":"三枚徽章分别是橙圆、蓝圆和橙方。","lead":"先不看颜色，哪两枚已经有相同的轮廓？","example":"把橙方改成圆形即可。原来两枚已经是圆形，改完三枚都是圆形，颜色可以不同。","listen":"能先固定形状这个标准，再指出要改的那一枚。"},"如果把橙方也改成蓝色，还能按颜色分出不同吗？":{"lesson":"idea/找不同","given":"三枚徽章分别是橙方、蓝圆和蓝方。","lead":"只读颜色词，改完后三枚分别是什么颜色？","example":"不能。改完三枚都是蓝色，虽然还有圆形和方形，颜色已经分不出哪一枚特别。","listen":"能在颜色相同时保持原来的标准，说明形状的差异不影响这个判断。"},"如果只记住了位置，换序后会在哪一步遇到困难？":{"lesson":"habit/主动回忆","given":"看过小船、山峰、新月和各自代号后，图案换了位置，需要重新找回每张图的代号。","lead":"假如第一张图换了，同一个位置还能保证对应原来的代号吗？","example":"打乱以后，我知道原来第一格放什么，却未必知道现在眼前的图配哪个代号。可以让图和词一起出现在一个小故事里。","listen":"能举例说清位置线索失效的环节，并给出另一种记法。"},"这一次，你记住的是顺序，还是某个具体的图和词？":{"lesson":"habit/主动回忆","given":"三张图换成了新代号，小船配乙、山峰配甲、新月配丙。看完后图案换了位置。","lead":"回想刚才有哪一对图和词是你最先想起来的。","example":"一种可能是我记住了「乙像小船的弯钩」。也可能我先想起顺序，再找回图案。说出自己实际用了什么办法就好。","listen":"能用一个真实例子说明自己的记法，也可以说明哪一对还会混。"},"明天仍然漏读，怎样把要练的部分再缩短？":{"lesson":"habit/学习复盘","given":"朗读时总漏掉同一句，已经试过只练前后两句，再隔天合书检查。","lead":"先说出从哪几个字开始接不上。","example":"我可以只读上一句的最后几个字，再接上漏读那句的头几个字。合书接得上以后，再把整句加回来。","listen":"能把练习缩小到具体的连接处，并说出怎么检查。"},"明天怎样检查自己有没有再漏掉一个数？":{"lesson":"habit/学习复盘","given":"算式里常漏加一个数。今天已圈出漏加的位置并专练，明天准备换题检查。","lead":"想一个让每个加数都留下痕迹的办法。","example":"明天先独立做一道新题，做完按原式逐项指认每个数加在了哪一步，再看有没有没对上的数。","listen":"能说出一个可以重做、能查出漏项的检查动作。"},"如果少了一张图，接手人怎样说明到底缺哪张？":{"lesson":"work/交接动作与验收条件","given":"小宁应在周三中午前交 6 张展板图。接手人按 01 到 06 的编号核对。","lead":"只说收到五张，别人知道还该找哪一张吗？","example":"逐个勾掉收到的编号。比如手里有 01、02、03、05、06，就能说缺 04 号图，请补交 04。","listen":"能把数量差异定位到缺少的具体编号。"},"如果球有破损，还需要补充什么验收条件？":{"lesson":"work/交接动作与验收条件","given":"小禾周五放学前交回 4 个球。接手人原本只按编号点数。","lead":"除了有没有收到，还能当场看到球的哪种状况？","example":"可以逐个查看球面和接缝。发现开裂就记下编号和破损位置，单独放好并告知接手人。","listen":"能把完好要求说成可以观察、可以记录的具体条件。"},"还需要什么记录，才能写「3 场都已举办」？":{"lesson":"ai/摘要与原文的对应","given":"原文写「社团计划开 3 场讲座，目前已确定 1 场的日期」。希望核对一条摘要的证据。","lead":"有了日期，能保证活动已经实际发生吗？","example":"需要能分别确认三场都实际举行过的材料，例如带场次与日期的三份现场记录。计划和定日期还不能证明举办。","listen":"能提出与已举办这个说法直接对应的证据。"},"要写已经发出八本书，还需要哪一条新记录？":{"lesson":"ai/摘要与原文的对应","given":"原文写「班级已收到 8 本书，计划全部发给同学」。","lead":"书已经到了班级，下一步是谁要收到书？","example":"还需要发放完成的记录。例如领书签收表里，实际签收的本数加起来是 8 本。","listen":"能把收到、计划发放和实际签收分开，并核对数量。"}}};
+
+"use strict";
+// Each board renders the same state for practice and later inspection.
+// The first checked state is retained even when the learner resets the pieces.
+const TinyLab=(()=>{
+ const deck=LabData.list,edition=LabData.edition;
+ const portable=!!document.getElementById("gallery");
+ const box=cls=>node("div",undefined,cls),small=s=>node("small",s),strong=s=>node("strong",s),p=s=>node("p",s);
+ const skill=e=>e.lesson.split("/").slice(1).join("/"),find=id=>deck.find(x=>x.lesson===id);
+ const btn=(s,run,cls="quiet")=>{const el=node("button",s,cls);el.type="button";el.onclick=run;return el};
+ const same=(v,w)=>v.length===w.length&&v.every((n,i)=>n===w[i]);
+ const records=new Map(),variants=new Map();
+ const alternate=id=>LabData.variants.find(x=>x.lesson===id);
+ const help={before:"首次核对前看过提示",after:"调整时看过提示",none:"未点提示"};
+ const groups=["数学","数学","数学","数学","数学","数学","数学","英语","英语","英语","英语","英语","英语","数据","数据","逻辑","逻辑","学习方法","学习方法","工作","AI 素养"];
+ const tag=r=>r.adjusted?"调整后完成":"首次核对达成";
+ const clock=t=>new Date(t*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false});
+ let dialog,content,heading,epoch=0,storing=false,refreshNeeded=false,user=null;
+ function remember(list){
+   records.clear();variants.clear();
+   for(const r of list||[])if(r.edition===edition&&find(r.lesson))(r.variant?variants:records).set(r.lesson,r);
+ }
+ function counter(e,v){
+   const n=v[0];
+   switch(e.kind){
+     case "ten":return "移入 "+n+" 颗，左盘 "+(e.a+n)+" 颗，右盘 "+(e.b-n)+" 颗";
+     case "fill":return "点亮 "+n+" 扇，合计 "+(e.a+n)+" 扇";
+     case "bundle":return "穿了 "+n+" 颗，散珠 "+(e.b-n)+" 颗";
+     case "minus":return "借出 "+n+" 个，还剩 "+(e.a-n)+" 个";
+     case "compare":return "第二条添了 "+n+" 格，现在有 "+(e.b+n)+" 格";
+     case "plus":return "合计选择了 "+n+" 枚";
+   }
+ }
+ function summary(e,v){
+   switch(e.kind){
+     case "balance":return v.join("、")+" 块";
+     case "tiles":return "选了 "+v.reduce((a,b)=>a+b,0)+" 格";
+     case "letters":return e.letters.map((c,i)=>v[i]?flip(c):c).join("");
+     case "order":return v.map(i=>e.cards[i]).join(" → ");
+     case "talk":case "rows":case "memory":case "shapes":return v.map(i=>e.options[i]).join("　/　");
+     default:return counter(e,v);
+   }
+ }
+ const flip=c=>c===c.toLowerCase()?c.toUpperCase():c.toLowerCase();
+ function initial(e){
+   if(e.kind==="balance")return e.start.slice();
+   if(e.kind==="order")return [];
+   if(e.options)return e.rows.map(()=>-1);
+   return e.goal.map(()=>0);
+ }
+ function dots(total,base,name,kind,slots=0,stars=0){
+   const plate=box("lbPlate"),tray=box("lbTray "+kind);
+   tray.setAttribute("aria-hidden","true");
+   for(let i=0;i<Math.max(total,slots);i++){
+     const bit=node("i",i<stars?"★":"",i>=total?"vacant":slots&&i>=slots?"over":i>=base?"warm":"");
+     tray.append(bit);
+   }
+   plate.append(tray,strong(name));return plate;
+ }
+ function counterView(root,e,v,act){
+   const n=v[0],scene=box("lbScene"),tools=box("lbControls");
+   let label="移入",undo="退回";
+   switch(e.kind){
+     case "ten":
+       scene.append(dots(e.a+n,e.a,"左盘　"+(e.a+n),"",10),strong("←"),dots(e.b-n,0,"右盘　"+(e.b-n),""));break;
+     case "fill":
+       scene.append(dots(e.a+n,e.a,"一共亮了 "+(e.a+n)+" 扇","lbSquare",10));label="点亮";undo="关掉";break;
+     case "bundle":
+       scene.append(dots(n,0,"一串　"+n,"",10),strong("←"),dots(e.b-n,e.b,"散珠　"+(e.b-n),""));label="穿上";undo="取下";break;
+     case "compare":
+       scene.classList.add("lbRibbons");
+       scene.append(dots(e.a,e.a,"第一条　"+e.a,"lbTape",10),dots(e.b+n,e.b,"第二条　"+(e.b+n),"lbTape",10));
+       label="添上";undo="取下";break;
+     case "minus":
+       scene.append(dots(e.a-n,e.a,"篮里　"+(e.a-n),"",e.a),strong("→"),dots(n,0,"场上　"+n,""));label="借出";undo="放回";break;
+     case "plus":
+       scene.append(dots(e.a,e.a,"第一盒　"+e.a,"lbBadge",0,2),strong("＋"),dots(e.b,0,"第二盒　"+e.b,"lbBadge"));
+       label="加";undo="减";break;
+   }
+   root.append(scene);
+   if(!act)return;
+   const sub=btn("−  "+undo+" 1",()=>act([n-1]),"quiet lbSub"),add=btn("＋  "+label+" 1",()=>act([n+1]),"lbAdd");
+   sub.disabled=n===0;add.disabled=n===e.limit;
+   const count=strong((e.kind==="plus"?"合计 ":"")+n);
+   tools.append(sub,count,add);root.append(tools);
+ }
+ function balance(root,e,v,act,local){
+   const scene=box("lbTowers");scene.style.setProperty("--stack-units",Math.max(9,...v));
+   for(const [i,n] of v.entries()){
+     const left=local.source===i;
+     const stage=act?btn("",()=>{
+       if(local.source===null){
+         if(!n)return;
+         local.source=i;act(v,false);return;
+       }
+       const next=v.slice();next[local.source]--;next[i]++;
+       local.source=null;act(next);
+     },"quiet lbTower"):box("lbTower");
+     const colour=["Blue","Mint","Gold"][i];
+     stage.classList.add("lb"+colour);
+     const stack=box("lbStack");stack.setAttribute("aria-hidden","true");
+     for(let j=0;j<n;j++)stack.append(node("i"));
+     stage.append(strong(String(n)),stack,small("甲乙丙"[i]+(left?" · 已选":"")));
+     if(act){
+       stage.setAttribute("aria-pressed",String(left));stage.setAttribute("aria-label","甲乙丙"[i]+"塔 "+n+" 块，"+(left?"取消选择":local.source===null?"取一块":"放到这里"));
+       stage.disabled=local.source===null&&!n;
+     }
+     scene.append(stage);
+   }
+   root.append(scene);
+   if(act)root.append(small(local.source===null?"先选一座塔取出一块。":"从"+"甲乙丙"[local.source]+"塔移到哪里？再点同一座塔可以取消。"));
+ }
+ function flipBoard(root,e,v,act){
+   const tiles=e.kind==="tiles",panel=box(tiles?"lbTiles":"lbLetters");
+   for(const [i,on] of v.entries()){
+     const text=tiles?"":on?flip(e.letters[i]):e.letters[i];
+     const bit=act?btn(text,()=>act(v.map((x,j)=>j===i?1-x:x)),"quiet lbPiece"):node("div",text,"lbPiece");
+     bit.dataset.on=String(!!on);
+     if(act)bit.setAttribute("aria-pressed",String(!!on));
+     if(tiles){
+       bit.classList.add("lb"+e.cells[i]);
+       bit.setAttribute("aria-label","第 "+(i+1)+" 格，"+({full:"完全覆盖",half:"一半覆盖",empty:"未覆盖"})[e.cells[i]]);
+       if(on)bit.append(node("b","✓"));
+     }else bit.setAttribute("aria-label","第 "+(i+1)+" 位，"+(text===text.toUpperCase()?"大写 ":"小写 ")+text);
+     panel.append(bit);
+   }
+   root.append(panel);
+   if(tiles)root.append(small(summary(e,v)));
+ }
+ function sequence(root,e,v,act){
+   const line=box("lbOrder"+(e.bounds?" lbRoute":""));
+   if(e.bounds)line.append(strong(e.bounds[0]));
+   for(let i=0;i<e.cards.length;i++){
+     const slot=box("lbSlot"),word=e.cards[v[i]];
+     if(e.slots)slot.append(small(e.slots[i]));
+     if(word!==undefined){
+       const chip=act?btn(word,()=>act(v.filter((_,j)=>j!==i)),"lbPlaced"):strong(word);
+       if(act)chip.setAttribute("aria-label","取回 "+word);
+       slot.append(chip);
+     }else slot.append(node("span",String(i+1),"lbEmpty"));
+     line.append(slot);
+   }
+   if(e.bounds)line.append(strong(e.bounds[1]));
+   root.append(line);
+   if(act){
+     const bank=box("lbChoices");
+     e.cards.forEach((word,i)=>{const chip=btn(word,()=>act([...v,i]),"quiet lbCard");chip.disabled=v.includes(i);bank.append(chip)});
+     root.append(bank,small("点选下方卡片依次放入。点已放好的卡片可以取回。"));
+   }
+ }
+ function symbol(e,i){
+   const part=box("lbSymbol lbShape"+(e.shapes?.[i]||i));part.setAttribute("aria-hidden","true");return part;
+ }
+ function picture(index){
+   const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
+   svg.setAttribute("viewBox","0 0 96 68");svg.setAttribute("class","lbDrawing");svg.setAttribute("aria-hidden","true");
+   const paths=[
+     [["#e4f3fb","M0 0H96V68H0Z"],["#176d88","M10 43H87L72 57H26Z"],["#37546d","M45 5H49V46H45Z"],
+      ["#f3ae42","M42 7V38H13Z"],["#258a80","M53 12L78 38H53Z"],["#62aeda","M0 58Q12 51 24 58T48 58T72 58T96 58V68H0Z"]],
+     [["#e6f5f1","M0 0H96V68H0Z"],["#f4be5b","M73 8a9 9 0 1 0 .01 0Z"],["#238378","M0 61L36 6L73 61Z"],
+      ["#105d59","M29 61L63 21L96 61Z"],["#fff","M23 26L36 6L48 24L41 23L36 29L30 24Z"],["#fff","M54 32L63 21L72 32L63 29Z"]],
+     [["#1a4166","M0 0H96V68H0Z"],["#ffd684","M48 8A26 26 0 1 0 71 47A26 26 0 0 1 48 8Z"],
+      ["#fff","M68 12L70 18L76 20L70 22L68 28L66 22L60 20L66 18ZM19 38L20 41L23 42L20 43L19 46L18 43L15 42L18 41Z"]]
+   ];
+   for(const [color,d] of paths[index]){
+     const path=document.createElementNS(ns,"path");path.setAttribute("fill",color);path.setAttribute("d",d);svg.append(path);
+   }
+   return svg;
+ }
+ function memoryDeck(root,e,act,local){
+   const row=box("lbMemo");
+   for(const index of [1,2,0]){
+     const cell=box("lbMemoCell");
+     cell.append(picture(index),node("span",e.rows[index]),strong(e.options[e.goal[index]]));row.append(cell);
+   }
+   root.append(row,btn("盖住代号，打乱顺序",()=>{local.covered=true;act(initial(e),false)},"lbCover"));
+ }
+ function choices(root,e,v,act,local){
+   if(e.kind==="memory"&&act&&!local.covered){memoryDeck(root,e,act,local);return}
+   const rows=box("lbRows");
+   for(const [i,label] of e.rows.entries()){
+     const row=box("lbChoiceRow"),caption=box("lbPhrase"),chips=box("lbChoices");
+     if(e.kind==="talk"){
+       const actors=box("lbActors"),sender=e.people[i],other=e.people[1-i];
+       actors.append(node("b",sender),node("span","→"),node("span",other));
+       caption.append(actors);
+     }
+     if(e.kind==="memory"){caption.classList.add("lbPictureLabel");caption.append(picture(i))}
+     caption.append(strong(label));row.append(caption);
+     for(const [j,word] of e.options.entries()){
+       if(!act&&v[i]!==j)continue;
+       const chip=act?btn("",()=>act(v.map((n,k)=>k===i?j:n)),"quiet lbPick"):box("lbPick");
+       if(e.kind==="shapes")chip.append(symbol(e,j));
+       chip.append(node("span",word));chip.dataset.choice=String(j);
+       if(act)chip.setAttribute("aria-pressed",String(v[i]===j));
+       chips.append(chip);
+     }
+     chips.setAttribute("role","group");chips.setAttribute("aria-label",label);row.append(chips);rows.append(row);
+   }
+   root.append(rows);
+ }
+ function board(e,v,act,local={}){
+   const panel=box("lbBoard");
+   if(e.kind==="balance")balance(panel,e,v,act,local);
+   else if(e.kind==="order")sequence(panel,e,v,act);
+   else if(e.kind==="tiles"||e.kind==="letters")flipBoard(panel,e,v,act);
+   else if(e.options)choices(panel,e,v,act,local);
+   else counterView(panel,e,v,act);
+   return panel;
+ }
+ function cue(e,v){
+   const first=v.findIndex((x,i)=>x!==e.goal[i]),n=v[0],delta=Math.abs(n-e.goal[0]);
+   switch(e.kind){
+     case "ten":case "fill":case "bundle":
+       return (n<e.goal[0]?"还有 "+delta+" 个位置空着。":"已经超过十个位置，多了 "+delta+" 个。")+"看一看边框，再调整。";
+     case "plus":return n>e.goal[0]?"你选的总数比两盒加起来还多。检查带星星的有没有数两遍。":"还有徽章没有计入。试着挨个指过去。";
+     case "minus":return "你拿出了 "+n+" 个，看看和要借走的数量相差多少。";
+     case "compare":return "第二条比第一条"+(n<e.goal[0]?"短":"长")+"了 "+delta+" 格。两端还没有对齐。";
+     case "tiles":{
+       const extra=v.some((on,i)=>on&&!e.goal[i]);
+       return extra?"选中了一块没有被完全盖住的格子。先取掉它，保留整格。":"还有完全盖住的格子没点亮。";
+     }
+     case "letters":return "再看看第 "+(first+1)+" 位。它现在是小写还是大写？";
+     case "order":return (first?"前 "+first+" 张已经到位。":"")+"再检查第 "+(first+1)+" 张，把它取回来换个位置。";
+     case "balance":return "最高和最低还差 "+(Math.max(...v)-Math.min(...v))+" 块。总数一直没变，再移一块试试。";
+     default:{
+       const ok=v.filter((n,i)=>n===e.goal[i]).length;
+       return (ok?"有 "+ok+" 行已经对应好了。":"")+"请再看第 "+(first+1)+" 行。"+(
+        e.kind==="talk"?"箭头从说话人指向听话人。":e.kind==="shapes"?"这一行只用一个标准。":e.kind==="memory"?"想想「"+e.rows[first]+"」和哪个词放在一起。":"回到原文找能确认的信息。");
+     }
+   }
+ }
+ function mini(e,v,scale){
+   const visual=box("lbMini");
+   visual.setAttribute("aria-hidden","true");
+   if(e.kind==="balance"){
+     for(const [i,n] of v.entries()){
+       const col=box("lbMiniTower lb"+["Blue","Mint","Gold"][i]);
+       col.style.setProperty("--rows",scale);
+       for(let j=0;j<n;j++)col.append(node("i"));
+       visual.append(col);
+     }
+   }else if(e.kind==="tiles"||e.kind==="letters"){
+     flipBoard(visual,e,v,null);
+   }else if(e.limit){
+     const line=box("lbMiniStrip");
+     for(let i=0;i<e.limit;i++)line.append(node("i",undefined,i<v[0]?"lbOn":""));
+     visual.append(line);
+   }else return null;
+   return visual;
+ }
+ function changeLine(e,a,b){
+   if(e.kind==="balance"){
+     const changes=b.map((n,i)=>n!==a[i]?("甲乙丙"[i]+"塔"+(n>a[i]?"多":"少")+"了 "+Math.abs(n-a[i])+" 块"):"").filter(Boolean);
+     return changes.join("，")+"。前后都是 "+b.reduce((m,n)=>m+n,0)+" 块。";
+   }
+   if(e.kind==="tiles"){
+     const more=b.filter((x,i)=>x&&!a[i]).length,less=a.filter((x,i)=>x&&!b[i]).length;
+     return [more?"补选了 "+more+" 个整格":"",less?"取消了 "+less+" 个不完整或空白的格子":""].filter(Boolean).join("，")+"。";
+   }
+   if(e.limit)return "和第一次核对时相比，你把数量"+(b[0]>a[0]?"增加了 ":"减少了 ")+Math.abs(b[0]-a[0])+"。";
+   const changed=b.map((x,i)=>x!==a[i]?i+1:0).filter(Boolean);
+   return "第 "+changed.join("、")+(e.kind==="order"||e.kind==="letters"?" 个位置":" 行")+"有了变化，试着讲讲你为什么这样调整。";
+ }
+ function replay(e,data){
+   const trace=box("lbTrace");
+   trace.append(small((data.adjusted?"调整后完成":"第一次核对就达成了目标")+"　·　"+help[data.hint]));
+   if(data.adjusted){
+     const before=box("lbCompare"),beforeTitle=small("首次核对"),after=small("调整后");
+     const start=box("lbBefore"),end=box("lbAfter");
+     start.append(beforeTitle,strong(summary(e,data.initial)));
+     end.append(after,strong(summary(e,data.final)));
+     const scale=Math.max(...data.initial,...data.final),first=mini(e,data.initial,scale);
+     if(first){
+       start.querySelector("small").after(first);
+       end.querySelector("small").after(mini(e,data.final,scale));
+     }
+     before.append(start,node("b","→"),end);
+     trace.append(before,node("p",changeLine(e,data.initial,data.final),"lbDelta"));
+     const old=node("details",undefined,"lbOld");
+     old.append(node("summary","展开第一次的操作图"),board(e,data.initial,null));
+     trace.append(old);
+   }
+   return trace;
+ }
+ function pairView(base,next){
+   const area=box("lbTransfer"),pair=box("lbCompare");
+   const changed=base.adjusted&&!next.adjusted;
+   const scale=Math.max(...base.initial,...next.initial);
+   const headline=changed?"换了条件，你第一次核对就达成了目标":next.adjusted?"这次经过调整，你达到了新目标":
+     "两组条件下，第一次核对都达成了目标";
+   area.append(small("两次实验　/　对照各自首次核对的结果"),strong(headline));
+   for(const [i,r] of [base,next].entries()){
+     const c=box(i?"lbAfter":"lbBefore");
+     c.append(small(i?"换条件":"原实验"),strong(tag(r)));
+     const graph=mini(r.snapshot,r.initial,scale);
+     if(graph)c.append(graph);
+     c.append(p(summary(r.snapshot,r.initial)),small(help[r.hint]));
+     if(r.adjusted)c.append(small("调整后　"+summary(r.snapshot,r.final)));
+     if(i)pair.append(node("b","→"));pair.append(c);
+   }
+   area.append(pair,small("两次任务不同。提示情况只记录本页的提示按钮，不能判断是否有人帮忙。"));
+   const prompts=node("details",undefined,"lbOld");
+   prompts.append(node("summary","两次条件哪里变了？"),p("上一次　"+base.snapshot.prompt),p("这一次　"+next.snapshot.prompt));
+   area.append(prompts);return area;
+ }
+ function secondButton(id){
+   if(variants.has(id))return btn("回看两次实验",()=>read({lesson:id},edition,true),"lbNext");
+   return btn("换条件再试",()=>again(id),"lbNext");
+ }
+ async function again(id){
+   if(storing)return;
+   const token=++epoch;
+   try{
+     const baseline=portable?records.get(id):await api("/api/picture/lab-open",{lesson:id,edition});
+     if(token===epoch&&dialog.open)start(alternate(id),baseline);
+   }catch(err){if(token===epoch&&dialog.open)content.prepend(p(err.message))}
+ }
+ function saved(d){
+   const e=d.snapshot;
+   page(d.variant?"两次实验之间":"第一次存下的变化",skill(e));
+   const stamp=small(clock(d.finished)+"　·　北京时间　·　自练记录");
+   content.append(stamp,strong(e.title));
+   const nodes=[replay(e,d),board(e,d.final,null),p(e.praise)];
+   if(d.variant)nodes.unshift(pairView(d.previous,d));
+   review(e,nodes,d.edition);
+   const footer=box("lbFooter");
+   if(d.variant)footer.append(btn("回看原实验",()=>read(e,d.edition),"quiet lbOriginal"));
+   else if(d.edition===edition)footer.append(secondButton(e.lesson));
+   if(d.edition===edition)footer.append(btn("再操作一次",()=>start(e,d.previous),"quiet lbAgain"));
+   footer.append(btn("全部小实验",map,"quiet lbHome"));
+   content.append(footer);up();
+ }
+ function oralTools(card,e,ed){
+   const cue=LabData.oral?.[e.ask];
+   if(ed!==edition||!cue||cue.lesson!==e.lesson)return ()=>{};
+   const tools=box("lbOralTools"),lead=box("lbOralLead"),guide=box("lbOralGuide"),share=box("lbOralShare");
+   lead.append(small("先想这一步"),p(cue.lead));
+   guide.append(small("一种说法"),p(cue.example),node("small","听到这一步，值得肯定","lbOralPoint"),p(cue.listen));
+   // The preview is made exclusively from the public lesson. Never include attempts,
+   // hint history, user names, observations or the reference explanation.
+   const copy=node("p",[
+     "请先只问我下面的问题，等我讲完。听到有依据的地方，请引用我的原话说说好在哪里。若没讲清，请只给一条线索，让我再试。",
+     "条件　"+cue.given,"追问　"+e.ask
+   ].join("\n\n"),"lbOralCopy");
+   const select=btn("选中提问卡",()=>{
+     const selection=window.getSelection(),range=document.createRange();
+     range.selectNodeContents(copy);selection.removeAllRanges();selection.addRange(range);
+   },"quiet lbOralSelect");
+   share.append(small("只含题目和请教要求。请自行复制给 Dot 或老师。"),copy,select);
+   card.append(tools);
+   function switcher(panel,label,close,name){
+     panel.id=name+"Panel";
+     const control=btn(label,()=>show(panel.hidden?panel:null),"quiet "+name);
+     control.setAttribute("aria-controls",panel.id);
+     tools.append(control);card.append(panel);
+     return {panel,label,close,control};
+   }
+   const parts=[
+     switcher(lead,"给一点线索","收起线索","lbOralHint"),
+     switcher(guide,"讲完再核对","收起再讲","lbOralReveal"),
+     switcher(share,"查看提问卡","收起提问卡","lbOralCard")
+   ];
+   function show(next){
+     for(const {panel,label,close,control} of parts){
+       const open=panel===next;
+       panel.hidden=!open;
+       control.setAttribute("aria-expanded",String(open));
+       control.textContent=open?close:label;
+     }
+     if(next){
+       // Only move this dialog. A nested reader or lesson page must keep its position.
+       const top=dialog.querySelector(".lbHead").getBoundingClientRect().bottom+10;
+       const bottom=dialog.querySelector(".lbFooter").getBoundingClientRect().top-10;
+       const gap=next.getBoundingClientRect().bottom-bottom;
+       const room=tools.getBoundingClientRect().top-top;
+       if(gap>0)dialog.scrollTop+=Math.min(gap,Math.max(0,room));
+     }
+   }
+   show(null);
+   return ()=>show(null);
+ }
+ function review(e,nodes,ed=edition){
+   const group=box("lbProof"),bar=box("lbReviewTools"),card=box("lbAsk"),prompt=p(e.prompt);
+   group.append(...nodes);
+   card.append(small("说给 Dot 或老师听"),node("strong",e.ask,"lbOralTitle"));
+   const resetOral=oralTools(card,e,ed);
+   const speak=btn("遮住操作图再讲",()=>{
+     group.hidden=!group.hidden;
+     resetOral();
+     speak.setAttribute("aria-expanded",String(!group.hidden));
+     speak.textContent=group.hidden?"展开操作图核对":"遮住操作图再讲";
+     dialog.scrollTop=0;
+   },"quiet lbSpeak");
+   speak.setAttribute("aria-expanded","true");
+   bar.append(speak);
+   const i=Visual.deck.findIndex(x=>x.book+"/"+x.skill===e.lesson);
+   if(i>=0&&!$("picDialog").open){
+     const learn=btn("看配套图解",()=>{
+       if(storing)return;
+       dialog.close();
+       if($("visualDialog").open){
+         const pick=$("vzPick");pick.value=String(i);pick.dispatchEvent(new Event("change"));
+       }else Visual.open(Visual.deck[i]);
+     },"quiet lbConnect");
+     bar.append(learn);
+     if(!portable)bar.append(small("可在图解里约隔天还原。"));
+   }
+   content.append(prompt,bar,group,card);
+ }
+ function payload(e,r){return {lesson:e.lesson,edition,variant:!!r.variant,initial:r.initial,final:r.final,hint:r.hint}}
+ function localRecord(e,r){return {...payload(e,r),adjusted:!same(r.initial,r.final),finished:Math.floor(Date.now()/1000),snapshot:e,previous:r.previous}}
+ function brief(e,r){return {lesson:e.lesson,edition,adjusted:!same(r.initial,r.final),hint:r.hint}}
+ async function store(e,data,button,status){
+   if(storing)return;
+   storing=true;button.disabled=true;
+   try{
+     let created=true;
+     const saved=data.variant?variants:records;
+     if(portable){
+       if(!saved.has(e.lesson))saved.set(e.lesson,localRecord(e,data));else created=false;
+       badge();
+     }else{
+       const result=await api("/api/picture/lab-save",payload(e,data));
+       if(user!==currentAccount?.id)throw Error("当前账号有变，请刷新。");
+       created=result.created;saved.set(e.lesson,result.record);refreshNeeded=true;
+     }
+     status.textContent=created?(portable?"已放进本页的实验足迹，刷新后清空。":"已存入实验足迹和学习周报。"):"已经保留最早存下的那一次。";
+     const readButton=btn("看已存记录",()=>read(e,edition,!!data.variant),"quiet lbRead");
+     if(data.variant)button.replaceWith(readButton);else button.replaceWith(secondButton(e.lesson),readButton);
+   }catch(err){button.disabled=false;status.textContent=err.message}
+   finally{storing=false}
+ }
+ function victory(e,r){
+   page(r.variant?"换了条件，再看看变化":"这一步，你做到了",skill(e));
+   const note=box("lbPraise"),old=(r.variant?variants:records).get(e.lesson),footer=box("lbFooter"),status=small("");
+   note.append(small(r.adjusted?"从第一次到调整后":"第一次核对就达成目标"),strong(e.praise));
+   const nodes=[note,board(e,r.final,null),replay(e,r)];
+   if(r.variant)nodes.unshift(pairView(r.previous,{...r,snapshot:e}));
+   review(e,nodes);
+   status.setAttribute("role","status");status.className="lbStatus";
+   if(!old){
+     const save=btn(portable?"放进本页足迹":"存入实验足迹",()=>store(e,r,save,status),"lbSave");
+     footer.append(save);
+     status.textContent=(r.variant?"":"存下后可以换条件再试。")+(portable?"只在本页保留，刷新后清空。":"只保留本版首次存下的记录，不计分。");
+   }else{
+     status.textContent="之前存下的对照会保留，重复练习不覆盖。";
+     if(!r.variant)footer.append(secondButton(e.lesson));
+     footer.append(btn("看已存记录",()=>read(e,edition,!!r.variant),"quiet lbRead"));
+   }
+   footer.append(btn("再试一次",()=>start(e,r.previous),"quiet lbAgain"),btn("全部小实验",map,"quiet lbHome"));
+   content.append(status,footer);up();
+ }
+ function start(e,base=null){
+   if(storing||!e)return;
+   page(e.title,skill(e)+(base?" · 换条件":""));
+   const area=box("lbArea"),feedback=box("lbLive"),tip=box("lbTip"),footer=box("lbFooter"),question=p(e.prompt);
+   let value=initial(e),first=null,hint="none",tries=0;
+   const local={source:null,covered:false};
+   feedback.setAttribute("role","status");tip.hidden=true;question.className="lbQuestion";
+   function draw(newValue,change=true){
+     const oldButtons=[...area.querySelectorAll("button")],focus=oldButtons.indexOf(document.activeElement);
+     value=newValue;
+     area.replaceChildren(board(e,value,draw,local));
+     const hidden=e.kind==="memory"&&!local.covered;
+     submit.hidden=assist.hidden=reset.hidden=hidden;
+     if(change){feedback.dataset.state="";feedback.textContent=first?"可以再次核对。第一次的操作图已经保留。":""}
+     if(e.kind==="balance"&&local.source!==null)feedback.textContent="";
+     if(focus>=0){
+       const controls=[...area.querySelectorAll("button")];
+       const target=controls[focus];
+       (target&&!target.disabled?target:controls.find(x=>!x.disabled))?.focus({preventScroll:true});
+     }
+   }
+   function showHint(){
+     if(hint==="none")hint=first?"after":"before";
+     tip.replaceChildren(strong("试试看"),p(e.hint));tip.hidden=false;
+     if(e.kind==="memory"){
+       local.covered=false;draw(initial(e));tip.hidden=true;
+     }
+     assist.textContent=e.kind==="memory"?"再看一次代号":"已展开提示";
+     if(e.kind!=="memory")assist.disabled=true;
+   }
+   function check(){
+     if(local.source!==null){feedback.textContent="先选一座放下积木，或点回原来的塔取消。";return}
+     if(value.length!==e.goal.length||value.includes(-1)){feedback.textContent=e.kind==="order"?"还有空位，把卡片都放好再核对。":"还有没选的行，请每行选一个。";return}
+     if(!first&&same(value,initial(e))){feedback.textContent="先动手试一步，再核对变化。";return}
+     if(!first)first=value.slice();
+     if(same(e.goal,value)){
+       victory(e,{...brief(e,{initial:first,final:value,hint}),initial:first,final:value.slice(),variant:!!base,previous:base});return;
+     }
+     tries++;feedback.dataset.state="retry";feedback.textContent=cue(e,value);
+     if(tries>1&&!tip.hidden)feedback.textContent+=" 留意上面的提示。";
+   }
+   const submit=btn("核对这一步",check,"lbCheck");
+   const reset=btn("重新摆放",()=>{local.source=null;draw(initial(e));feedback.textContent=first?"可以重新摆，第一次核对的操作图仍然保留。":"已还原。"},"quiet lbReset");
+   const assist=btn(e.kind==="memory"?"再看一次代号":"给一点提示",showHint,"quiet lbHelp");
+   footer.append(submit,assist,reset,btn("全部实验",map,"quiet lbHome"));
+   content.append(question,area,tip,feedback,footer);
+   draw(value);up();
+ }
+ async function read(e,ed=edition,variant=false){
+   if(storing)return;
+   const token=++epoch;
+   try{
+     const row=portable?(variant?variants:records).get(e.lesson):await api("/api/picture/lab-open",{lesson:e.lesson,edition:ed,variant});
+     if(token===epoch&&dialog.open)saved(row);
+   }catch(err){
+     if(token===epoch&&dialog.open)content.prepend(p(err.message));
+   }
+ }
+ function map(){
+   if(storing)return;
+   page("动手实验","知识图解");
+   const total=records.size,adjusted=[...records.values()].filter(x=>x.adjusted).length;
+   const intro=box("lbIntro"),count=strong(total+" / "+deck.length),bar=node("progress");
+   bar.max=deck.length;bar.value=total;bar.setAttribute("aria-label","已保存 "+total+" 个实验");
+   intro.append(count,p(total?"已存 "+total+" 个实验，其中 "+adjusted+" 个经调整后达成目标。另有 "+variants.size+" 个完成了换条件练习。":"选一项动手试。核对后可以把第一次和调整后的操作图存到这里。"),bar);
+   content.append(intro,small(portable?"本页的实验足迹只保留到刷新。":"保留本版首次存下的记录，随时可以再练。自练不计入成绩。"));
+   const grid=box("lbGrid");
+   deck.forEach((e,i)=>{
+     const r=records.get(e.lesson),paired=variants.has(e.lesson),tile=btn("",()=>r?read(e,edition,paired):start(e),"quiet lbTile");
+     tile.dataset.index=String(i);tile.dataset.stored=String(!!r);
+     tile.append(small((r?"✓ ":"")+groups[i]),strong(skill(e)),node("span",paired?"已换条件 · 看两轮":r?tag(r)+" · 回看":e.title));
+     grid.append(tile);
+   });
+   if(total){
+     const filter=box("lbFilter"),toggle=btn("只看已存",()=>{
+       const hide=toggle.getAttribute("aria-pressed")!=="true";
+       toggle.setAttribute("aria-pressed",String(hide));toggle.textContent=hide?"查看全部":"只看已存";
+       for(const tile of grid.children)tile.hidden=hide&&tile.dataset.stored!=="true";
+     },"quiet lbOnly");
+     toggle.setAttribute("aria-pressed","false");
+     filter.append(toggle,small("点已保存的卡片，回看自己的变化。"));content.append(filter);
+   }
+   content.append(grid);up();
+ }
+ function page(title,label,mode="自练"){
+   epoch++;
+   heading.textContent=title;dialog.querySelector(".lbCategory").textContent=label+"　/　"+mode;
+   content.replaceChildren();
+ }
+ function up(){dialog.scrollTop=0;heading.focus({preventScroll:true})}
+ function badge(){
+   const root=$("labCount");
+   if(root)root.textContent=records.size?"实验足迹　"+records.size+" / "+deck.length:"21 个动手实验";
+ }
+ function mount(){
+   if(dialog?.open||(!portable&&(active||busy)))return false;
+   user=portable?null:currentAccount?.id;refreshNeeded=false;storing=false;
+   if(!dialog){
+     dialog=node("dialog");dialog.id="labDialog";dialog.setAttribute("aria-labelledby","labHeading");
+     const header=box("lbHead"),labels=box("lbLabels");
+     heading=node("h2");heading.tabIndex=-1;heading.id="labHeading";
+     labels.append(node("small","","lbCategory"),heading);
+     header.append(labels,btn("关闭",()=>{if(!storing)dialog.close()},"quiet lbClose"));
+     content=box("lbBody");dialog.append(header,content);document.body.append(dialog);
+     dialog.oncancel=ev=>{if(storing)ev.preventDefault()};
+     dialog.onclose=async()=>{
+       if(dialog.open)return;
+       epoch++;content.replaceChildren();
+       if(refreshNeeded&&user===currentAccount?.id){
+         const owner=user;
+         try{
+           const fresh=await api("/api/dashboard");
+           if(owner===currentAccount?.id&&!active){
+             renderToday(fresh);
+             if(currentPanel==="records"&&!$("home").hidden&&!Compare.showing())Daily.week();
+           }
+         }catch(e){note(e.message,true)}
+       }
+     };
+   }
+   dialog.showModal();
+   return true;
+ }
+ function open(lesson,review=false,ed=edition,variant=false){
+   if(!mount())return;
+   if(review){page("正在读取操作图…","实验足迹");read({lesson},ed,variant)}
+   else if(lesson&&find(lesson))start(find(lesson));
+   else map();
+ }
+ // Public material only. Preparing a question never creates a practice record.
+ let planIndex=deck.findIndex(e=>e.lesson==="data/平均值");
+ function prepare(){
+   if(!portable||!mount())return;
+   page("先听学员讲，再给线索","指导备课","21 个知识点");
+   const picker=box("lbPrepPick"),label=node("label","选知识点"),select=node("select"),rounds=box("lbPrepRounds");
+   select.id=label.htmlFor="lbPrepChoice";
+   for(const [i,e] of deck.entries()){
+     const option=node("option",groups[i]+"　·　"+skill(e));option.value=String(i);select.append(option);
+   }
+   select.value=String(planIndex);
+   const topic=box("lbPrepTopic"),card=box("lbAsk"),footer=box("lbFooter");
+   const first=btn("原实验",()=>choose(false),"quiet lbPrepFirst"),second=btn("换条件",()=>choose(true),"quiet lbPrepSecond");
+   function choose(variant){
+     const lesson=deck[planIndex],e=variant?alternate(lesson.lesson):lesson;
+     first.setAttribute("aria-pressed",String(!variant));
+     second.setAttribute("aria-pressed",String(variant));
+     topic.replaceChildren(small("口述条件　·　"+e.title),p(LabData.oral[e.ask].given));
+     card.replaceChildren(small("先问这一句"),node("strong",e.ask,"lbOralTitle"));
+     oralTools(card,e,edition);
+     dialog.scrollTop=0;
+   }
+   select.onchange=()=>{planIndex=select.selectedIndex;choose(false)};
+   rounds.setAttribute("role","group");rounds.setAttribute("aria-label","选择口述题");
+   rounds.append(first,second);picker.append(label,select,rounds);
+   topic.setAttribute("aria-live","polite");
+   footer.append(btn("打开原实验",()=>start(deck[planIndex]),"lbPrepGo"),
+     btn("看配套图解",()=>{dialog.close();Visual.open(Visual.deck[planIndex])},"quiet lbPrepVisual"));
+   content.append(picker,topic,card,small("备课不留足迹。实际操作时，存下原实验才能换条件。"),footer);
+   choose(false);up();
+ }
+ function home(root,rows){
+   remember(rows);
+   const text=records.size?"实验足迹 "+records.size+" / "+deck.length:"动手实验";
+   root.append(btn(text,()=>open(),"quiet lbLaunch"));
+ }
+ function win(root,day,rows=[]){
+   const cutoff=Date.parse(day+"T00:00:00+08:00")/1000;
+   const item=rows.find(x=>x.finished>=cutoff&&x.finished<cutoff+86400);
+   if(!item)return;
+   const text="「"+skill(item)+"」"+(item.variant?"换条件后，":"")+(item.adjusted?"你调整后达成了目标":"首次核对就达成目标")+"　›";
+   const show=btn(text,()=>open(item.lesson,true,item.edition,item.variant),"quiet tdWin labToday");
+   show.title="回看本次自练 · "+help[item.hint];root.append(show);
+ }
+ function week(root,rows){
+   if(!rows?.length)return;
+   const group=node("section",undefined,"picWeek lbWeek");
+   group.append(node("h3","动手实验 · 这周存下 "+rows.length+" 次"),small("每项的原实验和换条件练习各保留本版首次存下的操作图。可展开对照，讲讲为什么这样改。"));
+   for(const x of rows){
+     const row=box("picLine"),words=box("picCopy");
+     words.append(strong(skill(x)+(x.variant?" · 换条件":"")),small(clock(x.finished)+" · "+tag(x)+" · "+help[x.hint]));
+     row.append(words,btn("看操作图",()=>open(x.lesson,true,x.edition,x.variant),"quiet lbReview"));group.append(row);
+   }
+   root.append(group);
+ }
+ return {open,home,week,win,badge,find,deck,prepare};
+})();
+
+$("labCount").onclick=()=>TinyLab.open();$("labIntro").onclick=()=>TinyLab.open("data/平均值");
+$("labPlan").onclick=()=>TinyLab.prepare();
+"use strict";
+// Picture coaching is a learner's private notebook. Only the explicit copy button
+// touches the clipboard, and only the previewed text is copied.
+const PictureCoach=(()=>{
+ const box=c=>node("div",undefined,c),p=s=>node("p",s),small=s=>node("small",s),strong=s=>node("strong",s);
+ const btn=(s,run,cls="quiet")=>{const b=node("button",s,cls);b.type="button";b.onclick=run;return b};
+ const time=t=>new Date(t*1000).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Shanghai"});
+ const labels={prepare:"把建议变成一个动作",wait:"约好了，先收起提示",try:"这次你会怎么判断？",check:"这次用上了哪一步？",done:"看见自己做过的那一步",clock:"请核对设备时间"};
+ const help={unknown:"未记录帮助情况",memory:"只凭记忆",help:"借助提示",seen:"以前见过这道题"};
+ const mentors={teacher:"指导老师",Dot:"Dot",self:"自己定的练法"};
+ const verb=x=>({try:x.saved?"续写首答":"开始再练",prepare:x.saved?"续写反馈":x.choice==="practice"?"定个练法":"带这题请教",wait:"查看安排",check:"核对依据",done:"看我的变化"})[x.stage]||"查看";
+ const call=(op,data)=>api("/api/picture/coach-"+op,data);
+ function tasks(info,add){
+   for(const x of info?.items||[]){
+     if(x.paused||!["try","check"].includes(x.stage))continue;
+     const ready=x.stage==="try";
+     add("coach-"+x.id,"图解再练 · "+(ready?"轮到你试":"等你核对"),x.skill+" · "+labels[x.stage],
+       ready?"上次的建议已收好。先不看提示，独立写下这次的判断。":"已经保留了再练的第一遍，回看约好的检查动作。",
+       ready?"说出你用到了哪个条件，再看上次的建议。":"在刚才的理由里找一句原话，没找到也可以如实记录。",
+       verb(x),()=>open(x.id));
+   }
+ }
+ function line(x){
+   const row=box("picLine pcLine"),copy=box("picCopy"),button=action(verb(x),()=>open(x.id));
+   button.className="quiet pcView";row.dataset.stage=x.stage;
+   const status={prepare:x.choice==="practice"?"想再练一次":"想请教",try:"可以开始了",check:"已提交 · 待核对",wait:"约在 "+time(x.due),done:x.marked?"已标出依据":"已核对 · 仍在找依据",clock:"请核对时间"};
+   copy.append(strong(x.skill),small((x.paused?"已收起 · ":"")+status[x.stage]+(x.saved?" · 有草稿":"")));
+   row.append(copy,button);return row;
+ }
+ function home(root,info){
+   const items=info?.items||[];
+   if(!items.length)return;
+   const group=box("pcQueue"),count=items.filter(x=>!x.paused).length;
+   group.append(strong("图解请教与再练"+(count?"　"+count+" 项":"")));
+   const rest=node("details",undefined,"picArt");
+   if(count)group.append(line(items[0]));
+   const extra=items.slice(count?1:0);
+   if(extra.length){
+     rest.append(node("summary",(count?"还有 ":"已收起 ")+extra.length+" 项"),...extra.map(line));group.append(rest);
+   }
+   root.append(group);
+ }
+ function week(root,items=[]){
+   if(!items.length)return;
+   const card=node("section",undefined,"picWeek pcWeek");
+   card.append(node("h3","图解指导 · 再练的第一遍"),
+      small("按再练提交日归周，显示最新自评。标出依据只表示找到了自己的原话。"));
+   const chart=box("pcStats");
+   for(const [label,n] of [["提交再练",items.length],["完成核对",items.filter(x=>x.stage==="done").length],["标出依据",items.filter(x=>x.marked).length]]){
+     const cell=box("pcStat"),bar=node("progress");bar.max=items.length;bar.value=n;
+     bar.setAttribute("aria-label",label+" "+n+" 次，共 "+items.length+" 次");
+     cell.append(small(label),strong(n+" 次"),bar);chart.append(cell);
+   }
+   card.append(chart);
+   for(const x of items){
+     const row=line(x);row.querySelector("small").prepend(time(x.submitted)+" · ");card.append(row);
+   }
+   root.append(card);
+ }
+ function win(root,x){
+   if(!x)return;
+   const b=action((x.marked?"你在「"+x.skill+"」的理由中标出了依据":"你完成了「"+x.skill+"」的核对")+"　›",()=>open(x.id));
+   b.className="quiet tdWin pcWin";root.append(b);
+ }
+ function steps(d){
+   const row=node("ol",undefined,"pcSteps");
+   const active=({prepare:0,wait:1,try:1,check:2,done:3})[d.stage];
+   for(const [i,text] of ["定动作","再试一次","核对依据"].entries()){
+     const item=node("li");
+     if(i===active)item.setAttribute("aria-current","step");
+     if(i<active)item.className="pcPassed";
+     item.append(node("b",i<active?"✓":i+1),node("span",text));row.append(item);
+   }
+   return row;
+ }
+ function share(d,follow=false){
+   const area=box("pcShare"),options=box("pcOptions"),preview=node("p",undefined,"pcPreview"),tip=small("只复制这里的文字，不会自动发送。");
+   const source=follow?d.attempt:d.original;
+   const question=follow?(d.context?d.context+"\n追问　":"")+d.prompt:d.original.prompt;
+   tip.setAttribute("role","status");
+   area.append(strong("哪些内容愿意给指导者看？"),options);
+   const selections=[["题面",question,true],["我的判断",source.judgment,false],["我的理由",source.reason,false]];
+   if(follow)selections.push(["上次约好的动作",d.plan.goal,false]);
+   const boxes=selections.map(([label,text,on])=>{
+     const part=node("label"),el=node("input");
+     el.type="checkbox";el.checked=on;el.onchange=paint;
+     part.append(el,node("span",label));options.append(part);return el;
+   });
+   function paint(){
+     const lines=["我正在练「"+d.skill+"」。"];
+     selections.forEach(([label,text],i)=>{if(boxes[i].checked)lines.push(label+"　"+text)});
+     lines.push(follow?"请帮我核对这一步有没有用上，先追问一个条件。":
+       "请先听我讲，指出一个值得保留的动作，再追问一个关键条件。如果换题，请先只给题面。");
+     preview.textContent=lines.join("\n");tip.textContent="只复制这里的文字，不会自动发送。";
+   }
+   paint();
+   const copy=btn("复制预览内容",async()=>{
+     const message=preview.textContent;
+     try{await navigator.clipboard.writeText(message);if(message===preview.textContent)tip.textContent="已复制。是否分享，由你决定。"}
+     catch{tip.textContent="请手动选择上面的文字并复制。"}
+   },"quiet pcCopy");
+   area.append(preview,copy,tip);return area;
+ }
+ function answerCard(label,a,quote){
+   const card=box("scResponse pcAnswer"),reason=p(a.reason);
+   if(quote&&a.reason.includes(quote)){
+     const pos=a.reason.indexOf(quote);
+     reason.replaceChildren(a.reason.slice(0,pos),node("mark",quote),a.reason.slice(pos+quote.length));
+   }
+   card.append(small(label+"　·　"+help[a.support]),strong(a.judgment),reason);
+   return card;
+ }
+ function disclosure(title,...nodes){
+   const details=node("details",undefined,"picArt pcMore");
+   details.append(node("summary",title),...nodes);return details;
+ }
+ function prompt(d){
+   const card=box("scPrompt");
+   if(d.context)card.append(small("原题条件"),p(d.context));
+   card.append(small(d.context?"换个条件再想想":"另给的题面"),strong(d.prompt));
+   return card;
+ }
+ function advice(d){
+   const info=box("pcAdvice");
+   info.append(small("我记下的检查动作　/　"+mentors[d.plan.mentor]),strong(d.plan.goal));
+   if(d.plan.keep)info.append(p("继续保留　"+d.plan.keep));
+   return info;
+ }
+ function comparison(d){
+   const pair=box("pcPair"),old=box("pcMoment"),recent=box("pcMoment");
+   old.append(small(time(d.origin)+"　·　原情境"),p(d.original.prompt),answerCard("当时",d.original));
+   recent.append(small(time(d.submitted)+"　·　再练"),p(d.prompt),answerCard("这次",d.attempt,d.draft.result==="found"?d.draft.quote:null));
+   pair.append(old,recent);return pair;
+ }
+ function example(d){
+   if(!d.example)return;
+   const ref=box("scBridge");
+   ref.append(strong("追问的一种思路"),Visual.diagram(d.example),p(d.example.reason));
+   return ref;
+ }
+ function payoff(d){
+   const card=box("pcPayoff"),found=d.draft.result==="found";
+   if(found){
+     card.append(small("我在第一遍里找到的依据"),node("blockquote",d.draft.quote),
+       p("这是你在重新看到建议前写下的。试着指给指导者看，这句话用到了哪个条件。"));
+   }else{
+     card.append(strong("你保留了自己的想法，也标出了还需要帮助的地方。"),
+       p("带着下面的两次作答，请指导者示范怎样把一个条件写进理由。"));
+   }
+   if(d.draft.note)card.append(node("p","我想记住　"+d.draft.note,"pcNote"));
+   if(d.original.support==="help"&&d.attempt.support==="memory")
+     card.append(small("你在原题记录了借助提示，在这次再练记录了只凭记忆。两次题目不同，可以再和指导者核对。"));
+   else card.append(small("按你的自评保留，不自动评判答案或理由。"));
+   return card;
+ }
+ async function open(id,local=null){
+   const dialog=$("picDialog");
+   if(dialog.open||(!local&&(busy||active)))return;
+   const send=local?local.send:call;
+   let d,controls={},locked=false,changed=false,dirty=false,pending=null,conflict=false,timer;
+   const key=()=>({id,revision:d.revision,stage:d.stage});
+   const msg=node("p","","picMessage");msg.setAttribute("role","status");
+   const title=node("h2");title.id=local?"caseHeading":"picTitle";title.tabIndex=-1;
+   const warn=e=>{if(locked||dirty||pending){e.preventDefault();e.returnValue=true}};
+   const message=(s,bad=false)=>{
+     msg.textContent=s;msg.classList.toggle("picBad",bad);
+     if(bad)msg.scrollIntoView({block:"center"});
+   };
+   function lock(on){
+     locked=on;
+     for(const el of dialog.querySelectorAll("button,select,input,textarea"))el.disabled=on;
+   }
+   function failed(e){
+     if(e.status===409){
+       conflict=true;
+       for(const b of dialog.querySelectorAll(".pcCommit,.pcPause"))b.hidden=true;
+     }
+     message(e.message,true);
+   }
+   function values(){
+     return Object.fromEntries(Object.entries(controls).map(([name,el])=>[name,name==="delay"?Number(el.value):el.value]));
+   }
+   function input(){
+     if(locked)return;
+     dirty=true;clearTimeout(timer);
+     if(conflict)return;
+     message(local?"本页暂存中":"待保存");
+     timer=setTimeout(save,400);
+   }
+   async function save(){
+     clearTimeout(timer);
+     if(conflict)return !dirty;
+     if(pending)return pending;
+     if(!dirty)return true;
+     pending=(async()=>{
+       try{
+         while(dirty){
+           const sent=values();
+           d=await send("save",{...key(),values:sent});
+           changed=true;dirty=JSON.stringify(sent)!==JSON.stringify(values());
+         }
+         message(local?"已暂存在本页":"草稿已保存");return true;
+       }catch(e){failed(e);return false}
+       finally{pending=null}
+     })();
+     return pending;
+   }
+   async function dismiss(back=false){
+     clearTimeout(timer);window.removeEventListener("beforeunload",warn);
+     dialog.close();dialog.replaceChildren();dialog.oncancel=null;
+     if(local){local.back();return}
+     if(changed){
+       try{
+         const user=currentAccount?.id,fresh=await api("/api/dashboard");
+         if(!active&&user===currentAccount?.id){
+           renderToday(fresh);
+           if(currentPanel==="records"&&!$("home").hidden&&!Compare.showing())Daily.week();
+         }
+       }catch(e){note(e.message,true)}
+     }
+     if(back)await PictureRecall.open(id,true);
+   }
+   async function leave(back=false){
+     if(locked)return;
+     lock(true);
+     try{
+       if(!d||await save()||confirm("有文字尚未保存。确定放弃本页没有保存的修改并离开吗？"))await dismiss(back);
+     }catch(e){if(dialog.open)failed(e);else note(e.message,true)}
+     finally{if(dialog.open&&title.isConnected)lock(false)}
+   }
+   async function advance(op){
+     if(locked||conflict)return;
+     lock(true);clearTimeout(timer);
+     try{
+       if(pending&&!await pending)return;
+       if(op==="pause"&&dirty&&!await save())return;
+       const extra=op==="pause"?{paused:!d.paused}:{values:values()};
+       const result=await send(op,{...key(),...extra});
+       changed=true;dirty=false;
+       if(op==="pause"&&result.paused)await dismiss();
+       else draw(result);
+     }catch(e){failed(e)}
+     finally{if(dialog.open)lock(false)}
+   }
+   function field(key,label,hint,limit=600,rows=2,options=null){
+     const wrap=box("picSlot pcField"),caption=node("label",label),el=node(options?"select":"textarea");
+     caption.htmlFor=el.id="pc-"+key;
+     if(options)for(const [v,text] of options)el.append(new Option(text,v));
+     else{el.rows=rows;el.maxLength=limit;el.placeholder=hint}
+     el.autocomplete="off";el.value=d.draft[key];el.oninput=input;
+     controls[key]=el;
+     wrap.append(caption,el);return wrap;
+   }
+   function prepare(body){
+     const handoff=disclosure("选原话，预览给 Dot 或老师的内容",share(d));
+     handoff.open=!d.saved&&d.choice==="ask";
+     const mentor=field("mentor","建议来自哪里？",null,0,0,[["","请选择"],["Dot","Dot"],["teacher","指导老师"],["self","我自己定"]]);
+     const heading=box("pcTitleLine");
+     heading.append(strong("记下这次的反馈"),small("由你填写，只有本人可见"));
+     const actions=box("pcPlan");
+     const keep=field("keep","值得保留的一步（选填）","哪一个动作已经做到了？",400);
+     const goal=field("goal","下次要检查的一件事","写下具体动作，让别人能看出你做了什么。",400);
+     const more=field("prompt","指导者另给的题面（选填）","只粘贴题目，先不写答案、评价或提示。",1000,3);
+     const hint=box("pcSuggestion");
+     if(d.suggestion){
+       const adopt=btn("用这个动作",()=>{
+         if(controls.goal.value.trim()&&controls.goal.value!==d.suggestion&&!confirm("用建议的动作替换你刚才写的检查动作吗？"))return;
+         controls.goal.value=d.suggestion;
+         if(!controls.mentor.value)controls.mentor.value="self";
+         input();controls.goal.focus();
+       },"quiet pcAdopt");
+       hint.append(small("可以这样练"),p(d.suggestion),adopt);
+       goal.append(hint);
+     }
+     const alternative=disclosure("指导者另出了一道题",more);
+     alternative.open=!!d.draft.prompt;
+     const follow=box("pcFollow");
+     function sync(){
+       follow.hidden=!!controls.prompt.value.trim();
+       alternative.querySelector("summary").textContent=follow.hidden?"已填写另一道题 · 只用这道题再练":"指导者另出了一道题";
+     }
+     follow.append(small("留空就用这句追问再练"),p(d.ask));sync();
+     controls.prompt.addEventListener("input",sync);
+     const read=disclosure("回看原题和我的第一遍",p(d.original.prompt),answerCard("原情境",d.original));
+     const go=btn("我有反馈了，去记录",()=>{handoff.open=false;controls.mentor.focus();heading.scrollIntoView({block:"center"})},"quiet pcReady");
+     handoff.append(go);
+     actions.append(mentor,keep,goal);
+     body.append(handoff,read,heading,actions,alternative,follow);
+     if(!local)body.append(field("delay","什么时候再试？",null,0,0,[["0","现在开始"],["1","24 小时后 · 从今日学习进入"]]));
+     body.append(small("确认后保留这次建议。先收起建议和上次作答，等你写完再展开核对。"));
+   }
+   function retry(body){
+     body.append(prompt(d),small("先不看提示。写下判断和依据，提交后再看原来的建议。"),
+       field("judgment","我的判断","写下你的答案或打算怎么做。"),
+       field("reason","这次的理由","你用到了哪些条件？还不确定时，也可以写下卡在哪里。",600,3),
+       field("support","我这次填写时（选填）",null,0,0,[["unknown","暂不记录"],["memory","只凭记忆"],["help","看过资料或得到提示"],["seen","以前见过这道题"]]));
+   }
+   function check(body){
+     const choice=field("result","我在理由里找到这一步了吗？",null,0,0,[
+       ["","选择自己的判断"],["found","找到了一句依据"],["unclear","还没找到，想再核对"]]);
+     const proof=field("quote","从这次理由里摘一句原话","可以复制原话，或点下面的按钮，保留最有关的一句。");
+     const add=btn("放入我的理由",()=>{controls.quote.value=d.attempt.reason;input();controls.quote.focus()},"quiet pcInsert");
+     proof.append(add,small("只核对是否来自上面的理由。摘录可以缩短，保留连续的原文。"));
+     let held="";
+     function sync(){
+       const visible=controls.result.value==="found";
+       if(!visible){if(controls.quote.value)held=controls.quote.value;controls.quote.value=""}
+       else if(held&&!controls.quote.value)controls.quote.value=held;
+       proof.hidden=!visible;
+     }
+     sync();controls.result.addEventListener("input",sync);
+     const review=example(d);
+     body.append(advice(d),answerCard("我的再练首答",d.attempt),choice,proof);
+     if(review)body.append(disclosure("看追问的参考图解",review));
+     body.append(disclosure("核对两次的题目与作答",comparison(d)),
+       field("note","我想记住或追问的一点（选填）","这次哪一步变清楚了？下一次还想试什么？",400),
+       small("自评和作答单独保留。找不到依据也能完成核对，不计入成绩。"));
+   }
+   function draw(value){
+     d=value;controls={};dirty=false;conflict=false;
+     const head=box("picHead"),copy=box("picCopy"),body=box("picBody pcBody"),tools=box("picTools");
+     title.textContent=labels[d.stage];
+     copy.append(small((local?"离线体验":"图解指导")+"　/　"+d.skill),title);
+     head.append(copy,btn("关闭",()=>leave(),"quiet picClose"));
+     dialog.replaceChildren(head,body);
+     if(d.stage!=="clock")body.append(steps(d));
+     if(local)body.append(small("体验内容只保留在这个页面，刷新后清空。"));
+     if(d.paused)body.append(small("这项已收起。确认练法或点「恢复提醒」可以重新放到今日学习。"));
+     const editable=["prepare","try","check"].includes(d.stage);
+     message("");
+     if(d.stage==="prepare")prepare(body);
+     if(d.stage==="try")retry(body);
+     if(d.stage==="check")check(body);
+     if(d.stage==="done"){
+       const ref=example(d);
+       body.append(payoff(d),advice(d),comparison(d));
+       const lab=TinyLab.deck.find(x=>x.lesson.endsWith("/"+d.skill));
+       if(lab)body.append(btn("动手试一试 · "+lab.title,()=>TinyLab.open(lab.lesson),"quiet pcLab"));
+       if(ref)body.append(ref);
+       body.append(disclosure("请指导者再核对一句",share(d,true)));
+     }
+     if(d.stage==="clock")body.append(p("设备时间早于上次保存。请核对日期和时间，再打开这项练习。"));
+     if(d.stage==="wait")body.append(node("strong",time(d.due)+" 起 · 北京时间","picWin"),
+       p("到时从「今日学习」进入。先写下判断和理由，再看这次约定的动作。"));
+     if(editable){
+       if(d.saved)message("已恢复草稿");
+       const label={prepare:"确认练法，去再练",try:"保留首答，看建议",check:"保存核对，看变化"};
+       const submit=btn(label[d.stage],()=>advance("commit"),"picSubmit pcCommit");
+       if(controls.delay){
+         const relabel=()=>{submit.textContent=controls.delay.value==="1"?"约 24 小时后再练":label.prepare};
+         controls.delay.addEventListener("input",relabel);relabel();
+       }
+       tools.append(submit,btn(local?"回到原题":"保存并返回",()=>leave(),"quiet picLeave"));
+     }else{
+       tools.append(btn(local?"回到原题":"完成",()=>leave(),"picReturn"));
+       if(!local&&d.stage==="done")tools.append(btn("回看原情境",()=>leave(true),"quiet pcBack"));
+     }
+     if(!local&&!["done","clock"].includes(d.stage)){
+       body.append(btn(d.paused?"恢复提醒":"暂时收起，保留记录",()=>advance("pause"),"quiet pcPause"));
+     }
+     body.append(msg,tools);dialog.scrollTop=0;title.focus({preventScroll:true});
+   }
+   dialog.oncancel=e=>{e.preventDefault();leave()};
+   window.addEventListener("beforeunload",warn);
+   const loading=p("正在取回这次指导…");dialog.replaceChildren(loading);dialog.showModal();
+   try{const data=await send("open",{id});if(loading.isConnected)draw(data)}
+   catch(e){if(loading.isConnected){await dismiss();throw e}}
+ }
+ return {open,tasks,home,week,win};
+})();
+
+// Two stand-alone examples kept separate from the learner's unseen cases.
+(()=>{
+ const demoCases=[
+   {name:"凑十加法",prompt:"花圃的第一排有 7 株花苗，第二排有 5 株。第一排正好能种 10 株。要把第一排种满，应从第二排移几株？移完第二排剩几株？",
+    graphic:{kind:"ten",a:7,b:5},
+    items:[{label:"第一排空位",value:"3 株",note:"10 − 7"},{label:"第二排剩下",value:"2 株",note:"5 − 3"},{label:"总数没有变",value:"12 株",note:"10 + 2"}],
+    reason:"第一排还差三株，第二排就要少三株。移过去的三株已经算在十株里。",ask:"如果第二排只有两株，够不够把第一排种满？"},
+   {name:"I 和 you 的指代",prompt:"排球场上，Leo 对 Nia 说 “I will pass the ball to you.” 这句话里，I 和 you 分别指谁？",
+    graphic:{kind:"talk",a:"Leo",b:"Nia"},
+    items:[{label:"说话的人",value:"Leo",note:"I"},{label:"听话的人",value:"Nia",note:"you"}],
+    reason:"这一句是 Leo 说的。Leo 用 I 指自己，用 you 指他正说话的对象 Nia。",ask:"换成 Nia 对 Leo 说同一句话，谁会接到球？"}
+ ];
+ const records=demoCases.map(()=>({written:["",""],done:false}));
+ const dlg=$("picDialog"),box=cls=>node("div",undefined,cls);
+ const btn=(label,run,cls="quiet")=>{const b=node("button",label,cls);b.type="button";b.onclick=run;return b};
+ // The portable page holds two private, in-memory practice histories. No learner API.
+ const tips=[
+   {goal:"先数空位，再看第二排够不够移。",items:[{label:"需要",value:"3 株"},{label:"现在只有",value:"2 株"},{label:"第一排",value:"差 1 株"}],
+    reason:"七株加两株只有九株。即使都移过去，也还差一株。"},
+   {goal:"每当换人开口，先重新确定 I，再沿着传球方向找 you。",graphic:{kind:"talk",a:"Nia",b:"Leo"},
+    items:[{label:"现在说话",value:"Nia",note:"I"},{label:"听的人",value:"Leo",note:"you"},{label:"接到球",value:"Leo"}],
+    reason:"换成 Nia 开口，她打算把球传给对方 Leo。"}
+ ];
+ function practice(i){
+   const original=demoCases[i],state=records[i],sample=tips[i],id="offline"+i;
+   const stamp=()=>Math.floor(Date.now()/1000);
+   state.follow??={id,skill:original.name,stage:"prepare",revision:0,origin:state.at,choice:"practice",suggestion:sample.goal,
+     original:{prompt:original.prompt,judgment:state.written[0],reason:state.written[1],support:"unknown"},
+     ask:original.ask,draft:{mentor:"self",goal:"",keep:"",prompt:""}};
+   async function send(op,data){
+     const d=state.follow;
+     if(op==="open")return d;
+     const values=data.values;
+     if(op==="save")return state.follow={...d,saved:true,draft:values};
+     if(d.stage==="prepare"){
+       if(!values.mentor||!values.goal.trim())throw Error("请选建议来源，并写下一件可以做出来的事。");
+       return state.follow={...d,stage:"try",plan:values,prompt:values.prompt.trim()||d.ask,
+         context:values.prompt.trim()?null:original.prompt,saved:false,draft:{judgment:"",reason:"",support:"unknown"}};
+     }
+     if(d.stage==="try"){
+       if(!values.judgment.trim()||!values.reason.trim())throw Error("请先写下判断和理由。");
+       return state.follow={...d,stage:"check",attempt:values,submitted:stamp(),example:d.context?sample:null,
+         saved:false,draft:{result:"",quote:"",note:""}};
+     }
+     if(!values.result)throw Error("请选择是否在首答中找到了依据。");
+     const quote=values.quote.trim();
+     if(values.result==="found"&&(!quote||!d.attempt.reason.includes(quote)))throw Error("请从这次提交的理由中摘一句原话。");
+     return state.follow={...d,stage:"done",saved:false,draft:{...values,quote}};
+   }
+   dlg.close();return PictureCoach.open(id,{send,back:()=>draw(i)});
+ }
+ function draw(i){
+   const item=demoCases[i],state=records[i],head=box("picHead"),copy=box("picCopy"),body=box("picBody"),tools=box("picTools");
+   const title=node("h2",item.name);title.id="caseHeading";title.tabIndex=-1;
+   copy.append(node("small","新情境　/　离线体验 "+(i+1)+" · 共 2 题"),title);
+   head.append(copy,btn("关闭",()=>dlg.close()));
+   const prompt=box("scPrompt");
+   prompt.append(node("strong",item.prompt));body.append(prompt);
+   if(!state.done){
+     body.append(node("small","先写判断和理由，再看图核对。内容只保留在当前页面，刷新后清空。"));
+     const status=node("p","","picMessage picBad");status.setAttribute("role","status");
+     const fields=["我的判断","我用到的条件和理由"].map((text,j)=>{
+       const wrap=box("picSlot"),label=node("label",text),el=node("textarea");
+       label.htmlFor=el.id="demoField"+j;el.rows=2;el.maxLength=600;el.value=state.written[j];el.autocomplete="off";
+       el.oninput=()=>{state.written[j]=el.value;status.textContent=""};wrap.append(label,el);body.append(wrap);return el;
+     });
+     body.append(status);
+     tools.append(btn("看图核对",()=>{
+       const missing=fields.find(el=>!el.value.trim());
+       if(missing){status.textContent="请把判断和理由都写下来，没把握也可以写卡在哪里。";missing.focus();return}
+       state.written=fields.map(el=>el.value);state.done=true;state.at=Math.floor(Date.now()/1000);draw(i);
+     },"picSubmit"));
+   }else{
+     const answer=box("scResponse"),proof=box("scBridge"),ask=box("picPrompt");
+     answer.append(node("small","我的第一遍"),node("strong",state.written[0]),node("p",state.written[1]));
+     proof.append(node("strong","一种参考思路"),Visual.diagram(item),node("p",item.reason));
+     prompt.append(Visual.retell(dlg,answer,proof));
+     ask.append(node("strong","和 Dot 或老师讲一讲"),node("p",item.ask));
+     body.append(answer,proof,ask);
+     const status=state.follow?.stage;
+     tools.append(btn(status==="done"?"看我的变化":status?"继续指导再练":"带着建议再练",()=>practice(i),"picSubmit demoCoach"),
+       btn("重做原题",()=>{
+         if(state.follow&&!confirm("重做会清空本页这道题和再练记录，确认重做吗？"))return;
+         records[i]={written:["",""],done:false};draw(i)
+       },"quiet demoReset"));
+   }
+   tools.append(btn(i?"试试数学":"试试英语",()=>draw(1-i),"quiet demoSwap"));
+   body.append(tools);dlg.replaceChildren(head,body);
+   if(!dlg.open)dlg.showModal();
+   dlg.scrollTop=0;title.focus({preventScroll:true});
+ }
+ $("tryScene").onclick=()=>draw(0);
+})();
+
+</script></html>

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "courses": [
+    {
+      "id": "eng",
+      "title": "英语起步 · 读懂两个人的自我介绍",
+      "lecture": "eng.md",
+      "question_bank": "eng.json"
+    },
+    {
+      "id": "math",
+      "title": "数学起步 · 从十个一到跨过十",
+      "lecture": "math.md",
+      "question_bank": "math.json"
+    },
+    {
+      "id": "work",
+      "title": "专业通用 · 做一次可核对的交接",
+      "lecture": "work.md",
+      "question_bank": "work.json"
+    },
+    {
+      "id": "ai",
+      "title": "AI 素养 · 核对一段自动摘要",
+      "lecture": "ai.md",
+      "question_bank": "ai.json"
+    },
+    {
+      "id": "tile",
+      "title": "方格实验",
+      "lecture": "tile.txt",
+      "question_bank": "bank.json"
+    },
+    {
+      "id": "ai-literacy-communication",
+      "title": "AI素养与高效交互",
+      "lecture": "AI素养与高效交互_课程.md",
+      "question_bank": "AI素养与高效交互_入门题库.json"
+    }
+  ]
+}

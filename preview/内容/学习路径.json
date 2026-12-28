@@ -1,0 +1,400 @@
+{
+  "revision": "path.0.7.0",
+  "skills": [
+    {
+      "id": "eng.speaker",
+      "course": "eng",
+      "name": "I 和 you 的指代",
+      "day": 1,
+      "level": "must",
+      "prerequisites": [],
+      "section": 5,
+      "line": 7,
+      "task": "换到对方的位置，遮住中文，分别指给自己看 I 和 you 是谁。",
+      "hint": "画两个小人，把说话框接在开口的人旁边，再找听的人。",
+      "questions": [
+        {
+          "id": "path.eng.speaker.check",
+          "version": 1
+        },
+        {
+          "id": "path.eng.speaker.apply",
+          "version": 1
+        }
+      ],
+      "goal_line": 6,
+      "end": 14
+    },
+    {
+      "id": "eng.pair",
+      "course": "eng",
+      "name": "I am 与 You are 的搭配",
+      "day": 2,
+      "level": "must",
+      "prerequisites": [
+        "eng.speaker"
+      ],
+      "section": 15,
+      "line": 17,
+      "task": "盖住例句，写出“我是小安”和“你是小林”，逐词对照。",
+      "hint": "只保留开头和空格，先补“是”，最后放人名。",
+      "questions": [
+        {
+          "id": "path.eng.pair.check",
+          "version": 1
+        },
+        {
+          "id": "path.eng.pair.apply",
+          "version": 1
+        }
+      ],
+      "goal_line": 16,
+      "end": 25
+    },
+    {
+      "id": "eng.dialog",
+      "course": "eng",
+      "name": "换人后的短句含义",
+      "day": 4,
+      "level": "understand",
+      "prerequisites": [
+        "eng.pair"
+      ],
+      "section": 26,
+      "line": 28,
+      "task": "把两张姓名纸条换一个位置。先当小安，写两句，再换成小林。",
+      "hint": "把每句开头翻成“我”或“你”，先说出这句是谁讲的。",
+      "questions": [
+        {
+          "id": "path.eng.dialog.check",
+          "version": 1
+        },
+        {
+          "id": "path.eng.dialog.apply",
+          "version": 1
+        }
+      ],
+      "goal_line": 27,
+      "end": 37
+    },
+    {
+      "id": "eng.hello",
+      "course": "eng",
+      "name": "问候词 Hello",
+      "day": 6,
+      "level": "know",
+      "prerequisites": [],
+      "section": 38,
+      "line": 40,
+      "task": "看到 Hello, An. 时想想谁在听。",
+      "hint": "读一遍即可。",
+      "questions": [],
+      "goal_line": 39,
+      "end": 45
+    },
+    {
+      "id": "math.ten",
+      "course": "math",
+      "name": "十个一和一个十",
+      "day": 1,
+      "level": "must",
+      "prerequisites": [],
+      "section": 5,
+      "line": 7,
+      "task": "摆出 15，圈出十枚，指着两个数字说出各代表多少。",
+      "hint": "先数整圈，再单数圈外；把两个数量分别记下。",
+      "questions": [
+        {
+          "id": "path.math.ten.check",
+          "version": 1
+        },
+        {
+          "id": "path.math.ten.apply",
+          "version": 1
+        }
+      ],
+      "goal_line": 6,
+      "end": 14
+    },
+    {
+      "id": "math.fill",
+      "course": "math",
+      "name": "补到十",
+      "day": 2,
+      "level": "must",
+      "prerequisites": [
+        "math.ten"
+      ],
+      "section": 15,
+      "line": 17,
+      "task": "画十个空位，涂六个，遮住原图，说出还需几个。",
+      "hint": "从已有的数量再往前走，每多走一步伸出一根手指。",
+      "questions": [
+        {
+          "id": "path.math.fill.check",
+          "version": 1
+        },
+        {
+          "id": "path.math.fill.apply",
+          "version": 1
+        }
+      ],
+      "goal_line": 16,
+      "end": 27
+    },
+    {
+      "id": "math.bridge",
+      "course": "math",
+      "name": "凑十加法",
+      "day": 4,
+      "level": "understand",
+      "prerequisites": [
+        "math.fill"
+      ],
+      "section": 28,
+      "line": 30,
+      "task": "自己摆 7 + 5。先说移几枚，再说剩几枚，最后从头数一遍核对。",
+      "hint": "把第二堆分成移走的和留下的。两小堆加起来应和原来一样多。",
+      "questions": [
+        {
+          "id": "path.math.bridge.check",
+          "version": 1
+        },
+        {
+          "id": "path.math.bridge.apply",
+          "version": 1
+        }
+      ],
+      "goal_line": 29,
+      "end": 39
+    },
+    {
+      "id": "math.swap",
+      "course": "math",
+      "name": "加数交换位置",
+      "day": 6,
+      "level": "know",
+      "prerequisites": [],
+      "section": 40,
+      "line": 42,
+      "task": "用两支笔和一本书试着左右换位，数物品总件数。",
+      "hint": "看一眼，动手验证即可。",
+      "questions": [],
+      "goal_line": 41,
+      "end": 47
+    },
+    {
+      "id": "work.handoff",
+      "course": "work",
+      "name": "交接动作与验收条件",
+      "day": 5,
+      "level": "must",
+      "prerequisites": [],
+      "section": 5,
+      "line": 7,
+      "task": "用一张便签交接三张会议签到表，圈出四个要素。",
+      "hint": "画四个空格，按谁来做、做什么、何时交、凭什么核对来填。",
+      "questions": [
+        {
+          "id": "path.work.handoff.check",
+          "version": 1
+        },
+        {
+          "id": "path.work.handoff.apply",
+          "version": 1
+        }
+      ],
+      "goal_line": 6,
+      "end": 14
+    },
+    {
+      "id": "work.receipt",
+      "course": "work",
+      "name": "签收说明",
+      "day": 6,
+      "level": "know",
+      "prerequisites": [],
+      "section": 15,
+      "line": 17,
+      "task": "想一想签收能证明哪个动作发生过。",
+      "hint": "区分收到和审完。",
+      "questions": [],
+      "goal_line": 16,
+      "end": 22
+    },
+    {
+      "id": "ai.verify",
+      "course": "ai",
+      "name": "摘要与原文的对应",
+      "day": 5,
+      "level": "must",
+      "prerequisites": [],
+      "section": 5,
+      "line": 7,
+      "task": "抄下“拟邀请十人”，给“十人已到场”画出缺少依据的部分。",
+      "hint": "逐个圈出数量、动作和表示确定程度的词，再看哪些字有原句支持。",
+      "questions": [
+        {
+          "id": "path.ai.verify.check",
+          "version": 1
+        },
+        {
+          "id": "path.ai.verify.apply",
+          "version": 1
+        }
+      ],
+      "goal_line": 6,
+      "end": 14
+    },
+    {
+      "id": "ai.index",
+      "course": "ai",
+      "name": "原句定位",
+      "day": 6,
+      "level": "know",
+      "prerequisites": [],
+      "section": 15,
+      "line": 17,
+      "task": "在纸上给原文编号，标出摘要所用的一行。",
+      "hint": "记住去哪里找即可。",
+      "questions": [],
+      "goal_line": 16,
+      "end": 22
+    },
+    {
+      "id": "tile.count",
+      "course": "tile",
+      "name": "整格数",
+      "day": 1,
+      "level": "must",
+      "prerequisites": [],
+      "section": 2,
+      "line": 5,
+      "task": "圈出完整方格",
+      "hint": "只数完整覆盖的格子",
+      "questions": [
+        {
+          "id": "xy-329f8f2247784ddf8ce9d87d31f84362",
+          "version": 1
+        },
+        {
+          "id": "xy-981b6296356982019d035ba8f57f091c",
+          "version": 1
+        }
+      ],
+      "goal_line": 4,
+      "end": 5
+    }
+  ],
+  "goals": [
+    {
+      "id": "both",
+      "title": "英语和数学一起起步",
+      "targets": [
+        "eng.dialog",
+        "math.bridge"
+      ]
+    },
+    {
+      "id": "english",
+      "title": "读懂两个人的自我介绍",
+      "targets": [
+        "eng.dialog"
+      ]
+    },
+    {
+      "id": "math",
+      "title": "用实物算跨十加法",
+      "targets": [
+        "math.bridge"
+      ]
+    },
+    {
+      "id": "intro",
+      "title": "只练一句自我介绍",
+      "targets": [
+        "eng.pair"
+      ]
+    },
+    {
+      "id": "handoff",
+      "title": "写一条能验收的工作交接",
+      "targets": [
+        "work.handoff"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "核对自动摘要的依据",
+      "targets": [
+        "ai.verify"
+      ]
+    },
+    {
+      "id": "report",
+      "title": "练习交接与核对摘要",
+      "targets": [
+        "work.handoff",
+        "ai.verify"
+      ]
+    },
+    {
+      "id": "tile",
+      "title": "方格实验 · 数一数完整方格",
+      "targets": [
+        "tile.count"
+      ]
+    }
+  ],
+  "sources": {
+    "eng": {
+      "id": "eng",
+      "title": "英语起步 · 读懂两个人的自我介绍",
+      "lecture": "eng.md",
+      "question_bank": "eng.json",
+      "revision": 1,
+      "sha256": "270f1642a550eff93f4f2cad7115984d4139e7401f86d7b6f36fe9d4dc45f7ae",
+      "bankSha256": "367d2771eba7b1fa9d909ff8e69a05de462cbf2d3e00b211c638a49956068ebc",
+      "extra": "## 拓展阅读 · 校园英语角\n虚构案例。小林和小安轮流向新同学介绍自己，用指代和搭配核对台词。\n2026-04-16：小安说 I am An. You are Lin.\n2026-04-09：小林和小安各写一张英文名牌\n2026-04-12：小林说 I am Lin. You are An.\n流程：圈出说话人 → 找到听话人 → 选择人称代词 → 补上动词和姓名\n| 维度 | I | you |\n| --- | --- | --- |\n| 指代 | 说话的人 | 听话的人 |\n| 介绍姓名时的搭配 | am | are |\n| 小安对小林说话时 | 小安 | 小林 |"
+    },
+    "math": {
+      "id": "math",
+      "title": "数学起步 · 从十个一到跨过十",
+      "lecture": "math.md",
+      "question_bank": "math.json",
+      "revision": 1,
+      "sha256": "882bafede60c389db41b86a771ad58a9f509c58d6c02bc7df3601da62ed605cb",
+      "bankSha256": "b5e3952c8efcfc9024d57e32b9b71ebdd961a7b77af8a1ffba867774d7e0ceaf",
+      "extra": "## 拓展阅读 · 文具盒装笔\n虚构案例。文具盒有十个笔位，先放八支铅笔，再分放五支铅笔。\n2026-05-04：在盒外放好五支铅笔\n2026-05-02：把八支铅笔放进空盒\n2026-05-05：从盒外取两支装满盒子\n流程：数出盒内八支 → 找到两个空位 → 从五支中移入两支 → 合计十支和三支\n| 维度 | 移动前 | 移动后 |\n| --- | --- | --- |\n| 盒内 | 八支 | 十支 |\n| 盒外 | 五支 | 三支 |\n| 总量 | 十三支 | 十三支 |"
+    },
+    "work": {
+      "id": "work",
+      "title": "专业通用 · 做一次可核对的交接",
+      "lecture": "work.md",
+      "question_bank": "work.json",
+      "revision": 1,
+      "sha256": "c0b3613d22dcd241d3d9b29af851276797145e695010bc760dbe03afde9a7902",
+      "bankSha256": "02e4d2aacdc8f74e4fd8985c97abb1b518f1537d98a7302a5903b35183afdc91",
+      "extra": "## 拓展阅读 · 海报交接\n虚构案例。编辑将三张海报交给小路核对，区分收到材料和验收通过。\n2026-06-04：小路核对三张海报的页码并在清单签字\n2026-06-01：编辑填写三张海报的交接单\n2026-06-02：小路签收材料\n流程：填写交接单 → 接收材料 → 逐项核对 → 记录验收结果\n| 维度 | 签收 | 验收 |\n| --- | --- | --- |\n| 核对对象 | 收到的材料 | 约定的质量条件 |\n| 留下的记录 | 收件回执 | 检查清单 |"
+    },
+    "ai": {
+      "id": "ai",
+      "title": "AI 素养 · 核对一段自动摘要",
+      "lecture": "ai.md",
+      "question_bank": "ai.json",
+      "revision": 1,
+      "sha256": "04aa8d8d60e171641d37d6dca0a80fbe4314061027d94b016baaa379fbbdf010",
+      "bankSha256": "d94a774980b9c1618056c85bd2e110d15d9d5354dc9243a6d7106846101e39d8",
+      "extra": "## 拓展阅读 · 校园展览简报\n虚构案例。核对简报时，关注截至发稿日有证据支持的内容。\n2026-03-12：三所学校确认参展\n2026-03-07：筹备组拟邀请五所学校\n2026-03-10：筹备组寄出五封邀请函\n| 维度 | 发出邀请 | 确认参展 |\n| --- | --- | --- |\n| 数量 | 五所 | 三所 |\n| 依据 | 发件清单 | 学校回函 |"
+    },
+    "tile": {
+      "id": "tile",
+      "title": "方格实验",
+      "lecture": "tile.txt",
+      "question_bank": "bank.json",
+      "revision": 1,
+      "sha256": "388f486427ed9081dac07bc99e6ddc06ec910bf3f610c4d4bd7b80c7df05f1ce",
+      "bankSha256": "cc1fa534eb27e3880faed121cf8d2fde5ab05ac103d05898959e0f9ae469e4bb"
+    }
+  }
+}

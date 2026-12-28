@@ -1,0 +1,75 @@
+#inquiryDialog{padding:0;width:min(950px,95vw);max-width:96vw;max-height:94dvh;border:0;border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 22px 90px #08263f50;overflow:auto;overflow-wrap:anywhere}
+#inquiryDialog::backdrop{background:#102e4194;backdrop-filter:blur(4px)}
+#inquiryDialog button{min-height:42px;padding:8px 15px;font-size:14px}
+#inquiryDialog h2,#inquiryDialog h3,#inquiryDialog p{margin:0}
+#inquiryDialog h2{font-size:23px;line-height:1.4;outline:none}
+#inquiryDialog h3{font-size:19px;line-height:1.4;margin-bottom:10px}
+#inquiryDialog p,.iqQuote strong,.iqPrompt div{white-space:pre-wrap}
+.iqWait{padding:32px}
+.iqTop{position:sticky;top:0;z-index:2;background:radial-gradient(ellipse at 93% 0%,#1d7269,transparent 70%),#153d50;color:white;padding:17px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.iqIdentity{min-width:0;flex:auto}
+.iqIdentity small{display:block;color:#b9eddf;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;font-size:13px;letter-spacing:.03em}
+#iqClose{background:#ffffff0d;color:#fff;border:1px solid #ffffff65;flex-shrink:0}
+#iqPicker{max-width:50%;padding:9px 12px;font-size:14px;color:var(--ink)}
+.iqSteps{display:flex;list-style:none;padding:16px 26px;margin:0;border-bottom:1px solid #dce8e8;gap:16px}
+.iqSteps li{display:flex;gap:9px;align-items:center;font-size:14px;font-weight:650;color:#617386}
+.iqSteps li:not(:last-child){flex:1}
+.iqSteps li:not(:last-child):after{content:"";height:2px;background:#dee8ec;flex:1;margin-left:7px}
+.iqSteps span{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:#ecf1f6;font-size:13px}
+.iqSteps .done,.iqSteps .now{color:#12685d}
+.iqSteps li.done:after,.iqSteps .done span{background:#bfebe0}
+.iqSteps .now span{background:#116f63;color:white}
+.iqBody{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);font-size:15px;line-height:1.58}
+.iqLeft,.iqRight{padding:24px 27px 26px;min-width:0}
+.iqLeft{background:#f2f7f8;border-right:1px solid #dbe6ea}
+.iqQuote{margin:13px 0 0;padding:13px 15px;border-radius:5px 12px 12px 5px;background:white;border-left:4px solid #50948a;color:#1f3943}
+.iqQuote.first{border-color:#d5a45e}
+.iqRight .iqQuote.last{background:#edf7f4;font-size:14px}
+.iqRight .iqQuote.first{background:#fffaf2}
+.iqQuote strong{display:block;font-size:14px;margin-bottom:5px;color:#17665b}
+.iqQuote.first strong{color:#85541d}
+.iqPrompt{margin-top:10px;font-size:14px}
+#iqReuse{margin-top:9px}
+.iqPrompt p{max-height:12rem;overflow:auto}
+.iqPrompt summary{font-weight:650;color:#2c5e78;cursor:pointer;padding:7px 0}
+.iqHelp{display:block;font-size:13px;color:#54697a;margin-top:7px}
+.iqHelp:empty,.iqStatus:empty{display:none}
+.iqBody label{font-size:14px;margin:13px 0 6px}
+.iqBody textarea,.iqBody select{padding:10px 12px;resize:vertical;font-weight:400;font-size:15px}
+.iqBody textarea::placeholder{color:#697b8b}
+.iqBody textarea:focus,.iqBody select:focus{outline:2px solid #238577;outline-offset:1px}
+.iqShare:not(:first-child){margin-top:18px}
+.iqShare>strong{font-size:18px}
+.iqOpts{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.iqOpts label{display:flex;align-items:center;gap:6px;margin:0;font-weight:500;cursor:pointer}
+.iqOpts input{width:17px;height:17px;accent-color:#116f63;margin:0}
+.iqShare button{margin-top:12px;background:#fff;border:1px solid #8eafb6}
+#iqPreview{font-size:14px;line-height:1.6}
+.iqDuo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.iqDuo>div{min-width:0}
+.iqRule{padding:10px 13px;font-size:14px;color:#704815;background:#fff5e4;border-radius:10px}
+#inquiryDialog .iqRule:not(:first-child){margin-top:13px}
+.iqAnswer{padding:18px;background:#e5f5ef;color:#105949;font-weight:650;font-size:17px;border-radius:12px}
+.iqActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:17px}
+.iqMain{background:#12695e;flex:auto}
+#inquiryDialog .iqStatus{color:#1d6c59;font-size:14px;margin-top:9px}
+#inquiryDialog .iqError{color:#952c25}
+.openInquiry{background:#e9f5f0;color:#155f53;border-color:#c6e2d9}
+@media(max-width:720px){
+ #inquiryDialog{width:96vw;border-radius:14px}
+ .iqTop{padding:12px 16px;gap:8px;flex-wrap:wrap}
+ #inquiryDialog h2{font-size:19px}
+ #inquiryDialog h3,.iqShare>strong{font-size:17px}
+ .iqIdentity{width:60%}
+ #iqPicker{order:3;max-width:100%;font-size:14px}
+ .iqSteps{justify-content:space-around;gap:7px;padding:10px 12px}
+ .iqSteps li{flex-direction:column;flex:1;gap:3px;font-size:12px;white-space:nowrap}
+ .iqSteps li:not(:last-child):after{display:none}
+ .iqSteps span{width:23px;height:23px}
+ .iqBody{display:block}
+ .iqLeft,.iqRight{padding:16px;border:0}
+ .iqQuote{margin-top:9px;padding:10px 12px}
+ .iqPrompt{margin-top:7px}
+ .iqBody textarea,.iqBody select{font-size:16px}
+ .iqActions button{flex-grow:1}
+}

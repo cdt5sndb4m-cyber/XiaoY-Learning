@@ -1,0 +1,68 @@
+.compareBoard{margin:0 0 20px;min-width:0;line-height:1.55}
+.compareBoard h2,.compareBoard h3,.compareBoard p{margin:0}
+.compareBoard small{color:var(--muted);font-size:13px}
+.compareBoard button{font-size:14px;min-height:40px;padding:8px 15px}
+.contrastTitle,.contrastLine,.contrastMark,.contrastTools,.contrastAsk{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.contrastTitle{margin-bottom:13px}
+.contrastTitle h2{font-size:23px}
+.compareBoard select,.compareBoard textarea{background:white;color:var(--ink);width:100%;min-width:0;font:inherit;font-size:15px;padding:9px 11px;border:1px solid #b4cad6;border-radius:9px;resize:vertical}
+#contrastPick{display:block;max-width:100%;text-overflow:ellipsis}
+.contrastGoal{background:linear-gradient(110deg,#15384f,#155e58);border-radius:14px;margin:14px 0;padding:15px 20px;color:white}
+.contrastGoal small{color:#b4ecda;font-weight:700;letter-spacing:.04em}
+.contrastGoal h3{font-size:19px;color:white;margin:5px 0}
+.contrastGoal p{font-size:14px;color:#e1f0f5}
+.contrastPair,.compareChecks,.criterionFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.contrastPaper,.followCard{border-radius:14px;border:1px solid #d7e2ec;background:#f6f9fc;padding:12px 18px 15px;min-width:0}
+.contrastPaper:nth-child(2){border-color:#b8dfd0;background:#f2faf6}
+.compareBoard .proofButton{padding:4px 0;min-height:34px;min-width:0;background:none;border:none;color:var(--brand);font-weight:650}
+.compareBoard .proofButton:hover{text-decoration:underline}
+.contrastMark{flex-wrap:wrap;justify-content:flex-start;gap:7px;margin:8px 0 12px}
+.contrastMark strong{font-size:18px}
+.contrastPaper[data-state="wrong"] .contrastMark strong{color:#945016}
+.contrastPaper[data-state="correct"] .contrastMark strong{color:#09604a}
+.contrastMark span{border:1px solid #ccdbe1;background:#fff;border-radius:7px;padding:2px 8px;color:#3b596f;font-size:13px}
+.contrastPaper p,.contrastHint p,.followCard p{font-size:15px;white-space:pre-wrap}
+.contrastQuestion{font-weight:650}
+.contrastAnswer{color:#394e66}
+.compareBoard .contrastReason{margin:9px 0 5px;border-left:3px solid #a3bccb;padding-left:10px;color:#385166}
+.contrastPaper:nth-child(2) .contrastReason{border-color:#68ad98}
+.compareChecks{margin-top:13px}
+.followCard{background:#fff;padding:15px 18px}
+.followCard small{display:block}
+.followCard .followLabel{margin:7px 0 2px;font-weight:650;color:var(--brand)}
+.followCard .proofButton{display:block}
+.followCard[data-state="failed"] .followLabel{color:#945016}
+.contrastAsk{margin:14px 0;padding:14px 18px;border-radius:12px;background:#fff6e6;color:#6e4517}
+.contrastAsk button{flex-shrink:0}
+.contrastAsk p{margin-top:4px}
+.compareBoard .openParent{margin-top:10px}
+.followList{margin:12px 0;padding:16px 18px;border:1px solid #c1dfd6;border-radius:14px;background:#f4faf7}
+.followItem{border-top:1px solid #cce3db;margin-top:12px;padding-top:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px;font-size:15px}
+.followCopy{flex:1 1 260px;min-width:0}
+.followCopy strong{display:block;margin-top:4px;color:var(--brand-dark)}
+.criterionBox{padding:16px 0 0}
+.criterionBox h3{margin-bottom:4px;font-size:19px}
+.criterionFields{margin:12px 0}
+.criterionField label{display:block;margin-bottom:6px;font-weight:650;font-size:14px}
+.criterionField textarea{display:block}
+.contrastTools{justify-content:flex-start;flex-wrap:wrap}
+.compareBoard .checkStatus{color:var(--brand-dark);font-size:14px;margin-top:8px}
+.contrastRules{margin-top:15px;color:var(--muted);font-size:14px}
+.contrastRules summary{cursor:pointer;color:var(--brand-dark);font-weight:650}
+.contrastRules p{margin-top:8px}
+.compareBoard[aria-busy=true]{min-height:120px}
+@media(max-width:740px){
+ #recordViews{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px}
+ #recordViews button{min-width:0;font-size:14px;padding:7px 0}
+ .contrastPair,.compareChecks,.criterionFields{grid-template-columns:minmax(0,1fr);gap:10px}
+ .contrastGoal,.contrastPaper,.followCard,.contrastAsk{padding:12px 14px}
+ .contrastGoal h3{font-size:17px}
+ .contrastAsk{display:block}
+ .contrastAsk button{margin-top:11px;width:100%}
+ .contrastTools button{flex:1 1 auto}
+ .contrastMark strong{font-size:16px}
+ .contrastTitle h2{font-size:21px}
+}
+@media(max-width:356px){
+ #recordViews{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

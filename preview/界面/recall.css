@@ -1,0 +1,112 @@
+#recallDesk,.rcTop,.rcLabel,.rcBand,.rcTools,.rcOptions,.rcPlan{display:flex;align-items:center;gap:12px}
+#recallDesk{justify-content:space-between;gap:18px;border:1px solid #d6e3e7;border-radius:16px;background:#fff;padding:15px 21px;margin-bottom:16px}
+#recallDesk.rcReady{border-color:#9acabe;background:linear-gradient(110deg,#fff,#e9f6f1);box-shadow:0 3px 12px #163c5308}
+.rcIntro{min-width:0}
+@media(min-width:1000px){
+ .guideDesk:has(.rcNotes) .guideButtons{grid-template-columns:repeat(2,minmax(134px,auto))}
+ .guideDesk:has(.rcNotes) .guideMain{grid-column:1/-1}
+}
+.rcNotes summary{color:#265e74;font-size:14px;font-weight:650;cursor:pointer;margin-top:10px}
+.rcLabel{font-size:17px;font-weight:700;color:#16594f;gap:9px}
+.rcClock{width:19px;height:19px;position:relative;border:2px solid #267a6a;border-radius:100%;display:block}
+.rcClock:before{content:"";position:absolute;top:2px;left:6px;width:5px;height:5px;border-left:2px solid #267a6a;border-bottom:2px solid #267a6a;transform:skewY(22deg)}
+#recallDesk p{margin:3px 0 0;color:#425e6c;font-size:14px}
+#rcStart{flex-shrink:0;font-size:14px}
+.rcPrimary{background:#116b60;color:#fff}
+#recallDialog{color:var(--ink);background:white;padding:0;border:0;border-radius:19px;width:min(940px,96vw);max-width:96vw;max-height:94dvh;overflow:auto;overflow-wrap:anywhere;box-shadow:0 24px 90px #07244060}
+#recallDialog::backdrop{background:#0f30429c;backdrop-filter:blur(5px)}
+.rcTop{position:sticky;top:0;z-index:2;justify-content:space-between;background:radial-gradient(ellipse at 100% 0,#226f67,transparent 72%),#163c51;color:white;padding:17px 25px}
+.rcIdentity{min-width:0;flex:auto}
+.rcIdentity small{display:block;color:#bce9da;font-weight:550;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#recallDialog h2,#recallDialog h3,#recallDialog h4,#recallDialog p{margin:0}
+#recallDialog h2{font-size:22px;outline:none;line-height:1.4}
+#recallDialog h3{font-size:18px;line-height:1.5}
+#recallDialog h4{font-size:16px;padding:4px 0 6px}
+#recallDialog p,.rcQuestion h3{white-space:pre-wrap}
+#recallDialog button{min-height:42px;padding:8px 15px;font-size:14px}
+#rcClose{background:#ffffff0d;border:1px solid #ffffff60;color:#fff;flex-shrink:0}
+#rcPicker{max-width:49%;color:var(--ink);font-size:14px;padding:9px}
+.rcWait{padding:26px}
+.rcBody{font-size:15px;line-height:1.6;padding:21px 25px 25px}
+.rcBody>*+*{margin-top:16px}
+.rcQuestion{display:flex;gap:14px;align-items:flex-start}
+.rcQuestion span{flex:none;padding:4px 10px;background:#e0f3eb;border-radius:8px;color:#126555;font-weight:700;font-size:13px}
+.rcWrite{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:stretch;gap:24px;border-top:1px solid #d8e4ea;padding-top:20px}
+.rcLead{background:linear-gradient(148deg,#e1f2ed,#f1f7fa);border-radius:15px;padding:22px;min-width:0}
+.rcLead>small:first-child,.rcPlanIntro>small{color:#14675a;font-weight:650}
+#recallDialog .rcLead>h3{font-size:21px;margin:3px 0 9px}
+.rcLead ol{list-style:none;counter-reset:cue;padding:0;margin:18px 0}
+.rcLead li{display:flex;gap:10px;align-items:baseline;margin:10px 0;counter-increment:cue}
+.rcLead li:before{content:counter(cue);border:1px solid #b6dcd1;color:#16695b;background:white;text-align:center;width:24px;line-height:23px;border-radius:50%;flex:none;font-size:13px;font-weight:650}
+.rcHint{font-size:13px;color:#52677b;display:block;margin-top:7px}
+.rcHint:empty{display:none}
+.rcBody details summary{cursor:pointer;font-weight:650;color:#205a76;padding:6px 0}
+.rcReveal{border-top:1px solid #cadae0;padding-top:7px;font-size:14px}
+.rcReveal button,.rcShare button{margin-top:10px}
+.rcBody label{font-size:14px;margin:12px 0 6px}
+.rcForm>label:first-child{margin-top:0}
+.rcForm,.rcPair>div,.rcFields>div,.rcChoices>div,.rcFoot>div,.rcReview,.rcTools>div{min-width:0}
+.rcBody select,.rcBody textarea{resize:vertical;font-size:15px;padding:10px 12px;font-weight:400}
+.rcBody textarea:focus,.rcBody select:focus{outline:2px solid #26806f;outline-offset:1px}
+.rcTools{margin-top:16px;gap:10px;flex-wrap:wrap}
+.rcTools .rcPrimary{flex:auto}
+.rcBand{justify-content:space-between;font-size:14px;flex-wrap:wrap;gap:5px;color:#21546a;margin-bottom:9px}
+.rcBand span{font-size:13px;font-weight:650;color:#815016}
+.rcPair,.rcFields,.rcFoot,.rcChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rcChoices{grid-template-columns:1fr 1.45fr 1fr}
+.rcPair>div{border-radius:12px;padding:14px 16px}
+.rcPair small{font-size:13px;display:block}
+.rcPrevious{background:#f0f4f8;color:#254461}
+.rcCurrent{background:#e5f4ee;color:#11564d}
+.rcPassage{margin-top:12px}
+.rcPassage strong{font-size:14px;color:#385e71;display:block;margin-bottom:3px}
+.rcFoot{font-size:14px}
+.rcReview,.rcReviewForm{padding-top:15px;border-top:1px solid #d7e3ea}
+.rcReview>.rcHint{display:inline;margin-left:10px}
+.rcFixed{background:#e8f6f1;border-radius:12px;padding:12px 15px;color:#154f46}
+.rcShare,.rcOlder{background:#f3f7fa;border-radius:10px;padding:6px 13px}
+.rcShare[open],.rcOlder[open]{padding-bottom:14px}
+.rcOptions{gap:5px 16px;flex-wrap:wrap;margin-bottom:9px}
+.rcOptions label{display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:500;margin:3px 0}
+.rcOptions input{width:17px;height:17px;margin:0;accent-color:#116b60}
+.rcPlan{justify-content:space-between;background:#eaf6f1;color:#174d47;border-radius:13px;padding:15px 18px;flex-wrap:wrap}
+.rcPlanIntro{min-width:0}
+.rcPlan p{font-size:14px}
+.rcPlan .rcTools{margin:0;align-items:end}
+.rcPlan label{margin-top:0}
+.rcPlan select{padding:7px 12px}
+#recallDialog .rcStatus:not(:empty){font-size:14px;color:#136453;margin-top:12px}
+#recallDialog .rcError:not(:empty){color:#922b1c;background:#fff0ec;padding:9px 12px;border-radius:9px}
+@media(max-width:720px){
+ #recallDesk{padding:14px;flex-wrap:wrap;gap:10px}
+ #rcStart{width:100%}
+ #recallDialog{border-radius:13px}
+ .rcTop{padding:12px 15px;flex-wrap:wrap;gap:7px}
+ .rcIdentity{width:65%}
+ #recallDialog h2{font-size:19px}
+ #recallDialog h3{font-size:17px}
+ #rcPicker{max-width:100%;order:3}
+ .rcBody{padding:16px}
+ .rcQuestion{display:block}
+ #recallDialog .rcQuestion h3{margin-top:9px}
+ .rcWrite,.rcPair,.rcChoices,.rcFields,.rcFoot{grid-template-columns:1fr;gap:0}
+ .rcWrite{padding-top:12px;margin-top:12px;gap:16px}
+ .rcLead{padding:13px 15px}
+ #recallDialog .rcLead>h3{font-size:17px;margin:2px 0 4px}
+ .rcLead ol{margin:6px 0;font-size:14px}
+ .rcLead li{margin:5px 0}
+ .rcLead p,.rcReveal,.rcHint{font-size:14px}
+ .rcBody textarea,.rcBody select{font-size:16px}
+ #rcAnswer{height:110px}
+ .rcWrite .rcLead{padding:11px 14px}
+ .rcWrite .rcLead li{margin:3px 0}
+ .rcWrite .rcTools{margin-top:10px}
+ .rcWrite .rcForm label{margin:6px 0}
+ .rcWrite .rcForm>.rcHint{font-size:13px}
+ .rcPair>div{padding:12px}
+ .rcPair{gap:9px}
+ .rcReview>.rcHint{display:block;margin:2px 0 0}
+ .rcPlan{padding:13px}
+ .rcPlan .rcTools{width:100%;justify-content:space-between}
+ .rcTools button{flex-grow:1}
+}

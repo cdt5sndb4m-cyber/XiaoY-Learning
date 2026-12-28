@@ -1,0 +1,59 @@
+#methodDesk,.mdWeek,.mdResult{margin-block:16px;padding:16px 19px;border:1px solid #c4dfda;background:#eff8f5;border-radius:15px;overflow-wrap:anywhere}
+#methodDialog{width:min(870px,96vw);max-width:96vw;max-height:94dvh;border:0;box-shadow:0 25px 90px #102f4644;border-radius:18px;background:#fff;color:#19374b;padding:0;margin:auto;overflow:auto;overflow-wrap:anywhere}
+#methodDialog:not(:has(.mdGrid)){width:min(570px,96vw)}
+#methodDialog::backdrop{background:#122d43a8;backdrop-filter:blur(4px)}
+#methodDialog :is(h2,h3,p),#methodDesk h3,.mdWeek h3{margin:0;line-height:1.55;white-space:pre-wrap}
+#methodDialog h2{font-size:23px;outline:0}
+#methodDialog h3,#methodDesk h3,.mdWeek h3{font-size:18px}
+#methodDialog p{font-size:15px;line-height:1.65}
+#methodDialog button{font-size:15px;padding:9px 15px;min-height:43px}
+#methodDialog small,#methodDesk small,.mdResult small,.mdWeek small{font-size:14px;color:#516879;line-height:1.5}
+.mdHead,.mdRow,.mdTools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mdHead{padding:17px 23px;background:linear-gradient(120deg,#edf7f5,#edf4fb);border-bottom:1px solid #d7e6e9;position:sticky;top:0;z-index:3}
+.mdRow+.mdRow,.mdWeek>.mdRow{border-top:1px solid #d2e3e2;padding-top:12px;margin-top:12px}
+.mdCopy{flex:1 1 180px;min-width:0;display:grid;gap:3px}
+.mdHead .mdCopy{flex-basis:0}
+.mdTools{justify-content:flex-start}
+#methodDesk>.mdRow{margin-top:6px}
+.mdBody,.mdGrid,.mdPair,.mdField,.mdSaved,.mdColumn,.mdForm,.mdSample,.mdIntro,.mdWarn{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0;align-content:start}
+.mdBody{padding:19px 23px;gap:15px}
+.mdGrid .mdForm{gap:10px}
+#methodDialog .mdGrid .mdForm small{font-size:13px}
+#methodDialog:has(.mdGrid) .mdHead{padding-block:13px}
+.mdGrid,.mdPair{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.mdPair{gap:12px}
+.mdField{gap:5px}
+.mdField label,.mdShare label{font-size:15px;font-weight:600;margin:0;line-height:1.5;color:#214761}
+.mdShare label{display:flex;align-items:center;gap:6px;margin-block:8px}
+#methodDialog :is(select,textarea){font:inherit;font-size:16px;border:1px solid #aec8d4;border-radius:9px;padding:9px 10px;width:100%;min-width:0;max-width:100%;color:var(--ink);background:white;resize:vertical;line-height:1.45}
+.mdIntro,.mdSaved,.mdSample,.mdWarn{gap:7px;padding:14px 16px;background:#f3f7fb;border:1px solid #dae6ed;border-radius:12px}
+.mdIntro{background:#edf8f4;color:#174f4b;border:1px solid #cce7de;border-left:4px solid #27806f}
+.mdSaved{gap:12px;padding:17px}
+.mdWarn{background:#fff7e9;border-color:#f0dbb8;color:#804215}
+.mdBadge{padding:4px 10px;background:white;border:1px solid #c6ddda;color:#265369;border-radius:8px;font-size:14px;font-weight:650}
+.mdProbe{border-left:3px solid #d59a37;padding:9px 13px;background:#fff8ea;color:#6e4517;border-radius:0 10px 10px 0}
+.mdProbe strong{display:block;font-size:14px;margin-bottom:3px}
+.mdSample>strong{color:#244d6c}
+#methodDialog .mdCite{justify-self:start;font-size:14px;padding:6px 13px;min-height:39px;color:#136459;background:#fff;border-color:#badbd6}
+.mdSaved blockquote{margin:0;white-space:pre-wrap;color:#194d49;padding:8px 13px;border-left:3px solid #359b85;background:white}
+.mdSample mark{color:#51390d;background:#ffedb1}
+.mdPlan,.mdStart,.mdReview,.mdSave,.mdNext,.mdOffer:not(.quiet){background:#11695f;color:white}
+.mdShare button{margin:7px 12px 0 0}
+#methodDialog summary,.mdWeek summary,#methodDesk summary{cursor:pointer;font-weight:600;color:#1a5953;font-size:15px;padding-block:7px}
+.mdMessage{color:#8d2d2d;font-weight:650}
+.mdMessage:empty{display:none}
+@media(max-width:740px){
+ .mdHead{padding:14px}
+ #methodDialog h2{font-size:19px}
+ .mdBody{padding:14px;gap:12px}
+ .mdGrid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .mdPair{gap:9px}
+ .mdIntro,.mdSaved,.mdSample,.mdWarn,#methodDesk,.mdWeek,.mdResult{padding:12px}
+ .mdField label{font-size:14px}
+ .mdHead .mdCopy small{font-size:12px}
+ #methodDialog select{padding-inline:6px}
+ .mdResult button,.mdStart{width:100%}
+}
+@media(max-width:380px){
+ .mdPair{grid-template-columns:minmax(0,1fr)}
+}

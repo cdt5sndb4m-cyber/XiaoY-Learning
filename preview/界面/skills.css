@@ -1,0 +1,82 @@
+#recordViews{display:inline-flex;gap:4px;padding:4px;background:#e4edf1;border-radius:13px;margin-bottom:16px}
+#recordViews button{padding:8px 18px;color:var(--muted);border:0;background:transparent}
+#recordViews button[aria-pressed=true]{background:#fff;color:var(--brand-dark);box-shadow:0 1px 4px #153c5920}
+.skillBoard{margin-bottom:20px}
+.skillBoard .weekNav button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.skillBoard[aria-busy=true]{cursor:progress}
+.skillBoard button,.skillBoard select{font-size:14px;min-height:42px;padding:8px 13px}
+.skillFilters,.skillActions,.attemptTrail,.skillFlags,.mistakeMeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.skillFilters{margin:16px 0 12px}
+.skillFilters select{width:auto;max-width:60%;min-width:0;padding-right:22px}
+.skillTotals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:14px;background:linear-gradient(110deg,#193b55,#135952);color:white;padding:18px 0}
+.skillTotals>div{padding:0 24px;font-size:14px}
+.skillTotals>div+div{border-left:1px solid #ffffff38}
+.skillTotals span:first-child,.skillTotals small{display:block}
+.skillTotals small{color:#c6eee5;font-size:13px}
+.skillTotals strong{font:700 28px/1.45 system-ui;margin-right:6px;font-variant-numeric:tabular-nums}
+.skillGuide{display:block;color:var(--muted);font-size:13px;margin:10px 0 18px}
+.mistakeGroup{border:1px solid var(--line);border-radius:14px;margin-top:12px}
+.mistakeTop,.mistakeHead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mistakeTop{background:#f5f9fb;padding:16px 18px;border-radius:14px}
+.mistakeTop:has([aria-expanded=true]){background:#eff8f5;border-radius:14px 14px 0 0}
+.mistakeTop p{margin:4px 0 0;font-size:14px}
+.skillFlags{margin:4px 0}
+.skillFlags h3{margin:0;font-size:19px}
+.skillFlags span{color:#85400d;background:#ffefd9;font-size:13px;border-radius:7px;padding:2px 7px}
+.skillActions,.skillSingle{flex-shrink:0}
+.mistakeList,.skillArchive{padding:12px 18px 0}
+.mistakeRow{padding:14px 0 17px}
+.mistakeRow+.mistakeRow,.skillArchive{border-top:1px solid var(--line)}
+.mistakeMeta{margin-bottom:7px}
+.mistakeMeta small,.mistakeRow .bookReference small{color:var(--muted);font-size:13px}
+.attemptTrail{margin:12px 0}
+.skillBoard .attemptLink{font-variant-numeric:tabular-nums;font-weight:500;background:#f3f6f9}
+.skillBoard .attemptLink[data-state=wrong]{color:#8f4118;background:#fff5eb;border-color:#f4dcc9}
+.skillBoard .attemptLink[data-state=correct]{background:#eef9f5;color:#116254;border-color:#c4e4d8}
+.skillBoard .attemptLink:hover{border-color:currentColor}
+.mistakeRow .bookReference button{color:var(--brand);background:transparent;border:0;text-decoration:underline;text-underline-offset:4px;padding:0}
+.skillEmpty{text-align:center;background:#f5f9fb;color:var(--muted);padding:26px 15px;border-radius:10px}
+.skillArchive{margin-top:17px}
+.skillArchive summary{cursor:pointer;font-size:15px;color:var(--muted)}
+.applicationCard{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;margin:16px 0;background:#f0f5fa;border-radius:12px;border-left:4px solid #6689a3}
+.mistakeGroup>.applicationCard{margin:14px 16px}
+.applicationCard[data-state=passed],.applicationCard[data-state=ready],.applicationCard[data-state=draft]{background:#eaf7f1;border-color:#107369}
+.applicationCard[data-state=failed],.applicationCard[data-state=pending]{background:#fff6e8;border-color:#cc7e2e}
+.applicationCard strong{display:block;font-size:18px;margin:2px 0}
+.applicationCard small{font-size:13px;color:var(--muted)}
+.applicationCard p{margin:0;font-size:14px}
+.applicationActions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:48%}
+.applicationActions button{font-size:14px;padding:9px 12px;min-height:42px}
+@media(max-width:740px){
+ .applicationCard{display:block;padding:12px 14px}
+ .mistakeGroup>.applicationCard{margin:12px}
+ .applicationActions{margin-top:10px;max-width:none;justify-content:flex-start}
+ .applicationActions button{flex:1 1 auto}
+}
+@media(max-width:900px){
+ .mistakeTop{align-items:flex-start;flex-direction:column}
+ .skillTotals>div{padding:0 13px}
+}
+@media(max-width:600px){
+ #recordViews{display:flex}
+ #recordViews button{flex:1;padding:8px}
+ .skillBoard .weekNav{width:100%;display:grid;grid-template-columns:repeat(4,auto);gap:5px}
+ .skillBoard .weekNav button{padding:7px 4px}
+ .skillFilters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+ .skillFilters select{max-width:100%;width:100%;padding:8px}
+ .skillTotals{padding:13px 0}
+ .skillTotals>div{font-size:12px;padding:0 5px;text-align:center}
+ .skillTotals strong{font-size:23px;margin-right:2px}
+ .skillTotals small{font-size:11px}
+ .skillGuide{margin-bottom:12px}
+ .mistakeTop{padding:13px}
+ .mistakeTop p{font-size:13px}
+ .mistakeHead{align-items:flex-start;flex-wrap:wrap;gap:8px}
+ .mistakeList,.skillArchive{padding:12px 12px 0}
+ .mistakeHead>div{width:100%}
+ .attemptTrail{gap:6px}
+ .attemptTrail small{width:100%}
+ .skillBoard .attemptLink{padding:6px 9px;font-size:13px}
+ .skillActions{width:100%}
+ .skillActions button{flex:1}
+}

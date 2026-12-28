@@ -1,0 +1,453 @@
+{
+  "schema_version": 1,
+  "type": "questions",
+  "batch_id": "xiaoy-delayed-transfer-v1",
+  "records": [
+    {
+      "id": "yxwide.case",
+      "version": 1,
+      "course": "基础英语",
+      "chapter": "认识字母",
+      "skill": "大小写",
+      "prompt": "仓库把货架号统一改为小写。原来标着 Q、R、G 的三个架子，依次该贴哪组标签？",
+      "options": [
+        "p、r、g",
+        "q、r、g",
+        "q、n、g"
+      ],
+      "answer": 1,
+      "explanation": "Q 对应 q，R 对应 r，G 对应 g。先逐个转换，再按原顺序检查。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 10,
+      "source": "小小Y原创 · 隔天换题 · 大小写",
+      "prerequisites": []
+    },
+    {
+      "id": "yxwide.order",
+      "version": 1,
+      "course": "基础英语",
+      "chapter": "认识字母",
+      "skill": "字母顺序",
+      "prompt": "词典的三个索引页签按英文字母顺序连续排列。最右边是 S，最左边是哪个字母？",
+      "options": [
+        "Q",
+        "R",
+        "T"
+      ],
+      "answer": 0,
+      "explanation": "从 S 向前退两位，经过 R 到 Q。三个页签是 Q、R、S。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 10,
+      "source": "小小Y原创 · 隔天换题 · 字母顺序",
+      "prerequisites": []
+    },
+    {
+      "id": "yxwide.hello",
+      "version": 1,
+      "course": "基础英语",
+      "chapter": "简单词义",
+      "skill": "常用词",
+      "prompt": "你早晨刚到英语角，哪些话适合用来和刚见到的伙伴打招呼？",
+      "options": [
+        "Good morning!",
+        "Goodbye!",
+        "Hi!",
+        "Good night!"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explanation": "Good morning 和 Hi 都可以用来问候。Goodbye 用于告别，Good night 用于道晚安。",
+      "rubric": "",
+      "type": "multiple",
+      "difficulty": "基础",
+      "points": 10,
+      "source": "小小Y原创 · 隔天换题 · 常用词",
+      "prerequisites": []
+    },
+    {
+      "id": "yxwide.minus",
+      "version": 1,
+      "course": "基础数学",
+      "chapter": "加与减",
+      "skill": "减法",
+      "prompt": "演出厅共设 25 个座位。现在有 18 人，每人坐一个座位。还有几个空位？",
+      "options": [
+        "43 个",
+        "8 个",
+        "7 个"
+      ],
+      "answer": 2,
+      "explanation": "空位是总数中没有人坐的一部分，25 减去 18 等于 7。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 10,
+      "source": "小小Y原创 · 隔天换题 · 减法",
+      "prerequisites": []
+    },
+    {
+      "id": "yxwide.compare",
+      "version": 1,
+      "course": "基础数学",
+      "chapter": "数字大小",
+      "skill": "比较大小",
+      "prompt": "三条彩带分别长 36、63、39 厘米。要从短到长装进三个袋子，依次是哪三个数？",
+      "options": [
+        "36、63、39",
+        "36、39、63",
+        "63、39、36"
+      ],
+      "answer": 1,
+      "explanation": "36 和 39 的十位都是 3，先比较个位。63 的十位是 6，最长。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 10,
+      "source": "小小Y原创 · 隔天换题 · 比较大小",
+      "prerequisites": []
+    },
+    {
+      "id": "yxwide.plus",
+      "version": 1,
+      "course": "基础数学",
+      "chapter": "加与减",
+      "skill": "加法",
+      "prompt": "统计今天交回的图书，上午收回 14 本，下午收回 8 本，其中 3 本封面有破损。今天共收回多少本？",
+      "options": [
+        "22 本",
+        "25 本",
+        "19 本"
+      ],
+      "answer": 0,
+      "explanation": "两段时间的数量相加是 22。本来就包含破损的书，无需另加或减去。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 10,
+      "source": "小小Y原创 · 隔天换题 · 加法",
+      "prerequisites": []
+    },
+    {
+      "id": "yxwide.explain",
+      "version": 1,
+      "course": "逻辑与表达",
+      "chapter": "学习方法",
+      "skill": "解释思路",
+      "prompt": "同学说“队伍中小禾从前数第 5，从后数第 4，所以队伍里有 9 人”。请用自己的方法解释他漏看了什么，并给出能让他自己检查的办法。",
+      "options": [],
+      "answer": null,
+      "explanation": "从两头数时小禾被算了两次。可画八个点，圈出第五个，从另一头倒数检查它是否为第四个。",
+      "rubric": "说清小禾被重复计算 4 分，解释实际人数为 8 的依据 3 分，给出可操作的核对方法 3 分。",
+      "type": "short",
+      "difficulty": "基础",
+      "points": 10,
+      "source": "小小Y原创 · 隔天换题 · 解释思路",
+      "prerequisites": []
+    },
+    {
+      "id": "yxwide.classify",
+      "version": 1,
+      "course": "逻辑与表达",
+      "chapter": "分类",
+      "skill": "找不同",
+      "prompt": "把卡片按“数字中是否出现过 0”分成两组。以下哪张和其余三张不在同一组？",
+      "options": [
+        "102",
+        "210",
+        "120",
+        "212"
+      ],
+      "answer": 3,
+      "explanation": "前三张都有 0，212 没有 0。分类时应使用题目指定的同一条规则。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 10,
+      "source": "小小Y原创 · 隔天换题 · 找不同",
+      "prerequisites": []
+    },
+    {
+      "id": "yxwide.retrieve",
+      "version": 1,
+      "course": "学习方法",
+      "chapter": "记忆与复习",
+      "skill": "主动回忆",
+      "prompt": "你刚看完一张地铁路线图。哪些做法能直接检查自己能否从记忆里找回路线？",
+      "options": [
+        "盯着地图把站名抄一遍",
+        "收起地图，画出经过的站点再核对",
+        "把原图放大再看一次",
+        "不看图，告诉同伴在哪一站换乘再核对"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explanation": "收起地图再画、再说，能检查自己从记忆里找回了哪些信息。",
+      "rubric": "",
+      "type": "multiple",
+      "difficulty": "基础",
+      "points": 10,
+      "source": "小小Y原创 · 隔天换题 · 主动回忆",
+      "prerequisites": []
+    },
+    {
+      "id": "yxwide.reflect",
+      "version": 1,
+      "course": "学习方法",
+      "chapter": "专注",
+      "skill": "学习复盘",
+      "prompt": "看着关键词能讲完故事，拿掉关键词就把中间两件事的先后讲反。请写出下次专门练哪一步、怎样练，以及怎么检查这次练习有没有用。",
+      "options": [],
+      "answer": null,
+      "explanation": "可以单练中间两件事的衔接，找出先后依据，隔一段时间不看关键词讲一遍，再核对顺序。",
+      "rubric": "指出两个事件的顺序问题 3 分，提出针对该处的练法 3 分，给出脱离提示后可核对的表现 4 分。",
+      "type": "short",
+      "difficulty": "基础",
+      "points": 10,
+      "source": "小小Y原创 · 隔天换题 · 学习复盘",
+      "prerequisites": []
+    },
+    {
+      "id": "yxwide.quality",
+      "version": 1,
+      "course": "数据分析入门",
+      "chapter": "数据与结论",
+      "skill": "数据质量",
+      "prompt": "要统计全班周末阅读时长。表里有两人没有填数字，说明里没有写空白代表什么。先怎么处理最合适？",
+      "options": [
+        "把空白都算成 0 分钟",
+        "标记缺失，向填表人核对后再统计",
+        "把两人都记为全班平均时长"
+      ],
+      "answer": 1,
+      "explanation": "缺少记录可能是漏填，也可能没有阅读。先核对含义，不能把未知直接当成零。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 10,
+      "source": "小小Y原创 · 隔天换题 · 数据质量",
+      "prerequisites": []
+    },
+    {
+      "id": "yxwide.mean",
+      "version": 1,
+      "course": "数据分析入门",
+      "chapter": "统计描述",
+      "skill": "平均值",
+      "prompt": "三个书箱原有 6、12、9 本书。把第二箱的 3 本移到第一箱。移动后平均每箱有几本？",
+      "options": [
+        "6 本",
+        "10 本",
+        "9 本"
+      ],
+      "answer": 2,
+      "explanation": "书的总数仍是 27，箱子仍是 3 个，所以平均每箱 9 本。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 10,
+      "source": "小小Y原创 · 隔天换题 · 平均值",
+      "prerequisites": []
+    },
+    {
+      "id": "yxwide.speaker",
+      "version": 1,
+      "course": "英语起步 · 读懂两个人的自我介绍",
+      "chapter": "第 1 天 · I 和 you 的指代",
+      "skill": "I 和 you 的指代",
+      "prompt": "明信片上写着“Dear Lin, I miss you. — Kai”。卡片是 Kai 寄给 Lin 的。句子中的 I 指谁？",
+      "options": [
+        "Kai",
+        "Lin",
+        "邮递员"
+      ],
+      "answer": 0,
+      "explanation": "I 指写明信片的人 Kai，you 指收信人 Lin。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 1,
+      "source": "小小Y原创 · 隔天换题 · I 和 you 的指代",
+      "prerequisites": []
+    },
+    {
+      "id": "yxwide.pair",
+      "version": 1,
+      "course": "英语起步 · 读懂两个人的自我介绍",
+      "chapter": "第 2 天 · I am 与 You are 的搭配",
+      "skill": "I am 与 You are 的搭配",
+      "prompt": "配音时，机器人先对自己说“I ___ ready.”，再对伙伴说“You ___ ready.”。选哪组词？",
+      "options": [
+        "are、am",
+        "am、are",
+        "am、am"
+      ],
+      "answer": 1,
+      "explanation": "I 搭配 am，You 搭配 are。配音时留意每句话的主语。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 1,
+      "source": "小小Y原创 · 隔天换题 · I am 与 You are 的搭配",
+      "prerequisites": []
+    },
+    {
+      "id": "yxwide.dialog",
+      "version": 1,
+      "course": "英语起步 · 读懂两个人的自我介绍",
+      "chapter": "第 4 天 · 换人后的短句含义",
+      "skill": "换人后的短句含义",
+      "prompt": "宁对安说“I am ready.”，安看着宁回答“You are ready. I am ready, too.”。安说的 You 和 I 依次指谁？",
+      "options": [
+        "安和宁",
+        "宁和宁",
+        "宁和安"
+      ],
+      "answer": 2,
+      "explanation": "安说话时，You 指正在听的宁，I 指安自己。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 1,
+      "source": "小小Y原创 · 隔天换题 · 换人后的短句含义",
+      "prerequisites": []
+    },
+    {
+      "id": "yxwide.bundle",
+      "version": 1,
+      "course": "数学起步 · 从十个一到跨过十",
+      "chapter": "第 1 天 · 十个一和一个十",
+      "skill": "十个一和一个十",
+      "prompt": "每满 10 枚印章可以换一张兑换券。把 34 枚印章尽量都换成券，结果怎样？",
+      "options": [
+        "3 张券，剩 4 枚",
+        "4 张券，剩 3 枚",
+        "2 张券，剩 14 枚"
+      ],
+      "answer": 0,
+      "explanation": "34 里面有 3 个十和 4 个一。剩余 4 枚不够再换一张。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 1,
+      "source": "小小Y原创 · 隔天换题 · 十个一和一个十",
+      "prerequisites": []
+    },
+    {
+      "id": "yxwide.fill",
+      "version": 1,
+      "course": "数学起步 · 从十个一到跨过十",
+      "chapter": "第 2 天 · 补到十",
+      "skill": "补到十",
+      "prompt": "十人小队已经有 6 人签到。又来了 1 人，现在还差几人到齐？",
+      "options": [
+        "4 人",
+        "3 人",
+        "2 人"
+      ],
+      "answer": 1,
+      "explanation": "先把已经到场的 6 人和新来的 1 人合起来，再从 7 补到 10，还差 3 人。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 1,
+      "source": "小小Y原创 · 隔天换题 · 补到十",
+      "prerequisites": []
+    },
+    {
+      "id": "yxwide.bridge",
+      "version": 1,
+      "course": "数学起步 · 从十个一到跨过十",
+      "chapter": "第 4 天 · 凑十加法",
+      "skill": "凑十加法",
+      "prompt": "烤盘里有 7 块饼干，盘外还有 6 块。要先把烤盘凑成 10 块，怎样把盘外的 6 块分成“放入”和“留下”两部分？",
+      "options": [
+        "放入 2 块，留下 4 块",
+        "放入 4 块，留下 2 块",
+        "放入 3 块，留下 3 块"
+      ],
+      "answer": 2,
+      "explanation": "7 还差 3 就到 10。把 6 拆成 3 和 3，放入前一份，留下后一份。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 1,
+      "source": "小小Y原创 · 隔天换题 · 凑十加法",
+      "prerequisites": []
+    },
+    {
+      "id": "yxwide.handoff",
+      "version": 1,
+      "course": "专业通用 · 做一次可核对的交接",
+      "chapter": "第 5 天 · 交接动作与验收条件",
+      "skill": "交接动作与验收条件",
+      "prompt": "交接单写着“晓林周四 16 点前把六场活动的签到表放到共享目录”。还要补上哪一句，最方便接手人检查文件是否齐全且能用？",
+      "options": [
+        "每场一份，用场次命名，六份都能打开且有签到栏",
+        "大家尽量认真一点",
+        "放好以后有空说一声"
+      ],
+      "answer": 0,
+      "explanation": "按场次、份数、能否打开和必要栏位逐项核对，接手人就能判断是否需要补交。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 1,
+      "source": "小小Y原创 · 隔天换题 · 交接动作与验收条件",
+      "prerequisites": []
+    },
+    {
+      "id": "yxwide.summary",
+      "version": 1,
+      "course": "AI 素养 · 核对一段自动摘要",
+      "chapter": "第 5 天 · 摘要与原文的对应",
+      "skill": "摘要与原文的对应",
+      "prompt": "原文写“试运行安排了 8 次讲解，已完成 5 次，其中 2 次有录像”。哪些表述可由原文直接支持？",
+      "options": [
+        "8 次讲解都已完成",
+        "还有 3 次讲解未完成",
+        "有录像的 2 次均已完成",
+        "未完成的 3 次已取消"
+      ],
+      "answer": [
+        1,
+        2
+      ],
+      "explanation": "8 次中完成了 5 次，故还有 3 次未完成。“其中”限定了录像来自已完成的讲解，文中没有说明取消。",
+      "rubric": "",
+      "type": "multiple",
+      "difficulty": "基础",
+      "points": 1,
+      "source": "小小Y原创 · 隔天换题 · 摘要与原文的对应",
+      "prerequisites": []
+    },
+    {
+      "id": "yxwide.tile",
+      "version": 1,
+      "course": "方格实验",
+      "chapter": "数格",
+      "skill": "整格数",
+      "prompt": "湿地图上，甲、乙、丙、丁全在湿地内，戊有四分之三在内，己有四分之一在内。只登记完全落在湿地内的网格，该登记几格？",
+      "options": [
+        "5 格",
+        "4 格",
+        "6 格"
+      ],
+      "answer": 1,
+      "explanation": "甲、乙、丙、丁都完整落在湿地内。戊和己的湿地面积相加等于一格，但两格各自都有一部分在界外，因此登记 4 格。",
+      "rubric": "",
+      "type": "single",
+      "difficulty": "基础",
+      "points": 1,
+      "source": "小小Y原创 · 隔天换题 · 整格数",
+      "prerequisites": []
+    }
+  ]
+}
