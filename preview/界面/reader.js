@@ -162,6 +162,11 @@ const Reader=(()=>{
          const side=node("div");side.append(node("strong",term),node("p",val));grid.append(side);
        }
        block.append(grid);
+     }else if(r.kind==="event"){
+       const entry=node("div",undefined,"timelineEntry"),date=node("time",a);
+       date.dateTime=a.replace(/年$/,"");
+       entry.append(date,node("p",b));
+       block.append(node("small","按原文顺序"),entry);
      }else{
        const flow=node("div",undefined,"flowNodes");
        r.parts.forEach((part,i)=>{

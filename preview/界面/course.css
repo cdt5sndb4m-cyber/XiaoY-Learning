@@ -53,6 +53,10 @@
 .recallAnswer p{margin:0 0 12px}
 .lineRef{color:var(--brand);font-size:14px;padding:0;background:transparent;min-height:26px;text-decoration:underline;text-underline-offset:3px}
 .lineRef:hover{background:var(--accent-soft);color:var(--brand-dark)}
+.lineRef+small{margin-inline-start:12px}
+.timelineEntry{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;margin-top:10px;border-left:3px solid var(--accent);padding-left:12px}
+.timelineEntry time{font-weight:700;font-variant-numeric:tabular-nums;color:var(--brand-dark)}
+.timelineEntry p{flex:1 1 14em;margin:0}
 .flowNodes{margin-top:12px;color:var(--brand-dark)}
 .flowNodes strong{padding:8px 12px;border-radius:9px;background:#e5f3ef;font-weight:600;font-size:15px}
 .diagram h3{margin:12px 0}

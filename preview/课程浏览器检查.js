@@ -109,6 +109,20 @@
      viewport();return next("lab");
    }
    if(stage==="lab"){
+     const event="时间线：2025-03-01：归档。";
+     Reader.open({title:"档案管理",revision:1,lecture:"# 档案管理\n学习目标：掌握 归档\n定义：归档：将办结文件整理入库。\n\n"+
+       event+"\n流程：收件 → 登记 → 归档\n2024年：修订目录。\n2024-02-29：试编索引。\n2024-02-29：核对卷号。"});
+     click('[data-view="map"]');
+     const blocks=[...document.querySelectorAll(".diagram")];
+     test(blocks.map(x=>x.querySelector(".lineRef").textContent).join("|")===
+       "时间线 · L5|流程 · L6|时间线 · L7|时间线 · L8|时间线 · L9","event source order");
+     test(blocks[0].textContent.includes("原文顺序")&&blocks[0].querySelectorAll("button").length===1&&
+       !blocks[0].querySelector(".flowNodes")&&blocks[1].querySelector(".flowNodes"),"distinguish events from flows and concept links");
+     test([...document.querySelectorAll(".timelineEntry")].map(x=>x.querySelector("time").textContent+":"+x.querySelector("p").textContent).join("|")===
+       "2025-03-01:归档|2024年:修订目录|2024-02-29:试编索引|2024-02-29:核对卷号","keep date precision and same-day events");
+     click(".diagram .lineRef");
+     test($("sourceLocation").textContent.endsWith("v1 · L5")&&document.querySelector(".definition").textContent.includes(event),"event source position");
+     $("sourceDialog").close();
      click('[data-book="tile"]');click('[data-view="lab"]');
      click(".checkTiles");test(document.querySelector(".tileResult").textContent.includes("漏圈 4"),"incorrect selection");
      click(".tileLab .actions button:last-child");
