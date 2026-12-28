@@ -11,6 +11,10 @@
 
 # Only the public examples under 内容 are tracked.
 /内容/*
+!/内容/提示词-用两张新卡试一试.md
+!/内容/提示词-1-写清两种情况.json
+!/内容/提示词-2-把错处改成规则.json
+!/内容/提示词-3-分开验收两份新稿.json
 !/内容/课程目录.json
 !/内容/学习路径.json
 !/内容/示例题库.json
