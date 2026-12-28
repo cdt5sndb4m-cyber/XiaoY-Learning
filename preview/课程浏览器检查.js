@@ -80,6 +80,15 @@
    choosePanel("courses",false);
    if(stage==="shelf"){viewport();return next("book")}
    if(stage==="book"){
+     const pair="对比：dock vs deck";
+     Reader.open({title:"云帆英语",revision:1,lecture:"# 云帆英语\n学习目标：理解 dock\n定义：dock：供船停靠的码头。\n"+pair});
+     click('[data-view="map"]');
+     test($("lessonLines").textContent.includes(pair)&&!document.querySelector(".compareCells"),"comparison without values must keep its source");
+     click(".diagram .lineRef");
+     test($("sourceLocation").textContent.includes("v1 · L4")&&document.querySelector(".definition").textContent.includes(pair),"comparison source position");
+     click('[data-view="recall"]');
+     test(document.querySelector(".recallSheet small").textContent.includes("1 / 1")&&document.querySelector(".recallAnswer p").textContent.includes("供船停靠"),"only the supported definition is recalled");
+     $("sourceDialog").close();
      click('[data-book="eng"]');
      test($("sourceDialog").open&&$("bookTree").querySelectorAll(".conceptLink").length===4,"tree");
      click('[data-view="map"]');

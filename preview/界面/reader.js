@@ -150,12 +150,16 @@ const Reader=(()=>{
  }
  function diagrams(area){
    const list=rows.filter(r=>["flow","event","compare","prerequisite"].includes(r.kind));
+   // A table header is already represented by its supported value rows.
+   const headers=new Set(list.filter(r=>r.kind==="compare").flatMap(r=>r.refs));
    for(const r of list){
-     if(r.kind==="compare"&&r.parts.length<5)continue;
+     if(headers.has(r.line))continue;
      const block=node("article",undefined,"diagram");
      block.append(btn(Lecture.labels[r.kind]+" · L"+r.line,()=>select(r),"lineRef"));
      const [a,b,key,x,y]=r.parts;
-     if(r.kind==="compare"){
+     if(r.kind==="compare"&&!key){
+       block.append(node("p",r.quote),node("small","这一行只列出了对比对象，无法据此判断差异。","muted"));
+     }else if(r.kind==="compare"){
        block.append(node("h3",key));
        const grid=node("div",undefined,"compareCells");
        for(const [term,val] of [[a,x],[b,y]]){
