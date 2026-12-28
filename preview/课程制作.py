@@ -136,8 +136,12 @@ def analyze(material):
         name=r["parts"][0]
         line=r["line"]
         goal=next((targets[i] for i in r["refs"] if i in targets and name in targets[i]["parts"]),None)
-        if not goal or r["section"] not in sections or len(r["parts"])<2 or not r["parts"][1].strip():
-            errors.append(f"L{line} · 请给「{name}」补齐章节、同节同名学习目标和定义。")
+        missing=[]
+        if r["section"] not in sections:missing.append("章节标题")
+        if not goal:missing.append("同节同名学习目标")
+        if len(r["parts"])<2 or not r["parts"][1].strip():missing.append("定义内容")
+        if missing:
+            errors.append(f"L{line} · 请给「{name}」补齐{'、'.join(missing)}。")
             continue
         if name in units:
             errors.append(f"L{line} · 知识点名称「{name}」重复，请按情境区分。")

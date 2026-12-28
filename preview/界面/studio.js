@@ -124,6 +124,47 @@ const Studio=(()=>{
        return {line:u.line,goal_line:u.goal_line,level:u.level,quote:u.quote,checked:true,questions:pair.map(e=>e.value())};
      };
    }
+   function missingGoals(d,rowMap){
+     const concepts=d.lecture.rows.filter(r=>r.kind==="concept");
+     const candidates=concepts.filter(r=>r.status==="supported"&&r.section&&r.parts[1]&&!r.refs.length&&
+       concepts.every(other=>other===r||other.parts[0]!==r.parts[0]));
+     if(!candidates.length)return;
+     const editable=()=>!file.files.length&&source.value.replace(/^\uFEFF/,"")===d.lecture.source;
+     const box=node("details"),selected=new Map();
+     box.open=true;
+     box.append(node("summary","有定义、缺同节目标 · "+candidates.length+" 条"),
+       node("p","请核对原句，再逐项选择教学等级。全课至少有一个掌握或理解项。"+
+         (editable()?"插入后请重新解析。":"请将选好的目标行复制到原件对应定义前，再重新导入。")));
+     for(const r of candidates){
+       const level=node("select"),goal=node("p"),origin=d.origins[r.line-1].at;
+       level.append(new Option("待选择",""),...["掌握","理解","了解"].map(v=>new Option(v,v)));
+       level.onchange=()=>{
+         selected.delete(r.line);goal.textContent="";
+         if(!level.value)return;
+         const text="学习目标："+level.value+" "+r.parts[0];
+         const [parsed]=Lecture.parse(text).rows;
+         if(parsed?.kind!=="goal"||parsed.parts.length!==1||parsed.parts[0]!==r.parts[0]){
+           goal.textContent="当前规则无法识别这个目标，请人工调整术语和定义。";return;
+         }
+         selected.set(r.line,text);goal.textContent=text;
+       };
+       box.append(node("small",rowMap.get(r.section).parts[0]+" · L"+r.line+(origin==="L"+r.line?"":" · "+origin)),
+         node("p",r.quote,"unitQuote"),field("「"+r.parts[0]+"」的教学目标",level),goal);
+     }
+     if(editable())box.append(button("将所选目标插入粘贴区",()=>{
+       if(!selected.size)throw Error("请先核对定义并选择教学等级。");
+       if(!editable())throw Error("讲义已变，请重新解析。");
+       const parts=source.value.split("\n");
+       for(const [line,goal] of selected)parts[line-1]=goal+"\n"+parts[line-1];
+       const next=parts.join("\n");
+       if(next.length>Lecture.limits.chars||parts.length+selected.size>Lecture.limits.lines||
+          d.lecture.rows.length+selected.size>Lecture.limits.records)
+         throw Error("插入后讲义过长，请分章处理。");
+       source.value=next;clear();source.focus();
+       message("已插入 "+selected.size+" 条目标。请核对粘贴区并重新解析，尚未更新草稿。");
+     },"quiet","insertGoals"));
+     review.append(box);
+   }
    function display(d,saved){
      clear();draft=d;
      const r=d.report,summary=node("div",undefined,"reviewSummary");
@@ -152,6 +193,7 @@ const Studio=(()=>{
      }
      review.append(summary);
      if(d.errors.length){
+       missingGoals(d,rowMap);
        for(const s of d.errors)review.append(node("p",s,"incorrect"));
        message("暂不能发布。请修正原件后重新解析。",true);lines.open=true;return;
      }
@@ -200,8 +242,8 @@ const Studio=(()=>{
      const r=await api("/api/studio/draft");
      if(!r.draft){message("尚无未发布的课程。");return}
      file.value="";source.value="";title.value=r.draft.title;
+     if(["md","markdown","txt"].includes(r.draft.report.format))source.value=r.draft.lecture.source;
      display(r.draft,r.review);
-     if(r.draft.report.format==="md"||r.draft.report.format==="txt")source.value=r.draft.lecture.source;
      review.scrollIntoView({block:"start"});
    },"quiet","restoreCourse");
    const inspect=button("解析讲义",async()=>{
