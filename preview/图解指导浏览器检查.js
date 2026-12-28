@@ -1,6 +1,10 @@
 // Loaded only into the isolated synthetic browser fixture.
 (async()=>{
- const stage=new URLSearchParams(top.location.search).get("stage"),audit=top.document.body.dataset;
+ const url=new URL(top.location.href),stage=url.searchParams.get("stage"),audit=top.document.body.dataset;
+ if(!stage)return;
+ // A restored tab must not repeat a validation click against a now-complete draft.
+ url.searchParams.delete("stage");
+ top.history.replaceState(top.history.state,"",url);
  const one=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],dialog=$("picDialog");
  const check=(ok,label)=>{if(!ok)throw Error(label)};
  const click=s=>{const el=one(s);check(el&&!el.disabled,s);el.click()};
@@ -13,6 +17,7 @@
  const saved=()=>wait(()=>one(".picMessage")?.textContent==="草稿已保存","save");
  const next=async s=>{
    await pause(240);
+   check(!new URLSearchParams(top.location.search).has("stage"),"replayable stage URL");
    check(innerWidth===expectedWidth&&document.documentElement.scrollWidth<=document.documentElement.clientWidth+1,"page width");
    for(const el of all("dialog[open],.pcBody,.pcSteps,.pcMore,.pcPreview,.pcShare,.pcMoment,.pcStats,.pcPair,.pcWeek,.pcPayoff,.pcAdvice,.pcPlan,.pcLine,.pcField,.picTools,.scResponse,.scBridge,.scPrompt,.pcQueue")){
      if(el.clientWidth)check(el.scrollWidth<=el.clientWidth+1,(el.className||el.id)+" width "+el.scrollWidth+" "+el.clientWidth);
