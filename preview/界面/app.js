@@ -121,17 +121,20 @@ function updateProgress(){
  const bar=$("quizProgressBar");if(bar){bar.max=active.questions.length;bar.value=completed}
  return completed;
 }
-function showQuestion(index,focusQuestion=false){
+function showQuestion(index,navigate=false){
  if(!active||index<0||index>=active.questions.length)return;
- if(focusQuestion&&index!==activeIndex)Drafts.changed();
+ if(navigate&&index!==activeIndex)Drafts.changed();
  activeIndex=index;
  if($("confidenceBox"))Confidence.paint(active,index);
- if(!$("questionPosition")){if(focusQuestion)$("q"+index).scrollIntoView({block:"center",behavior:"auto"});return}
+ if(!$("questionPosition")){if(navigate)$("q"+index).scrollIntoView({block:"center",behavior:"auto"});return}
  active.questions.forEach((q,i)=>{const f=$("q"+i),jump=$("jump"+i);f.hidden=i!==index;jump.classList.toggle("current",i===index);if(i===index)jump.setAttribute("aria-current","step");else jump.removeAttribute("aria-current")});
  const position=$("questionPosition");position.textContent="第 "+(index+1)+" / "+active.questions.length+" 题";
  if($("prevQuestion"))$("prevQuestion").disabled=index===0;
  if($("nextQuestion"))$("nextQuestion").disabled=index===active.questions.length-1;
- if(focusQuestion){const current=$("q"+index);current.tabIndex=-1;current.focus({preventScroll:true});current.scrollIntoView({block:"nearest",behavior:"auto"})}
+ const current=$("q"+index);
+ current.tabIndex=-1;
+ current.focus({preventScroll:true});
+ if(navigate)current.scrollIntoView({block:"nearest",behavior:"auto"});
  updateProgress();
 }
 if($("prevQuestion"))$("prevQuestion").addEventListener("click",()=>showQuestion(activeIndex-1,true));
