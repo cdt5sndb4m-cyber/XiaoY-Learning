@@ -81,10 +81,20 @@ const els={pack:{textContent:JSON.stringify(d)},answers:form,payload,status,resu
 const context=vm.createContext({document:{getElementById:k=>els[k],createElement:()=>({set download(v){download=v},click(){click=true}})},localStorage:{getItem:k=>mem[k]||null,setItem:(k,v)=>mem[k]=v},Blob:class{constructor(parts){blobText=parts.join("")}},URL:{createObjectURL:()=>"blob:test",revokeObjectURL(){}},setTimeout:f=>f()});
 vm.runInContext(fs.readFileSync(scriptPath,"utf8"),context);
 handlers.input();assert(Object.keys(mem).length===1);
+assert.match(status.textContent,/未回传/);
 handlers.text();const out=JSON.parse(payload.value);
+assert.match(status.textContent,/未回传/);
 assert(out.pack_id===d.template.pack_id && out.type==="offline_answers");
 for(let i=0;i<d.ids.length;i++){const v=out.answers[d.ids[i]],t=d.types[i]; if(t==="short")assert.equal(v,"离线测试");else if(t==="multiple")assert.deepEqual(v,[0,1]);else if(t==="boolean")assert.strictEqual(v,false);else assert.strictEqual(v,0)}
 handlers.make();assert(click&&download.endsWith(".json")&&JSON.parse(blobText).pack_id===out.pack_id);
+assert.match(status.textContent,/未回传/);
+const index=d.types.indexOf("boolean"),id=d.ids[index];
+assert(index>=0);
+fields[index][0].checked=true;fields[index][1].checked=false;handlers.input();
+assert.equal(payload.value,"");
+assert.match(status.textContent,/未回传/);assert.match(status.textContent,/重新导出/);
+assert.strictEqual(JSON.parse(blobText).answers[id],false);
+handlers.make();assert.strictEqual(JSON.parse(blobText).answers[id],true);
 (async()=>{
  const read=async packet=>{resumeFile.files=[{size:99,text:async()=>JSON.stringify(packet)}];await handlers.load()};
  const saved=structuredClone(out);

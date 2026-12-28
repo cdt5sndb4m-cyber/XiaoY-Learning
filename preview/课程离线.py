@@ -125,8 +125,10 @@ function save(){
  const a=collect().answers;
  document.getElementById("payload").value="";
  summary.textContent=counter(a);
- try{localStorage.setItem(key,JSON.stringify(a));status.textContent="已在此浏览器暂存。换设备或离开前请导出答案 JSON。"}
- catch(e){status.textContent="当前预览不支持暂存，请及时导出或复制答案。"}
+ let message;
+ try{localStorage.setItem(key,JSON.stringify(a));message="已在此浏览器暂存。离开前请导出答案 JSON。"}
+ catch(e){message="当前预览不支持暂存。请及时导出或复制答案。"}
+ status.textContent="本页未回传。"+message+"改答后请重新导出，旧文件不会更新。";
 }
 function restore(a,ask){
  if(!a||typeof a!=="object"||Array.isArray(a)||Object.keys(a).some(k=>!pack.ids.includes(k)))throw Error("答案题号不匹配。");
@@ -164,8 +166,8 @@ resume.addEventListener("change",async()=>{
 });
 form.addEventListener("input",save);
 function show(){const payload=JSON.stringify(collect(),null,2);document.getElementById("payload").value=payload;return payload}
-document.getElementById("make").addEventListener("click",()=>{const p=show();const url=URL.createObjectURL(new Blob([p],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="答案-"+pack.template.pack_id+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);status.textContent="已尝试保存答案 JSON。若设备未下载，请手动选中下方文本复制。"});
-document.getElementById("text").addEventListener("click",()=>{show();const p=document.getElementById("payload");p.focus();p.select();status.textContent="请手动复制选中的完整 JSON，联网后回到学习系统导入。"});
+document.getElementById("make").addEventListener("click",()=>{const p=show();const url=URL.createObjectURL(new Blob([p],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="答案-"+pack.template.pack_id+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);status.textContent="已尝试下载答案 JSON，本页未回传。请到「我的离线包」回传最新文件。若未下载，请复制下方完整文本。"});
+document.getElementById("text").addEventListener("click",()=>{show();const p=document.getElementById("payload");p.focus();p.select();status.textContent="本页未回传。请手动复制完整 JSON，联网后到学习系统「资料与备份」粘贴回传。"});
 """
     css="""
 *{box-sizing:border-box}body{font:16px/1.65 system-ui,sans-serif;background:#f2f6f9;color:#173049;margin:0;padding:16px;overflow-wrap:anywhere}
@@ -188,7 +190,7 @@ h1,h2,p{margin:0 0 10px}h1{font-size:26px}h2{font-size:21px}#status{min-height:1
     return ('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
       '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; connect-src \'none\'; base-uri \'none\'; form-action \'none\'">'
       '<title>小小Y · 离线练习</title><style>'+css+'</style></head><body><main><div class="cover"><p>小小Y · 离线练习 / '+ESC(chapter or "全部章节")+'</p><h1>'+ESC(course)+'</h1>'
-      '<p>可断网答题，交回学习系统后评分。换设备前请导出答案 JSON，文件预览可能无法保留暂存。</p>'
+      '<p>可断网答题，本页不会自动回传。请到学习系统「我的离线包」回传答案、查看交卷状态和评分。换设备前请导出答案 JSON，文件预览可能无法保留暂存。</p>'
       '<div class="strip"><span id="restoreStatus" role="status"></span><a href="#answers">去答题</a><a href="#finish">保存答案</a></div><small>包号 '+ESC(pack_id)+'</small></div>'
       '<section class="loadFile"><label>继续上次答题，选择同一包的答案 JSON<input type="file" id="resumeFile" accept=".json,application/json"></label></section>'
       +('<details><summary>查看讲义</summary><pre>'+ESC(lecture)+'</pre></details>' if lecture else '')+
