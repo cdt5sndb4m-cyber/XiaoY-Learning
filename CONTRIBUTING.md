@@ -31,7 +31,7 @@ node preview/构建图解体验.js --check
 
 ## 运行回归测试
 
-使用 Windows、Python 3.12 和 Node.js 24。测试使用临时目录和本机回环服务。请保持 Python 断言开启。未安装可选依赖时，测试输出会说明哪些项目跳过。
+完整回归使用 Windows、Python 3.12 和 Node.js 24。测试使用临时目录和本机回环服务。请保持 Python 断言开启。未安装可选依赖时，测试输出会说明哪些项目跳过。
 
 ```powershell
 python -B -X utf8 preview/测试全部.py
@@ -53,3 +53,39 @@ python -B -X utf8 preview/测试浏览器.py --coach
 ```
 
 若改动共用依赖或根目录程序，按 [v0.5 说明](README-v0.5.md)复测旧版。发布前从干净副本重新运行检查，核对版本记录、截图和使用说明，确认没有依赖本机其他项目的路径。
+
+### Linux 快速回归
+
+在独立的干净 Git 副本中，从仓库根目录运行。使用 Python 3.12、Node.js 24 和 Bash。下面只跑预览版核心流程，路径测试仅调用日常学习部分，跳过旧结构升级。此组合不含升级演练和备份恢复专项，不能替代完整回归。留意输出中的 FSRS 和 PDF 跳过提示。
+
+```bash
+(
+  set -e
+  unset PYTHONOPTIMIZE
+  python3 -B -X utf8 检查仓库.py
+  python3 -B -X utf8 测试仓库.py
+  node preview/构建路径.js --check
+  node preview/构建图解体验.js --check
+  cd preview
+  for suite in 学习系统 续学 知识点 学习反馈 课程离线 制作 桌面界面; do
+    python3 -B -X utf8 "测试${suite}.py"
+  done
+  python3 -B -X utf8 -c 'import 测试路径; 测试路径.main()'
+)
+```
+
+界面回归需要能以普通用户启用沙箱、支持 `--dump-dom` 和截图的浏览器，以及中文字体。Linux 优先在 PATH 查找 `chrome-headless-shell`，再查找 Chromium 和 Google Chrome。Windows 默认使用 Program Files 下的 Chrome。也可用 `CHROME_BIN` 指定可执行文件的绝对路径。若系统浏览器导出 DOM 超时，可选用本次验证的 Chrome Headless Shell 151.0.7922.34（Playwright 1.62.0 的 `python3 -m playwright install --only-shell chromium` 可下载，测试本身无需 Playwright）。
+
+```bash
+(
+  set -e
+  unset PYTHONOPTIMIZE
+  # 未放入 PATH 时，取消下一行注释并填入实际路径
+  # export CHROME_BIN=/path/to/chrome-headless-shell
+  python3 -B -X utf8 preview/测试图解体验.py
+  python3 -B -X utf8 preview/测试浏览器.py --lab
+  python3 -B -X utf8 preview/测试浏览器.py --coach
+)
+```
+
+离线入口已包含备课卡，单独复查时可加 `--prep`。另两项使用临时合成库和本机回环服务。截图会写入 `preview/`，同名文件会被覆盖，请勿将测试输出提交到仓库。

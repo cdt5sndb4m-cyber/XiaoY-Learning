@@ -2,8 +2,10 @@
 from pathlib import Path
 import html,json,os,subprocess,sys,tempfile
 
+from 测试浏览器环境 import CREATE_NO_WINDOW, find_chrome
+
 root=Path(__file__).resolve().parent
-chrome=Path(os.environ["ProgramFiles"])/"Google/Chrome/Application/chrome.exe"
+chrome=find_chrome()
 probe="""
 let checkCount=0;
 top.document.body.dataset.audit='START';
@@ -120,7 +122,7 @@ if __name__=="__main__":
                 "--host-resolver-rules=MAP * ~NOTFOUND","--user-data-dir="+str(folder/"profile"),
                 f"--window-size={width},{height}","--force-device-scale-factor=1","--virtual-time-budget=3500","--dump-dom",
                 "--screenshot="+str(root/f"{name}-{width}.png"),file.as_uri()],
-                capture_output=True,timeout=130,creationflags=subprocess.CREATE_NO_WINDOW,cwd=folder,
+                capture_output=True,timeout=130,creationflags=CREATE_NO_WINDOW,cwd=folder,
                 env={**os.environ,"TEMP":str(folder),"TMP":str(folder)})
             assert out.returncode==0 and b'data-audit="PASS"' in out.stdout, (width,out.returncode,out.stdout.partition(b'data-audit="')[2][:130],out.stderr[-180:])
     if "--prep" in sys.argv:print("PASS 备课卡两种宽度，展开参考后两个按钮均可点击。")
