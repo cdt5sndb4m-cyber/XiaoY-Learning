@@ -54,6 +54,7 @@
      renderToday(original);
      $("taskAction").click();
      await wait(()=>active&&!busy,"start");
+     verify(document.activeElement===$("q0"),"focus first question");
      $("q0").querySelector("input").click();
      $("nextQuestion").click();
      await wait(()=>active.revision>0&&$("saveStrip").dataset.state==="ok","autosave");
@@ -67,6 +68,7 @@
      if(top.location.search.includes("screen")){viewport();return next("path")}
      $("taskAction").click();
      await wait(()=>active&&!busy,"open draft");
+     verify(document.activeElement===$("q1")&&$("saveState").textContent==="已恢复上次保存的练习","focus restored question without saving");
      verify(activeIndex===1&&$("q0").querySelector("input").checked,"restored option zero");
      verify(!$("q1").querySelector("input:checked")&&!$("report").textContent,"no leak");
      $("q1").querySelectorAll("input")[1].click();
@@ -84,6 +86,7 @@
      verify($("taskAction").textContent==="开始复习","review next");
      $("taskAction").click();
      await wait(()=>active&&!busy,"review");
+     verify(document.activeElement===$("q0"),"focus review question");
      verify(active.questions.length===1&&active.questions[0].id==="eng-002","retry wrong only");
      $("q0").querySelector("input").click();
      $("finishPaper").click();
