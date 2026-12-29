@@ -129,6 +129,12 @@
    if(stage==="advance"){
      verify($("pathGoal").value==="english"&&$("taskAction").textContent==="做应用题","saved choice");
      verify($("pathPanel").querySelectorAll("li").length===3,"prerequisites");
+     const snapshot=await api("/api/dashboard"),due=structuredClone(snapshot);
+     due.path.steps[0].evidence[0].due=true;
+     Paths.render(due);
+     const proof=$("pathPanel").querySelector("button.evidence");
+     verify(proof.textContent==="诊断 · 答对 · 已到期"&&proof.getAttribute("aria-label").includes(proof.textContent),"due keeps last result");
+     Paths.render(snapshot);
      viewport();
      if(top.location.search.includes("screen"))return done();
      $("pathPanel").querySelector("button.evidence").click();
