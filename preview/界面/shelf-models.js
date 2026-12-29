@@ -144,6 +144,14 @@ function axes(ctx,x,y,right,top){
 }
 // [question, starting index, last index, draw]. Each caption is also a text alternative.
 const models={
+ n0:["给小熊装 4 颗纽扣。每按一下「＋」就从桌上放进一颗，够了就停。",0,5,({dot,box,txt},v)=>{
+   box(10,27,156,86,"#e6f0ff",10,blue);
+   for(let i=0;i<v;i++)dot(32+i*28,70,10,sea);
+   for(let i=0;i<5-v;i++)dot(202+i*28,70,10,sea);
+   txt(88,135,"蓝盒里");txt(258,135,"桌上");
+   return "盒里有 "+v+" 颗（"+"零一二三四五"[v]+"），桌上有 "+(5-v)+" 颗。"+
+     (v===4?"正好，停手。":v===5?"多拿了一颗。按一下「−」放回桌上。":"还没到四，再放一颗。");
+ }],
  n1:["从右边移几颗，刚好凑满一盒？",0,2,({dot,box,txt},v)=>{
    box(20,26,182,78,"#fff",10,sea);
    for(let i=0;i<10;i++)dot(42+i%5*34,48+34*Math.floor(i/5),12,i<8?sea:i<8+v?sun:"#eef3ee",i<8+v?"none":"#819f97");
