@@ -144,6 +144,14 @@ function axes(ctx,x,y,right,top){
 }
 // [question, starting index, last index, draw]. Each caption is also a text alternative.
 const models={
+ n0:["给小熊装 4 颗纽扣。每按一下「＋」就从桌上放进一颗，够了就停。",0,5,({dot,box,txt},v)=>{
+   box(10,27,156,86,"#e6f0ff",10,blue);
+   for(let i=0;i<v;i++)dot(32+i*28,70,10,sea);
+   for(let i=0;i<5-v;i++)dot(202+i*28,70,10,sea);
+   txt(88,135,"蓝盒里");txt(258,135,"桌上");
+   return "盒里有 "+v+" 颗（"+"零一二三四五"[v]+"），桌上有 "+(5-v)+" 颗。"+
+     (v===4?"正好，停手。":v===5?"多拿了一颗。按一下「−」放回桌上。":"还没到四，再放一颗。");
+ }],
  n1:["从右边移几颗，刚好凑满一盒？",0,2,({dot,box,txt},v)=>{
    box(20,26,182,78,"#fff",10,sea);
    for(let i=0;i<10;i++)dot(42+i%5*34,48+34*Math.floor(i/5),12,i<8?sea:i<8+v?sun:"#eef3ee",i<8+v?"none":"#819f97");
@@ -357,6 +365,19 @@ const models={
      if(index<=v)txt(x+40,112,["谁","在哪里","做什么"][i],sea,13);
    });
    return ["先找做事的。这里是小鸭。","小鸭做什么？小鸭游泳。","小鸭在哪里游泳？在池塘里。"][v];
+ }],
+ e0:["每列一个字母。先猜下一行，再按「＋」揭开。按「−」可以盖回去。",0,3,({box,txt},v)=>{
+   const rows=[["大写","F","N"],["小写","f","n"],["字母名","/ef/","/en/"],["词首音","file  /f/","note  /n/"]];
+   rows.forEach(([label,left,right],i)=>{
+     const y=5+i*36;
+     txt(48,y+20,label);
+     [left,right].forEach((value,j)=>{
+       const x=94+j*124;
+       box(x,y,116,31,i>v?"#eef3ee":j?"#ffe3ab":wash);
+       txt(x+58,y+21,i>v?"？":value,ink,i<2?21:16);
+     });
+   });
+   return rows.slice(0,v+1).map(([label,a,b])=>label+"："+a+"、"+b).join("。")+"。";
  }],
  e8:["把中间的修饰语盖住，句子还读得通吗？",0,2,({box,txt,line},v)=>{
    box(15,35,85,39,wash);box(239,35,82,39,wash);box(104,35,131,39,v===1?"#d7dfdd":"#ffe6b8");
