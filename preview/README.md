@@ -33,7 +33,7 @@
 
 基础学习使用 Python 标准库和 SQLite。以下命令均在**仓库根目录**执行。
 
-- **课程制作与测试**需要本地 Node.js，已使用 Node.js 24 验证。内置讲义阅读和日常练习无需 Node.js。浏览器回归脚本另需 Windows 上的 Chrome。
+- **课程制作与测试**需要本地 Node.js，已使用 Node.js 24 验证。内置讲义阅读和日常练习无需 Node.js。浏览器回归另需 Chrome 或 Chromium，见[Windows 与 Linux 测试步骤](../CONTRIBUTING.md)。
 - **FSRS 间隔复习**使用仓库根目录的[锁定依赖](../requirements-fsrs.txt)，两个版本共享该依赖目录，各自使用独立数据库。未安装时可进行普通错题复习。需要时运行下面的命令，该命令访问包索引。
 
 ```powershell

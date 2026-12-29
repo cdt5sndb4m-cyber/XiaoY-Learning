@@ -10,11 +10,12 @@ import subprocess
 import sys
 import tempfile
 
+from 测试浏览器环境 import CREATE_NO_WINDOW, find_chrome
 import 测试鉴权 as actors
 from 测试学习系统 import app,run,stop,req
 
 ROOT=Path(__file__).resolve().parent
-CHROME=Path(os.environ["ProgramFiles"])/"Google/Chrome/Application/chrome.exe"
+CHROME=find_chrome()
 
 
 def week_fixture(db,base):
@@ -85,7 +86,7 @@ def offline_page(base,folder,args):
     path=folder/"离线续答.html"
     path.write_text(data["html"].replace("</body>",probe+"</body>"),encoding="utf8")
     result=subprocess.run(args+[path.as_uri()],cwd=folder,capture_output=True,timeout=90,
-        encoding="utf8",errors="replace",creationflags=subprocess.CREATE_NO_WINDOW,
+        encoding="utf8",errors="replace",creationflags=CREATE_NO_WINDOW,
         env={**os.environ,"TEMP":str(folder),"TMP":str(folder)})
     marker=re.search('data-test="([^"]+)"',result.stdout)
     assert result.returncode==0 and marker and marker.group(1)=="done",marker.group(1) if marker else "no offline file result"
@@ -339,7 +340,7 @@ def check(width,height,screen,courses=False,daily=False,packs=False,skills=False
                     capture=["--screenshot="+str(ROOT/f"{title}-{width}.png")]
                 p=subprocess.run(args+capture+[base+"/?stage="+stage+("&screen" if screen else "")],cwd=folder,timeout=90,
                              capture_output=True,encoding="utf-8",errors="replace",
-                             creationflags=subprocess.CREATE_NO_WINDOW,
+                             creationflags=CREATE_NO_WINDOW,
                              env={**os.environ,"TEMP":tmp,"TMP":tmp})
                 mark=re.search('data-audit="([^"]+)"',p.stdout)
                 status=mark.group(1) if mark else "no probe result"
