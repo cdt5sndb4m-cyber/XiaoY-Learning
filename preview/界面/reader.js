@@ -8,6 +8,11 @@ const Reader=(()=>{
  const jumps=()=>rows.filter(r=>r.kind==="section");
  const concepts=()=>rows.filter(r=>r.kind==="concept");
  const lookup=l=>rows.find(r=>r.line===l);
+ function goalFor(concept){
+   if(!concept.refs.length)return null;
+   const goal=lookup(concept.refs[0]);
+   return goal?.kind==="goal"?goal:null;
+ }
  const first=(r)=>concepts().find(x=>x.section===r.line)||r;
  function library(data){
    catalogue=data;
@@ -82,7 +87,10 @@ const Reader=(()=>{
    if(!jumps().length||jumps()[0].line>1)add({line:1,section:0},"导读","chapterLink");
    for(const r of rows){
      if(r.kind==="section")add(r,r.parts[0],"chapterLink");
-     if(r.kind==="concept")add(r,r.parts[0],"conceptLink");
+     if(r.kind==="concept"){
+       const goal=goalFor(r);
+       add(r,r.parts[0]+(goal?" · 目标："+Lecture.tier[goal.level]:""),"conceptLink");
+     }
    }
    const selected=area.querySelector("[aria-current]");
    if(selected&&area.scrollHeight>area.clientHeight)area.scrollTop=selected.offsetTop-area.clientHeight/3;
@@ -142,6 +150,10 @@ const Reader=(()=>{
      if(origin&&origin!=="L"+n){
        num.title=origin;
        if(n===focus.line)row.lastChild.append(node("small",origin,"physicalOrigin"));
+     }
+     if(n===focus.line&&r?.kind==="concept"){
+       const goal=goalFor(r);
+       if(goal)row.lastChild.append(node("br"),btn("查看目标原句 L"+goal.line,()=>select(goal),"lineRef"));
      }
      area.append(row);
    }

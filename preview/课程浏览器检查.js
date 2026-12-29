@@ -119,6 +119,15 @@
    }
    click('[data-book^="book."]');
    test($("sourceLocation").textContent.includes("v1")&&$("lessonLines").textContent.includes("纸桥上承载"),"new book");
+   const label="桥面 · 目标：必须掌握";
+   test(document.querySelector(".conceptLink").textContent===label&&document.querySelector(".jumpTree").textContent.includes(label),"goal in both trees");
+   click(".definition .lineRef");
+   test($("sourceLocation").textContent.endsWith("v1 · L2")&&document.querySelector(".definition").textContent.includes("学习目标：掌握 桥面"),"goal evidence");
+   $("sourceDialog").close();
+   Reader.open({title:"课程阅读",lecture:"# 课程阅读\n核心概念：附录：正文之后的补充材料。"});
+   test(document.querySelector(".conceptLink").textContent==="附录"&&!document.querySelector(".definition .lineRef"),"suggested level has no goal evidence");
+   $("sourceDialog").close();
+   click('[data-book^="book."]');
    click(".readerGo");
    await wait(()=>!busy&&$("pathGoal").value.startsWith("book.")&&$("taskAction").textContent==="开始诊断","target");
    $("taskRead").click();click(".readerGo");
