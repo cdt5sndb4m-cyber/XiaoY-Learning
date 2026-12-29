@@ -53,7 +53,62 @@ def upgrade():
     print("PASS 临时 0.6 结构升级，账号、草稿、交卷、复习卡和评价记录保持一致。")
 
 
+def due_retry():
+    """A missed scheduled review starts a new correction, even within the same second."""
+    with tempfile.TemporaryDirectory() as tmp:
+        server,t,base=run(Path(tmp)/"test.sqlite3")
+        def start(action):
+            path=req(base,"/api/dashboard")["path"]
+            assert path["next"]["action"]==action
+            return req(base,"/api/path/start",command(path))
+        def submit(p,answer):
+            return req(base,"/api/submit",dict(attempt_id=p["attempt_id"],revision=p["revision"],answers={qid:answer}))
+        def save(p,answer):
+            req(base,"/api/draft/save",dict(attempt_id=p["attempt_id"],revision=0,position=0,answers={qid:answer}))
+        try:
+            req(base,"/api/path/select",{"goal":"tile"})
+            first=start("起点诊断")
+            q,=first["questions"]
+            qid=q["id"]
+            assert submit(first,1)["score"]==0
+            good=submit(start("错题回忆"),0)
+            assert good["items"][0]["recovered"]
+            rating=dict(attempt_id=good["attempt_id"],question_id=qid,version=q["version"],rating=3)
+            due=req(base,"/api/rate",rating)["due_at"]
+            with (patch.object(app,"time") as clock,patch.object(app.learning,"time",clock),
+                  patch.object(app.retention,"time",clock)):
+                clock.time.return_value=due-1
+                clock.time_ns.side_effect=lambda:clock.time()*10**9
+                old=req(base,"/api/start",dict(course=q["course"],chapter=q["chapter"],count=1))
+                assert old["questions"]==[q]
+                save(old,0)
+                clock.time.return_value=due
+                paper=req(base,"/api/retention/start",dict(attempt_id=good["attempt_id"],plan_id=good["attempt_id"],
+                          question_id=qid,version=q["version"],due_at=due))
+                assert not paper.get("answers") and submit(paper,1)["reviews"][0]["status"]=="wrong"
+                previous=paper["attempt_id"]
+                for i,answer in enumerate((1,1,0)):
+                    action="错题回忆" if i==0 else "换种方法"
+                    retry=start(action)
+                    aid=retry["attempt_id"]
+                    assert aid not in (old["attempt_id"],previous) and not retry.get("answers")
+                    assert start(action)["attempt_id"]==aid
+                    save(retry,answer)
+                    resumed=start(action)
+                    assert resumed["attempt_id"]==aid and resumed["answers"]=={qid:answer}
+                    clock.time.return_value=due+i+1
+                    result=submit(resumed,answer)
+                    assert result["score"]==int(answer==0) and result["origin"]["attempt_id"]==previous
+                    assert all(d["attempt_id"]!=aid for d in req(base,"/api/dashboard")["drafts"])
+                    previous=aid
+                assert result["items"][0]["recovered"]
+                assert req(base,"/api/draft/open",{"attempt_id":old["attempt_id"]})["answers"]=={qid:0}
+                assert req(base,"/api/results/"+paper["attempt_id"])["reviews"][0]["status"]=="wrong"
+        finally:stop(server,t)
+
+
 def main():
+    if app.learning.available():due_retry()
     with tempfile.TemporaryDirectory(prefix="xiaoy_path_") as tmp:
         db=Path(tmp)/"test.sqlite3"
         server,t,base=run(db)

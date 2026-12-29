@@ -421,11 +421,38 @@ def result_details(c,result):
 def start_recommended(c,p):
     # Re-evaluate under the write transaction. Never accept client-supplied paper content.
     qs=latest(c)
-    path=paths.project(c,qs,learning.all_results(c),validate_question)
+    results=learning.all_results(c)
+    snapshot=learning.review_snapshot(c,results)
+    path=paths.project(c,qs,results,validate_question,snapshot)
     step=path["next"]
     if (not step or not step["question_id"] or type(p.get("version")) is not int or
             p!={"goal":path["goal"],**{k:step[k] for k in ("question_id","version","action")}}):
         raise DraftConflict("学习建议已变，请刷新后再试。")
+    key=(step["question_id"],step["version"])
+    if step["action"] in ("错题回忆","换种方法") and key in snapshot["cards"]:
+        aid=snapshot["seen"][key]["last_attempt"]
+        source=next(r for r in results if r["attempt_id"]==aid)
+        review=source
+        if step["action"]=="换种方法":
+            # Only continue a linked correction chain, not ordinary consecutive misses.
+            parents=dict(c.execute("""SELECT r.attempt_id,r.source_id FROM retry_origin r
+                JOIN attempt a ON a.id=r.attempt_id WHERE r.question_id=? AND r.source_version=?
+                AND a.mode='adaptive' AND a.started>=?""",(*key,snapshot["cards"][key]["due_at"])))
+            root=aid
+            while root in parents:root=parents.pop(root)
+            review=next((r for r in results if r["attempt_id"]==root),None) if root!=aid else None
+        if review and any(x["status"]=="wrong" and (x["answer"]["question_id"],x["answer"]["version"])==key
+                          for x in retention.matched(c,review)):
+            # Starts are second-granular. Resume only the retry linked to this missed review.
+            question=next(q for q in qs if learning.key(q)==key)
+            saved=c.execute("""SELECT r.attempt_id FROM retry_origin r
+                JOIN practice_draft d ON d.attempt_id=r.attempt_id JOIN attempt a ON a.id=r.attempt_id
+                WHERE r.source_id=? AND r.question_id=? AND r.source_version=? AND a.snapshot=?
+                AND a.started>=? ORDER BY d.updated_ns DESC LIMIT 1""",(aid,*key,j([question]),source["submitted"])).fetchone()
+            if saved:return draft(c,"open",{"attempt_id":saved[0]})
+            paper=create_attempt(c,"adaptive",question["course"],[question],now())
+            c.execute("INSERT INTO retry_origin VALUES(?,?,?,?)",(paper["attempt_id"],aid,*key))
+            return paper|{"retry":True}
     q=next(q for q in qs if q["id"]==step["question_id"])
     old=c.execute("""SELECT d.attempt_id FROM practice_draft d JOIN attempt a ON d.attempt_id=a.id
                      WHERE a.snapshot=? AND a.result IS NULL AND a.deadline IS NULL AND a.mode!='exam'
