@@ -30,7 +30,7 @@ const Studio=(()=>{
    for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));
    return btoa(s);
  }
- function editor(i){
+ function editor(i,name){
    const box=node("fieldset",undefined,"pairEditor"),type=node("select"),prompt=node("textarea"),opts=node("textarea");
    const key=input(),explain=node("textarea"),points=input(null,"number");
    type.append(new Option("单选","single"),new Option("判断","boolean"),new Option("全对多选","multiple"));
@@ -57,15 +57,18 @@ const Studio=(()=>{
      const kind=type.value,a=key.value.trim().toUpperCase();
      const options=kind==="boolean"?[]:opts.value.split("\n").map(x=>x.trim());
      const answers=a.split(/[，,、\s]+/);
-     if(!prompt.value.trim()||!explain.value.trim())throw Error("请为每道题填写题干和解析。");
-     if(kind==="boolean"&&!["对","错"].includes(a))throw Error("判断题请填写对或错。");
+     const at="「"+name+"」"+(i?"应用题":"诊断题")+" · ";
+     if(!prompt.value.trim()||!explain.value.trim())throw Error(at+"请填写题干和解析。");
+     if(kind==="boolean"&&!["对","错"].includes(a))throw Error(at+"判断题请填写对或错。");
      if(kind!=="boolean"&&(!answers.every(s=>/^[A-J]$/.test(s))||kind==="single"&&answers.length!==1))
-       throw Error("请用字母标明正确选项，例如 A 或 A,C。");
+       throw Error(at+"请用字母标明正确选项，例如 A 或 A,C。");
      const indexes=answers.map(x=>x.charCodeAt(0)-65);
      return {type:kind,prompt:prompt.value.trim(),options,explanation:explain.value.trim(),
        answer:kind==="boolean"?a==="对":kind==="single"?indexes[0]:indexes,points:Number(points.value)};
    }
-   return {box,fill,value};
+   // Count filled fields only. Preview still owns validation.
+   const filled=()=>[prompt,key,points,explain].every(x=>x.value.trim())&&(type.value==="boolean"||!!opts.value.trim());
+   return {box,fill,value,filled};
  }
  function mount(host){
    const shell=node("section",undefined,"studio");shell.id="studio";
@@ -82,7 +85,7 @@ const Studio=(()=>{
    function clear(){
      invalidate();draft=null;editors=[];review.replaceChildren();
    }
-   function importPair(pair){
+   function importPair(pair,name,group,track){
      const details=node("details"),fmt=node("select"),text=node("textarea"),upload=input(null,"file");
      fmt.append(new Option("Aiken","aiken"),new Option("GIFT","gift"),new Option("题库 JSON","json"));
      text.rows=5;text.placeholder="按诊断、应用顺序放入两道题。Aiken 和 GIFT 题目之间空一行。";
@@ -96,27 +99,53 @@ const Studio=(()=>{
          if(["aiken","gift","json"].includes(ext))fmt.value=ext;
        }catch(e){message(e.message,true)}
      };
+     const update=track(name,pair,group,details);
      const fill=button("转换并填入下方两题",async()=>{
        const rows=await api("/api/studio/questions",{format:fmt.value,text:text.value});
-       invalidate();pair.forEach((e,i)=>e.fill(rows[i]));details.open=false;
-       message("已填入题目。请检查选项和答案，补齐解析后预览。");
+       if(!review.contains(details))return;
+       invalidate();pair.forEach((e,i)=>e.fill(rows[i]));details.open=false;update();
+       message("已填入「"+name+"」的两题。请检查选项和答案，补齐解析后预览。");
      });
      details.append(node("summary","从题库填入两题 · Aiken / GIFT / JSON"),field("格式",fmt),upload,text,fill);
      return details;
    }
-   function reviewUnit(u,i,saved){
+   function questionProgress(summary,total){
+     const count=node("strong"),links=node("div",undefined,"actions");
+     count.textContent="练习已填 0 / "+total+" 组";
+     count.id="pairProgress";count.setAttribute("role","status");
+     summary.append(count,node("small","每组含诊断题和应用题。选文件后还需点「转换并填入下方两题」。这里只统计填写情况，仍需核对并生成预览。"),links);
+     return (name,pair,group,details)=>{
+       const jump=button("待补 · "+name,()=>{
+         details.querySelector("summary").focus({preventScroll:true});
+         details.scrollIntoView({block:"start"});
+       });
+       links.append(jump);
+       function update(){
+         const complete=pair.every(e=>e.filled());
+         if(complete===jump.hidden)return;
+         jump.hidden=complete;
+         const done=links.querySelectorAll("button[hidden]").length;
+         links.hidden=done===total;
+         count.textContent="练习已填 "+done+" / "+total+" 组";
+       }
+       group.addEventListener("input",update);
+       update();
+       return update;
+     };
+   }
+   function reviewUnit(u,i,saved,track){
      const box=node("article",undefined,"reviewUnit"),pair=[],confirm=check(
        "已核对「"+u.name+"」的教学重点、原句"+(u.level==="know"?"":"和两道题的依据"),"reviewUnit"+i);
      box.append(node("small",u.chapter+" · "+Lecture.tier[u.level]+" · 目标 L"+u.goal_line+" / 定义 L"+u.line),
        node("h3",u.name),node("p",u.quote,"unitQuote"));
      if(u.parents.length)box.append(node("small","先修 · "+u.parents.join("、")));
      if(u.level!=="know"){
-       pair.push(editor(0),editor(1));
+       pair.push(editor(0,u.name),editor(1,u.name));
        const group=node("div",undefined,"questionPair");
        const auto=saved?.questions||u.suggested||(draft.lecture.source===example?examplePair:null);
        if(u.suggested&&!saved)box.append(node("small","已带入上一版题目。请结合新讲义重新核对并修改。"));
        pair.forEach((e,k)=>{if(auto)e.fill(auto[k]);group.append(e.box)});
-       box.append(importPair(pair),group);
+       box.append(importPair(pair,u.name,group,track),group);
      }
      box.append(confirm.wrap);review.append(box);
      return ()=>{
@@ -157,7 +186,8 @@ const Studio=(()=>{
      }
      rawCheck.x.checked=false;
      review.append(rawCheck.wrap);
-     editors=d.units.map((u,i)=>reviewUnit(u,i,saved?.units[i]));
+     const track=questionProgress(summary,d.units.filter(u=>u.level!=="know").length);
+     editors=d.units.map((u,i)=>reviewUnit(u,i,saved?.units[i],track));
      review.append(button("生成发布预览",async()=>{
        if(!rawCheck.x.checked)throw Error("请核对全文和原始位置。");
        invalidate();
