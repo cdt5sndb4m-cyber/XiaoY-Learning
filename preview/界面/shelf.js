@@ -46,7 +46,7 @@ const tabs=[
   ["lessons","短课","read"],["books","读本","pages"],["routes","学习路线","map"],["sources","延伸资料","text"],["mine","我的书架","pin"]
 ];
 const clean=value=>String(value).normalize("NFKC").toLowerCase().replace(/[\s·，。！？、‘’“”《》]/gu,"");
-const starter=["n3","s2","e8","n12","r9","st14","i5","b10","cs15","r1","d8","ac16"];
+const starter=["n3","s2","e0","e8","n12","r9","st14","i5","b10","cs15","r1","d8","ac16"];
 const gradeAlias=["小一","小二","小三","小四","小五","小六","初一","初二","初三","高一","高二","高三","大一","大二","大三","大四"];
 const aliases={"高等数学":"高数 微积分","线性代数":"线代","语文":"语文 阅读","计算机":"计算机 编程","信息技术":"信息科技 编程","人工智能":"AI 机器学习","英语":"English"};
 const byId=items=>new Map(items.map(t=>[t.id,t]));
