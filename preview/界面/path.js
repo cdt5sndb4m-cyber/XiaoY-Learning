@@ -89,7 +89,7 @@ const Paths=(()=>{
    panel.hidden=false;
  }
  function evidence(e,i){
-   const label=(i?"应用":"诊断")+" · "+(e.due?"已到期":e.recovered?"已订正":e.state);
+   const label=(i?"应用":"诊断")+" · "+(e.recovered?"已订正":e.state)+(e.due?" · 已到期":"");
    const item=e.attempt_id?action(label,async()=>{
      if(busy||active)return;
      busy=true;
