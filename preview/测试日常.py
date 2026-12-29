@@ -59,6 +59,16 @@ def menu():
             if target:run.assert_called_once_with(*target)
             else:run.assert_not_called()
 
+    with patch("builtins.input",side_effect=["5","0"]),patch("builtins.print"),patch.object(center,"run_script") as run, \
+         patch.object(center.webbrowser,"open",return_value=True) as show:
+        assert center.main()==0
+        run.assert_not_called()
+        show.assert_called_once_with((center.ROOT/"小小Y自学资料库.html").as_uri(),new=2)
+    with patch("builtins.input",side_effect=["5","0"]),patch("builtins.print"), \
+         patch.object(center.webbrowser,"open",return_value=False):
+        assert center.main()==0
+
+
 def drain_requests():
     """Closing the test server must finish existing reads before removing either database."""
     with tempfile.TemporaryDirectory(prefix="xiaoy-drain-") as tmp:

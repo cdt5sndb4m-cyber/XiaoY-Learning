@@ -5,7 +5,7 @@ const Today=(()=>{
  const has=d=>formal(d)||Object.values(d?.practice||{}).some(Boolean);
  const key=d=>({day:d.day,revision:d.revision,answers:d.answers,retells:d.retells,practice:d.practice});
  const count=d=>[d.answers?"作答 "+d.answers+" 次":"",d.pending?d.pending+" 次待批":"",d.retells?"再讲 "+d.retells+" 次":"",
-   ...Object.entries({picture:"图解还原",scene:"新情境",retry:"指导再练",checked:"核对",lab:"实验足迹"}).map(([key,name])=>
+   ...Object.entries({picture:"图解还原",scene:"新情境",retry:"指导再练",checked:"核对",lab:"实验足迹",shelf:"资料库自查与订正"}).map(([key,name])=>
       d.practice?.[key]?name+" "+d.practice[key]+" 次":"")].filter(Boolean).join("　·　");
  let choice=null,scope=null,data=null,timer,submitted=null;
  function tasks(d){
@@ -45,6 +45,8 @@ const Today=(()=>{
        x.skill+" · 换个情境","到了约好的时间。先合上旧答卷，试一道没做过的题。",
        "写下这次的判断依据，交卷后再回看之前的约定。",method?"去做新题":"去换题",()=>method?Method.open(x.source_id,x.round):Transfer.open(x.practice_id));
    }
+   if(d.shelf?.next)add("shelf-"+d.shelf.next.id,"资料库 · 到时换题",d.shelf.next.title,
+     "先凭记忆选一次，再回到例子里找理由。","完成一道换题就好。","做一道换题",()=>window.XYShelfHost.jump(d.shelf.next,1));
    for(const x of d.pictures||[]){
      if(!["waiting","clock"].includes(x.stage))add("picture-"+x.id,"隔天还原 · "+x.skill,PictureRecall.title(x),
        x.stage==="first"?"距离约定已满 24 小时。先不看图，也不看选项。":"上一步已保存。接着上次的位置，完成这一幅图。",
@@ -176,7 +178,7 @@ const Today=(()=>{
    data=d;paint(d);strip(d);drawFinish();
    clearTimeout(timer);
    const stamp=Math.floor(Date.now()/1000),user=currentAccount.id,midnight=(Math.floor((stamp+28800)/86400)+1)*86400-28800;
-   const times=[midnight,...(d.picture_coach?.items||[]).filter(x=>!x.paused).map(x=>x.due),...(d.pictures||[]).map(x=>x.due),d.learning.next_due,d.recall?.upcoming,...d.methods.map(m=>m.due),...d.transfers.map(m=>m.due)].filter(x=>x>stamp);
+   const times=[midnight,d.shelf?.upcoming,...(d.picture_coach?.items||[]).filter(x=>!x.paused).map(x=>x.due),...(d.pictures||[]).map(x=>x.due),d.learning.next_due,d.recall?.upcoming,...d.methods.map(m=>m.due),...d.transfers.map(m=>m.due)].filter(x=>x>stamp);
    timer=setTimeout(async()=>{
      if(currentAccount?.id!==user||active)return;
      try{const fresh=await api("/api/dashboard");if(!busy&&!active&&user===currentAccount?.id&&data===d)renderToday(fresh)}catch{/* Manual refresh remains available. */}

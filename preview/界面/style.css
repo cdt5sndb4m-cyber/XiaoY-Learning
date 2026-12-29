@@ -53,9 +53,9 @@ body{overflow-wrap:anywhere}
  .sidebar{max-width:100%}
 }
 .navShort{display:none}
-@media(max-width:610px){
+@media(max-width:740px){
  .navLong{display:none}.navShort{display:inline}
- .sidebar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:4px 0 7px;overflow:visible}
+ .sidebar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:4px 0 7px;overflow:visible}
  .nav-button{min-width:0;padding:7px 2px;justify-content:center}
 }
 #inviteResult button{display:block;margin-top:12px}

@@ -15,7 +15,7 @@ new=(stage/"index.html").read_text(encoding="utf-8-sig");js=(stage/"app.js").rea
 assert set(re.findall(r'\$\("([^"]+)"\)',js))<=ids(new),"New JS missing element"
 with tempfile.TemporaryDirectory(prefix="ylearn_ui04_") as td:
  d=Path(td);(d/"界面").mkdir();(d/"内容").mkdir()
- for f in ("index.html","app.js","drafts.js","path.js","style.css","studio.js","lecture.js","reader.js","course.css","daily.js","daily.css","skills.js","skills.css","retention.js","retention.css","guide.js","guide.css","inquiry.js","inquiry.css","recall.js","recall.css","trial.js","trial.css","priority.js","priority.css","transfer.js","transfer.css","confidence.js","confidence.css","method.js","method.css","today.js","today.css","visual.js","visual.css","picture.js","picture.css","compare.js","compare.css","packages.js","packages.css"):
+ for f in ("index.html","shelf.html","shelf.css","shelf-models.js","shelf.js","shelf-host.js","app.js","drafts.js","path.js","style.css","studio.js","lecture.js","reader.js","course.css","daily.js","daily.css","skills.js","skills.css","retention.js","retention.css","guide.js","guide.css","inquiry.js","inquiry.css","recall.js","recall.css","trial.js","trial.css","priority.js","priority.css","transfer.js","transfer.css","confidence.js","confidence.css","method.js","method.css","today.js","today.css","visual.js","visual.css","picture.js","picture.css","compare.js","compare.css","packages.js","packages.css"):
   shutil.copyfile(stage/f,d/"界面"/f)
   if f.endswith(".js"):subprocess.run(["node","--check",str(stage/f)],check=True,capture_output=True)
  route=(stage/"path.js").read_text(encoding="utf-8-sig")
@@ -30,12 +30,15 @@ with tempfile.TemporaryDirectory(prefix="ylearn_ui04_") as td:
  harness=r'''
 const vm=require("vm"),assert=require("assert"),fs=require("fs");
 function el(){return {hidden:false,disabled:false,classList:{toggle(k,v){this[k]=v}},setAttribute(k,v){this[k]=v},removeAttribute(k){delete this[k]},focus(){},scrollIntoView(){},querySelector(){return null}}}
-const panels=["today","courses","practice","records","data"].map(id=>Object.assign(el(),{dataset:{panel:id}}));
+const panels=["today","shelf","courses","practice","records","data"].map(id=>Object.assign(el(),{dataset:{panel:id}}));
 const buttons=panels.map(p=>Object.assign(el(),{dataset:{go:p.dataset.panel}}));
 const elements={appNav:{querySelectorAll:()=>buttons},questionPosition:el(),prevQuestion:el(),nextQuestion:el(),q0:el(),q1:el(),q2:el(),jump0:el(),jump1:el(),jump2:el()};
 const c=vm.createContext({$:k=>elements[k]||null,document:{querySelectorAll:()=>panels},window:{scrollTo(){}},active:{questions:[{}, {}, {}]},activeIndex:0,currentPanel:"today",updateProgress(){}});
 vm.runInContext(fs.readFileSync(process.argv[2],"utf8"),c);vm.runInContext("choosePanel('courses',false);showQuestion(1,false)",c);
-assert(!panels[1].hidden&&panels[0].hidden&&buttons[1]["aria-current"]==="page");
+assert(!panels[2].hidden&&panels[0].hidden&&buttons[2]["aria-current"]==="page");
+c.window.XYShelfHost={enter(){c.visits=(c.visits||0)+1}};
+vm.runInContext("choosePanel('shelf',false)",c);
+assert(c.visits===1&&!panels[1].hidden&&panels[2].hidden&&buttons[1]["aria-current"]==="page");
 assert(elements.q0.hidden&&!elements.q1.hidden&&elements.q2.hidden&&elements.jump1["aria-current"]==="step");
 assert(!elements.prevQuestion.disabled&&!elements.nextQuestion.disabled);
 vm.runInContext("showQuestion(2,false)",c);assert(elements.nextQuestion.disabled&&elements.q2.hidden===false);

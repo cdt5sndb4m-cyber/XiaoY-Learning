@@ -1,0 +1,1336 @@
+[
+  {
+    "id": "cycle",
+    "title": "水循环里的云",
+    "author": "美国地质调查局 · 水科学学校",
+    "kind": "英汉节译",
+    "zh": "高空中较低的气温使水蒸气重新变成微小的液态水滴，形成云。",
+    "guide": "在图上从海面出发，沿箭头找两次水改变状态的地方。",
+    "url": "https://water.usgs.gov/edu/watercycle-kids-beg.html",
+    "original": "The colder temperatures high in the atmosphere cause the water vapor to turn back into tiny liquid water droplets—the clouds.",
+    "terms": [
+      [
+        "water vapor",
+        "水蒸气"
+      ],
+      [
+        "droplet",
+        "小水滴"
+      ]
+    ],
+    "example": "海面的液态水变成看不见的水蒸气，叫蒸发。空气上升变冷，水蒸气变成小水滴，叫凝结。雨滴从云里落下来时，水可以一直是液态。"
+  },
+  {
+    "id": "evap",
+    "title": "蒸发与水循环",
+    "author": "美国地质调查局 · 水科学学校",
+    "kind": "英汉节译",
+    "zh": "蒸发是液态水变成气态水（水蒸气）的过程。",
+    "guide": "想一想，没烧开的水怎么也会越来越少？",
+    "url": "https://www.usgs.gov/water-science-school/science/evaporation-and-water-cycle",
+    "original": "Evaporation is the process that changes liquid water to gaseous water (water vapor).",
+    "terms": [
+      [
+        "evaporation",
+        "蒸发"
+      ],
+      [
+        "liquid",
+        "液态的"
+      ]
+    ],
+    "example": "湿衣服挂在屋里也能干。水面上总有一部分水分子能跑到空气里。风带走附近的水蒸气，通常会让衣服干得更快。"
+  },
+  {
+    "id": "quake",
+    "title": "地震是怎样发生的",
+    "author": "美国地质调查局",
+    "kind": "英汉节译",
+    "zh": "当地球的两个岩块突然彼此错动，就发生了地震。",
+    "guide": "对照原图找两块岩石接触的面，区分平时的缓慢运动与突然错动。",
+    "url": "https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes",
+    "original": "An earthquake is what happens when two blocks of the earth suddenly slip past one another.",
+    "terms": [
+      [
+        "earthquake",
+        "地震"
+      ],
+      [
+        "slip",
+        "滑动"
+      ]
+    ],
+    "example": "两块岩石接触的面叫断层面。两侧岩体缓慢移动时，接触处可能暂时卡住。积累的应力让它突然滑动时，能量以地震波的形式向外传播。"
+  },
+  {
+    "id": "season",
+    "title": "季节从哪里来",
+    "author": "美国航空航天局 · 太空小站",
+    "kind": "英汉节译",
+    "zh": "地球的自转轴有倾斜，因而有了季节。",
+    "guide": "观察公转轨道上两个相对的位置，比较同一半球的日照方向。",
+    "url": "https://spaceplace.nasa.gov/seasons/en/",
+    "original": "Earth's tilted axis causes the seasons.",
+    "terms": [
+      [
+        "tilted",
+        "倾斜的"
+      ],
+      [
+        "axis",
+        "轴"
+      ]
+    ],
+    "example": "以北半球为例。六月前后，北极一端朝向太阳，北半球许多地方正午太阳较高、白昼较长。十二月前后，情况相反。南半球的季节也与北半球相反。"
+  },
+  {
+    "id": "gravity",
+    "title": "引力是什么",
+    "author": "美国航空航天局 · 太空小站",
+    "kind": "英汉节译",
+    "zh": "引力让所有行星沿着各自的轨道绕太阳运行。",
+    "guide": "补画行星原先运动的方向，想想没有引力时它会往哪里走。",
+    "url": "https://spaceplace.nasa.gov/what-is-gravity/en/",
+    "original": "The force of gravity keeps all of the planets in orbit around the sun.",
+    "terms": [
+      [
+        "gravity",
+        "引力"
+      ],
+      [
+        "orbit",
+        "轨道"
+      ]
+    ],
+    "example": "在轨道上的某一点画一条沿运动方向的切线。如果所有外力突然消失，行星会从这里沿切线匀速直行。太阳的引力使它不断改变运动方向。"
+  },
+  {
+    "id": "carbon",
+    "title": "碳循环的快与慢",
+    "author": "美国航空航天局 · 地球观测站",
+    "kind": "英汉节译",
+    "zh": "碳在不同储存库之间流动，这种交换称为碳循环。碳循环有快的部分，也有慢的部分。",
+    "guide": "各举一个碳在短时间内移动和长时间储存的例子。",
+    "url": "https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle/",
+    "original": "Carbon flows between each reservoir in an exchange called the carbon cycle, which has slow and fast components.",
+    "terms": [
+      [
+        "reservoir",
+        "储存库"
+      ],
+      [
+        "carbon cycle",
+        "碳循环"
+      ]
+    ],
+    "example": "一片叶子吸收空气中的二氧化碳，碳进入新制造的糖里，这可以很快发生。另一些碳进入石灰岩后，可能在那里停留数百万年。"
+  },
+  {
+    "id": "pollinate",
+    "title": "什么是传粉者",
+    "author": "美国国家公园管理局",
+    "kind": "英汉节译",
+    "zh": "凡是能帮助花粉从花的一个部位转移到另一个部位的，都可称为传粉者。",
+    "guide": "看一看访花动物的身体哪个部位可能沾到花粉。",
+    "url": "https://www.nps.gov/subjects/pollinators/what-is-a-pollinator.htm",
+    "original": "A pollinator is anything that helps move pollen from one part of a flower to another.",
+    "terms": [
+      [
+        "pollen",
+        "花粉"
+      ],
+      [
+        "pollinator",
+        "传粉者"
+      ]
+    ],
+    "example": "例如蜜蜂钻进花里取食，背部的绒毛碰到花药，沾上花粉。它再去另一朵同种花时，部分花粉可能碰到柱头。"
+  },
+  {
+    "id": "coral",
+    "title": "珊瑚是动物还是植物",
+    "author": "美国国家海洋和大气管理局 · 海洋服务局",
+    "kind": "英汉节译",
+    "zh": "珊瑚是固着生活的动物，仿佛在海底扎了根。",
+    "guide": "找一条关于珊瑚如何取食的证据，别只凭外形分类。",
+    "url": "https://oceanservice.noaa.gov/facts/coral.html",
+    "original": "Corals are sessile animals that \"take root\" on the ocean floor.",
+    "terms": [
+      [
+        "sessile",
+        "固着生活的"
+      ],
+      [
+        "ocean floor",
+        "海底"
+      ]
+    ],
+    "example": "把一小只珊瑚虫放大看，口的周围长着触手，能捕捉浮游动物。有些珊瑚还从共生藻类获得营养。固定在一处并不妨碍它是动物。"
+  },
+  {
+    "id": "current",
+    "title": "海水为什么会流动",
+    "author": "美国国家海洋和大气管理局 · 海洋服务局",
+    "kind": "英汉节译",
+    "zh": "洋流描述的是海水从一个地方流向另一个地方的运动。",
+    "guide": "在原文中找出风和密度差分别能怎样推动海水。",
+    "url": "https://oceanservice.noaa.gov/facts/current.html",
+    "original": "Oceanic currents describe the movement of water from one location to another.",
+    "terms": [
+      [
+        "ocean current",
+        "洋流"
+      ],
+      [
+        "density",
+        "密度"
+      ]
+    ],
+    "example": "风吹过海面，会把运动传给表层的水。温度和盐度会影响海水密度，较密的海水可以下沉，别处的水来补充，形成更深层的流动。"
+  },
+  {
+    "id": "tide",
+    "title": "潮汐是什么",
+    "author": "美国国家海洋和大气管理局 · 海洋服务局",
+    "kind": "英汉节译",
+    "zh": "潮汐由月球和太阳的引力作用引起。",
+    "guide": "在同一地点比较一天中不同时刻的水位，分清潮位高低与海水流向。",
+    "url": "https://oceanservice.noaa.gov/facts/tides.html",
+    "original": "Tides are caused by gravitational pull of the moon and the sun.",
+    "terms": [
+      [
+        "tide",
+        "潮汐"
+      ],
+      [
+        "gravitational pull",
+        "引力"
+      ]
+    ],
+    "example": "岸上的水尺从 1 米升到 2 米，能说明这段时间水位升高。要判断水往东还是往西流，还要看漂浮物的运动或流速仪的读数。"
+  },
+  {
+    "id": "archive",
+    "title": "如何读一手史料",
+    "author": "美国国家档案与文件署",
+    "kind": "英汉节译",
+    "zh": "认识这份材料。观察它的组成部分。试着理解它。把它作为历史证据来使用。",
+    "guide": "拿一张旧车票，先读清日期、地名和票价，再写它能证明什么、不能证明什么。",
+    "url": "https://www.archives.gov/education/lessons/worksheets",
+    "original": "Meet the document. Observe its parts. Try to make sense of it. Use it as historical evidence.",
+    "terms": [
+      [
+        "document",
+        "文献或文件"
+      ],
+      [
+        "historical evidence",
+        "史料证据"
+      ]
+    ],
+    "example": "例如一张票面写着「5 月 2 日，甲站至乙站，8 元」。可以确认这张票记载的日期、区间和价格。单凭它还无法确认谁坐了车、车有没有准点到。"
+  },
+  {
+    "id": "mean",
+    "title": "怎样描述一组数据的中心",
+    "author": "美国国家标准与技术研究院 · 统计工程手册",
+    "kind": "英汉节译",
+    "zh": "把所有数据值相加，再除以数据的个数，就得到算术平均数。",
+    "guide": "把一组数中最大的数再放大十倍，比较平均数和中位数谁变得更多。",
+    "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm",
+    "original": "the mean is the sum of the data points divided by the number of data points.",
+    "terms": [
+      [
+        "mean",
+        "算术平均数"
+      ],
+      [
+        "data point",
+        "数据点"
+      ]
+    ],
+    "example": "试用 2、3、4。平均数和中位数都是 3。把 4 换成 40，平均数是 45÷3＝15，中间位置仍然是 3。这里平均数变得更多。"
+  },
+  {
+    "id": "gdp",
+    "title": "国内生产总值是什么",
+    "author": "美国经济分析局",
+    "kind": "英汉节译",
+    "zh": "在美国境内生产的最终产品和服务的价值，就是美国的国内生产总值。",
+    "guide": "留意「最终」二字。想一想，面包的价格中是否已经包含面粉的价值。",
+    "url": "https://www.bea.gov/resources/learning-center/what-to-know-gdp",
+    "original": "The value of the final goods and services produced in the United States is the gross domestic product.",
+    "terms": [
+      [
+        "final goods",
+        "最终产品"
+      ],
+      [
+        "gross domestic product",
+        "国内生产总值"
+      ]
+    ],
+    "example": "假设面粉卖给面包店 3 元，面包卖给顾客 8 元。按最终产品计，记 8 元。再加一次 3 元就把同一份面粉算了两遍。这个例子只看这条生产链。"
+  },
+  {
+    "id": "frac",
+    "title": "分数比较需要同一个整体",
+    "author": "Illustrative Mathematics 数学任务库",
+    "kind": "英文要点中译",
+    "zh": "比较分数时，先约定同样大的整体。分子相同时，整个单位分得越细，每一份越小。",
+    "guide": "先画两张同样大的纸，再把其中一张换大，看看哪些比较不能直接用了。",
+    "url": "https://tasks.illustrativemathematics.org/content-standards/3/NF/A/3/tasks/2108",
+    "terms": [
+      [
+        "whole",
+        "整体"
+      ],
+      [
+        "denominator",
+        "分母"
+      ]
+    ],
+    "example": "同样长的两条 12 厘米纸带，二分之一是 6 厘米，三分之一是 4 厘米。若第二条改成 24 厘米，它的三分之一就有 8 厘米。分数的大小没变，取到的实际长度变了。"
+  },
+  {
+    "id": "motion",
+    "title": "从一段路的速度到一瞬间的速度",
+    "author": "马修·布恩斯 · 主动学微积分",
+    "kind": "英文要点中译",
+    "zh": "把计算平均速度的时间间隔不断缩短，就能从平均速度逐步过渡到瞬时速度。",
+    "guide": "画出位置随时间变化的曲线，把割线的两端慢慢靠拢。",
+    "url": "https://activecalculus.org/single/sec-1-1-vel.html",
+    "terms": [
+      [
+        "average velocity",
+        "平均速度"
+      ],
+      [
+        "instantaneous velocity",
+        "瞬时速度"
+      ]
+    ],
+    "example": "假设位置是时间的平方，时间用秒、位置用米。从 2 秒到 3 秒，平均速度是 5 米每秒。把终点改到 2.1 秒，得到 4.1 米每秒。继续靠拢，割线斜率趋近 4。"
+  },
+  {
+    "id": "vectors",
+    "title": "把向量想成一支箭",
+    "author": "佐治亚理工学院 · 交互式线性代数",
+    "kind": "英文要点中译",
+    "zh": "也可以把向量理解为两个点之差，或从一个点指向另一个点的箭头。",
+    "guide": "在纸上同时平移起点和终点，比较它们的坐标差。",
+    "url": "https://textbooks.math.gatech.edu/ila/vectors.html",
+    "terms": [
+      [
+        "vector",
+        "向量"
+      ],
+      [
+        "component",
+        "分量"
+      ]
+    ],
+    "example": "起点 (1, 2)，终点 (4, 6)，终点减起点得 (3, 4)。都向右移 2 格，变成 (3, 2) 和 (6, 6)。再减一次仍是 (3, 4)，方向和长度都没变。"
+  },
+  {
+    "id": "thesis",
+    "title": "中心论点要具体到什么程度",
+    "author": "普渡大学在线写作中心",
+    "kind": "英文要点中译",
+    "zh": "中心论点要具体，范围应限于正文实际讨论、并有明确证据支持的内容。",
+    "guide": "为自己的论点圈出对象、情境和范围，删去没有证据的推广。",
+    "url": "https://owl.purdue.edu/owl/general_writing/the_writing_process/thesis_statement_tips.html",
+    "terms": [
+      [
+        "thesis statement",
+        "中心论点"
+      ],
+      [
+        "evidence",
+        "证据"
+      ]
+    ],
+    "example": "如果只调查了本班一周的借书记录，可以写「本班本周借出的书里，科普类最多」。把「全校学生一直最爱科普书」删掉，因为一周的记录只涉及本班，借阅次数也未必代表偏好。"
+  },
+  {
+    "id": "cite",
+    "title": "转述为什么还需要注明出处",
+    "author": "普渡大学在线写作中心",
+    "kind": "英文要点中译",
+    "zh": "转述是用自己的话表达原材料的一段意思。转述时同样需要注明原始来源。",
+    "guide": "先合上原文转述，再核对原意和出处。引用别人的原话时标出引号。",
+    "url": "https://owl.purdue.edu/owl/research_and_citation/using_research/quoting_paraphrasing_and_summarizing/index.html",
+    "terms": [
+      [
+        "paraphrase",
+        "转述"
+      ],
+      [
+        "source",
+        "来源"
+      ]
+    ],
+    "example": "假设校报第 3 页写「周五闭馆」。可以转述为「本周五图书馆不开放（本周校报，第 3 页）」。换了说法仍要标明消息来自哪里，先确认原文说的就是本周五。"
+  },
+  {
+    "id": "argue",
+    "title": "主张要怎样得到支持",
+    "author": "北卡罗来纳大学教堂山分校写作中心",
+    "kind": "英文要点中译",
+    "zh": "学术写作中的论证通常是先提出一个主张，再提供支持它的证据。",
+    "guide": "在证据旁补一句「这说明……」，检查能否接回主张。",
+    "url": "https://writingcenter.unc.edu/tips-and-tools/argument/",
+    "terms": [
+      [
+        "claim",
+        "主张"
+      ],
+      [
+        "argument",
+        "论证"
+      ]
+    ],
+    "example": "主张「午间还要多开一个窗口」。证据「午间有 20 人排队」还缺一步。再补「现有窗口午休前只能再服务 12 人」，就能解释为什么需要增加服务能力。"
+  },
+  {
+    "id": "simple",
+    "title": "经常做的事怎么说",
+    "author": "英国文化教育协会 · 英语学习",
+    "kind": "英文要点中译",
+    "zh": "可以用一般现在时来谈论我们经常做的事。",
+    "guide": "把主语从「我」换成「她」，再检查动词的形式。",
+    "url": "https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/present-simple",
+    "terms": [
+      [
+        "present simple",
+        "一般现在时"
+      ],
+      [
+        "subject",
+        "主语"
+      ]
+    ],
+    "example": "I walk to school.（我步行上学。）换成 She walks to school.（她步行上学。）主语换成第三人称单数，肯定句里的 walk 变成 walks。"
+  },
+  {
+    "id": "relative",
+    "title": "哪一个人，哪一件事",
+    "author": "英国文化教育协会 · 英语学习",
+    "kind": "英文要点中译",
+    "zh": "限定性定语从句补充辨认人或事物所需的信息，告诉读者说的是哪一个。",
+    "guide": "试着遮住从句。如果无法再确定是哪一个，就找到了它的作用。",
+    "url": "https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar/relative-clauses-defining-relative-clauses",
+    "terms": [
+      [
+        "relative clause",
+        "定语从句"
+      ],
+      [
+        "defining",
+        "起限定作用的"
+      ]
+    ],
+    "example": "The girl who wears glasses is May.（戴眼镜的女孩是梅。）画面里有三位女孩，只有一位戴眼镜。盖住 who wears glasses（戴眼镜的），就少了认出她的线索。"
+  },
+  {
+    "id": "recall",
+    "title": "从记忆中取出知识",
+    "author": "学习科学家团队",
+    "kind": "英文要点中译",
+    "zh": "提取练习就是从记忆里重新构建先前学过的东西，在此刻把它想一遍。",
+    "guide": "先关上讲义画一个草图，再翻开对照，用另一种颜色补漏。",
+    "url": "https://www.learningscientists.org/blog/2016/6/23-1",
+    "terms": [
+      [
+        "retrieval",
+        "提取"
+      ],
+      [
+        "memory",
+        "记忆"
+      ]
+    ],
+    "example": "例如画水循环，先凭记忆连出海面、云和雨。翻开原图才想起云是小水滴，就把「水蒸气凝结」补在箭头旁。下次先试着讲清这一小段。"
+  },
+  {
+    "id": "spacing",
+    "title": "把练习分到不同日子",
+    "author": "学习科学家团队",
+    "kind": "英文要点中译",
+    "zh": "间隔练习把学习分散到一段时间里，每次学一部分，和考前一次性密集复习不同。",
+    "guide": "把下一次短练放到明天，先凭记忆答，再检查。",
+    "url": "https://www.learningscientists.org/blog/2016/7/21-1",
+    "terms": [
+      [
+        "spaced practice",
+        "间隔练习"
+      ],
+      [
+        "session",
+        "一次练习"
+      ]
+    ],
+    "example": "今天算出 8＋5，明天合上书算 9＋6。先说要拿几个凑十，再核对 9＋1＋5＝15。若仍卡在拆数，给自己留一道同类题，过几天再做。"
+  },
+  {
+    "id": "cost",
+    "title": "做选择时放弃了什么",
+    "author": "圣路易斯联邦储备银行 · 经济教育",
+    "kind": "英文要点中译",
+    "zh": "机会成本指作出选择时，放弃的其他可行选项中价值最高的那一个。",
+    "guide": "列出两个无法同时完成的活动，并说明为什么只算其中最好的替代项。",
+    "url": "https://www.stlouisfed.org/education/economic-lowdown-podcast-series/episode-1-opportunity-cost",
+    "terms": [
+      [
+        "opportunity cost",
+        "机会成本"
+      ],
+      [
+        "alternative",
+        "备选方案"
+      ]
+    ],
+    "example": "假设周六这一小时只能做一件事。你选了排练，剩下的选择里你更喜欢打球，其次是看电影。机会成本是放弃打球的价值，因为即便不排练，也只能选其中一项。"
+  },
+  {
+    "id": "supply",
+    "title": "价格变化与供给量",
+    "author": "圣路易斯联邦储备银行 · 经济教育",
+    "kind": "英文要点中译",
+    "zh": "在其他条件不变的情况下，较高的价格通常对应较大的供给量。",
+    "guide": "辨认变化的是商品本身的价格，还是影响整条曲线的生产成本。",
+    "url": "https://www.stlouisfed.org/education/economic-lowdown-podcast-series/episode-7-supply",
+    "terms": [
+      [
+        "supply",
+        "供给"
+      ],
+      [
+        "quantity supplied",
+        "供给量"
+      ]
+    ],
+    "example": "面包售价上升，原料和设备等条件不变，观察的是原供给曲线上另一个点。面粉涨价时，在相同售价下商家可能愿意少卖，整条供给曲线会向左移。"
+  },
+  {
+    "id": "functions",
+    "title": "输入怎样对应输出",
+    "author": "OpenStax · 代数与三角学",
+    "kind": "英文要点中译",
+    "zh": "若每个允许的输入都只对应一个输出，这种关系就是函数。不同输入可以共用同一个输出。",
+    "guide": "做一张两列表格，先查同一输入有没有两个不同的输出。",
+    "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/3-1-functions-and-function-notation",
+    "terms": [
+      [
+        "input",
+        "输入"
+      ],
+      [
+        "output",
+        "输出"
+      ]
+    ],
+    "example": "写三行「1→4、2→4、3→9」。每个输入只有一个去处，所以可以是函数。再加「2→7」，输入 2 同时指向 4 和 7，就不符合函数的要求。"
+  },
+  {
+    "id": "moon",
+    "title": "月相与我们看到的亮面",
+    "author": "美国航空航天局 · 月球科学",
+    "kind": "英文要点中译",
+    "zh": "月球绕地球运动，我们看到的受光部分随相对位置而改变，由此形成不同月相。",
+    "guide": "在月相图中找上弦和下弦，比较月面亮区。",
+    "url": "https://science.nasa.gov/moon/moon-phases/",
+    "terms": [
+      [
+        "first quarter",
+        "上弦月"
+      ],
+      [
+        "last quarter",
+        "下弦月"
+      ]
+    ],
+    "example": "上弦和下弦看起来都约有半个圆面发亮。在同一观察地点、同一朝向的示意图上，两者亮在相反的半边。上弦之后亮面逐渐变大，下弦之后逐渐变小。"
+  },
+  {
+    "id": "prob",
+    "title": "看见统计 · 基础概率",
+    "author": "布朗大学 · 看见统计",
+    "kind": "中文互动",
+    "zh": "通过硬币和随机试验观察频率如何变化，区分短期结果与长期趋势。",
+    "guide": "先猜十次中会有几个正面，再多做几轮比较。",
+    "url": "https://seeing-theory.brown.edu/basic-probability/cn.html",
+    "example": "十次中猜五次正面是合理的起点。实际可能是三次，也可能七次。若共试了 100 次，得到 52 次正面，频率就是 52÷100＝0.52。公平硬币也不保证每十次刚好平分。"
+  },
+  {
+    "id": "stats",
+    "title": "看见统计 · 从概率到回归",
+    "author": "布朗大学 · 看见统计",
+    "kind": "中文互动",
+    "zh": "依次探索概率、分布、统计推断和回归。选择一个图形，改变条件观察结果。",
+    "guide": "学条件概率时，先缩小观察范围，再数这个范围内符合要求的结果。",
+    "url": "https://seeing-theory.brown.edu/cn.html",
+    "example": "10 张卡里有 6 张蓝卡，其中 2 张带星。已知抽到蓝卡，再问有星的可能性，就从 6 张里数，得到 2/6＝1/3。如果仍从全部 10 张里数，就忽略了已知的条件。"
+  },
+  {
+    "id": "python",
+    "title": "用 Python 当计算器",
+    "author": "Python 软件基金会 · 中文文档",
+    "kind": "中文原页",
+    "zh": "从数字、文本和列表开始，先读懂输入与结果，再改一个值试算。",
+    "guide": "比较普通除法与整除，记下两种结果表示的含义。",
+    "url": "https://docs.python.org/zh-cn/3/tutorial/introduction.html",
+    "example": "在 Python 中，7 / 2 得到 3.5，7 // 2 得到 3。把 7 颗球每 2 颗装一盒，能装满 3 盒，7 % 2 得到剩下的 1 颗。注意 // 对负数也向下取整。"
+  },
+  {
+    "id": "loop",
+    "title": "分支、循环和函数",
+    "author": "Python 软件基金会 · 中文文档",
+    "kind": "中文原页",
+    "zh": "从条件判断走到遍历和函数。每次只处理一种控制结构。",
+    "guide": "用三个数据手算循环过程，再和程序输出对照。",
+    "url": "https://docs.python.org/zh-cn/3/tutorial/controlflow.html",
+    "example": "总数先写 0，依次读入 2、5、1。每读一个就加一次，总数依次变成 2、7、8。在循环里打印会看到这三个数，循环结束后只打印一次就看到 8。"
+  },
+  {
+    "id": "list",
+    "title": "列表、字典和集合",
+    "author": "Python 软件基金会 · 中文文档",
+    "kind": "中文原页",
+    "zh": "比较按位置取值、按键查找和只关心是否出现的三类任务。",
+    "guide": "给一张重复的名单选一种结构，并说明需要保留哪些信息。",
+    "url": "https://docs.python.org/zh-cn/3/tutorial/datastructures.html",
+    "example": "名单是「小雨、小林、小雨」。保留报名顺序用列表。只查谁来过用集合，小雨只出现一次。若还要知道每人来几次，用字典记「小雨 2、小林 1」。"
+  },
+  {
+    "id": "html",
+    "title": "用标记组织网页内容",
+    "author": "MDN 中文文档",
+    "kind": "中文原页",
+    "zh": "把标题、段落和链接看成不同职责的元素，先读内容结构。",
+    "guide": "在纸上给一页公告标出标题、正文、列表和链接。",
+    "url": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content",
+    "example": "公告标题「读书会」用 h1。介绍时间的一段话用 p。书目用 ul 包住一条条 li。报名链接用 a，链接文字可以写「查看报名表」。把样式去掉也能读出层次。"
+  },
+  {
+    "id": "binary",
+    "title": "有序数据中的二分查找",
+    "author": "《Hello 算法》",
+    "kind": "中文图解",
+    "zh": "每轮检查范围中间的值，依据排序排除不可能的一半。",
+    "guide": "找一个不在列表里的值，写下每次留下的范围。",
+    "url": "https://www.hello-algo.com/chapter_searching/binary_search/",
+    "example": "在 2、4、6、8、10 中找 7。先看 6，留下 8、10。两项时取靠左的 8，已经比 7 大，剩余范围为空。能这样排除，靠的是原表已排好序。"
+  },
+  {
+    "id": "stack",
+    "title": "后放的先取出",
+    "author": "《Hello 算法》",
+    "kind": "中文图解",
+    "zh": "观察元素从栈顶进出，理解为什么撤销操作要倒着执行。",
+    "guide": "用三本书模拟入栈和出栈，画出每一步。",
+    "url": "https://www.hello-algo.com/chapter_stack_and_queue/stack/",
+    "example": "从下往上依次放甲、乙、丙。拿走顶部的丙，剩甲、乙。再拿走乙，只剩甲。对照画图软件，最后画的一笔最先被撤销。"
+  },
+  {
+    "id": "linear",
+    "title": "线性代数里的形状和运算",
+    "author": "《动手学深度学习》中文版",
+    "kind": "中文原页",
+    "zh": "通过标量、向量和矩阵的形状认识运算。示例代码可选，先用两行两列手算。",
+    "guide": "先写矩阵尺寸，再判断相乘后有几行几列。",
+    "url": "https://zh.d2l.ai/chapter_preliminaries/linear-algebra.html",
+    "example": "一个 2 行 3 列的矩阵乘一个 3 行 4 列的矩阵，结果有 2 行 4 列。取左边一行的 3 个数和右边一列的 3 个数，逐个相乘再相加，填入对应的一个格子。"
+  },
+  {
+    "id": "poem",
+    "title": "《静夜思》",
+    "author": "李白 · 维基文库",
+    "kind": "古文原页",
+    "zh": "由眼前的月光写到思乡。不同传本可能有异文，先按自己所读版本解释。",
+    "guide": "找出表示动作的字，画出视线从哪里到哪里。",
+    "url": "https://zh.wikisource.org/zh-hans/靜夜思",
+    "example": "从床前的亮光开始，看到「举头」把视线上移，望向月亮。接着「低头」，注意力回到自己对故乡的思念。读到不同版本时，可以核对哪些动作仍在。"
+  },
+  {
+    "id": "analects",
+    "title": "《论语·学而》",
+    "author": "《论语》 · 维基文库",
+    "kind": "古文原页",
+    "zh": "把古文读成短意群，试着按语境解释「习」和「说」。",
+    "guide": "选一句日常能实践的话，举一个具体事例。",
+    "url": "https://zh.wikisource.org/zh-hans/論語/學而第一",
+    "example": "可以用「学而时习之」举例。今天刚学怎样看地图，周末自己试着给朋友画一条路线，沿路再核对。把学到的办法拿出来用一用，就是一种「习」。"
+  },
+  {
+    "id": "peach",
+    "title": "《桃花源记》",
+    "author": "陶渊明 · 维基文库",
+    "kind": "古文原页",
+    "zh": "跟着渔人的行程读，把发现、停留、离开和再寻分开。",
+    "guide": "把两次寻找并排看，想一想哪里写得实，哪里故意留白。",
+    "url": "https://zh.wikisource.org/zh-hans/桃花源記",
+    "example": "第一次写出沿溪、看见桃林、进入山口等具体动作。出来时渔人沿路做标记，后来按标记寻找却迷路了。标记为什么没有带他回去，作品留下了想象的空间。"
+  },
+  {
+    "id": "tower",
+    "title": "《岳阳楼记》",
+    "author": "范仲淹 · 维基文库",
+    "kind": "古文原页",
+    "zh": "先区分景物、人的感受和作者的议论，再看写景如何服务观点。",
+    "guide": "各找一处阴雨和晴明的描写，说出情绪是怎样转折的。",
+    "url": "https://zh.wikisource.org/zh-hans/岳陽樓記",
+    "example": "「阴风怒号」写风声，可以接到登楼者的忧惧。「春和景明」写天气和光线，转到登楼者的愉快。把两种反应摆在一起，再读作者怎样谈外物与个人得失。"
+  },
+  {
+    "id": "pieces",
+    "title": "分数 · 从一块到几分之几",
+    "author": "科罗拉多大学博尔德分校 · PhET",
+    "kind": "中文互动",
+    "zh": "分割一个整体，比较同一份量的图形和分数写法。",
+    "guide": "拼出半块，再换一种分法表示同样的量。",
+    "url": "https://phet.colorado.edu/zh_CN/simulations/fractions-intro",
+    "example": "同样大的一块饼，先平分成两块拿一块。把这块再平分成两小块，放回原图恰好盖住四等份中的两份。所以 1/2 和 2/4 一样多。"
+  },
+  {
+    "id": "force",
+    "title": "力与运动 · 两边拉",
+    "author": "科罗拉多大学博尔德分校 · PhET",
+    "kind": "中文互动",
+    "zh": "用拔河和推物体观察力的方向、合力与运动怎样变化。",
+    "guide": "先让左右两边的力相等，再改变一边。",
+    "url": "https://phet.colorado.edu/zh_CN/simulations/forces-and-motion-basics",
+    "example": "在模型中，左边 100 牛、右边 100 牛，合力为零，原来静止的小车仍静止。右边增加到 150 牛，合力就向右 50 牛，小车开始向右加速。这里先忽略摩擦。"
+  },
+  {
+    "id": "wave",
+    "title": "绳子上的波",
+    "author": "科罗拉多大学博尔德分校 · PhET",
+    "kind": "中文互动",
+    "zh": "观察一端的振动如何传到另一端。",
+    "guide": "保持张力不变，改变振动频率，看相邻波峰距离如何变化。",
+    "url": "https://phet.colorado.edu/zh_CN/simulations/wave-on-a-string",
+    "example": "同一条均匀绳，张力不变，波速基本不变。每秒振动次数变为原来的两倍，波峰之间的距离约变为原来的一半。可以在画面中标出连续两个波峰来量。"
+  },
+  {
+    "id": "balance",
+    "title": "配平化学方程式",
+    "author": "科罗拉多大学博尔德分校 · PhET",
+    "kind": "中文互动",
+    "zh": "用模型对照变化前后每一种原子的个数。",
+    "guide": "只改化学式前的整数，找一组能同时满足所有元素的数。",
+    "url": "https://phet.colorado.edu/zh_CN/simulations/balancing-chemical-equations",
+    "example": "例如 2H₂ ＋ O₂ → 2H₂O。左边有 4 个氢原子和 2 个氧原子，右边也各有这么多。若改动右下角的数字，就可能换成了另一种物质。"
+  },
+  {
+    "id": "integer",
+    "title": "整数在数轴上的位置",
+    "author": "科罗拉多大学博尔德分校 · PhET",
+    "kind": "中文互动",
+    "zh": "在数轴上读方向、相反数与到零点的距离。",
+    "guide": "先把两个数放到零的两边，再比较它们到零的距离。",
+    "url": "https://phet.colorado.edu/zh_CN/simulations/number-line-integers",
+    "example": "把 −4 放在零的左边，把 3 放在右边。它们离零分别有 4 格和 3 格。−4 离零更远，数值却比 3 小。距离看格数，大小看数轴上的左右顺序。"
+  },
+  {
+    "id": "area",
+    "title": "乘法的面积模型",
+    "author": "科罗拉多大学博尔德分校 · PhET",
+    "kind": "中文互动",
+    "zh": "长方形切开后，整块的面积等于各小块面积之和。",
+    "guide": "把 13 拆成 10 和 3，在图上找出两个部分。",
+    "url": "https://phet.colorado.edu/zh_CN/simulations/area-model-multiplication",
+    "example": "画 13 格宽、4 格高的长方形。从第 10 格后切开，左边有 10×4＝40 格，右边有 3×4＝12 格。拼起来共有 52 格。"
+  },
+  {
+    "id": "slope",
+    "title": "直线的斜率",
+    "author": "科罗拉多大学博尔德分校 · PhET",
+    "kind": "中文互动",
+    "zh": "看直线上两点的水平变化和竖直变化。",
+    "guide": "先保持斜率，移动整条直线，再单独改变斜率。",
+    "url": "https://phet.colorado.edu/zh_CN/simulations/graphing-lines",
+    "example": "在 y＝2x＋1 和 y＝2x＋4 上，向右走 1 格都要向上走 2 格。后一条线整体上移了 3 格。换成 y＝3x＋4，向右 1 格要向上 3 格，线就更陡了。"
+  },
+  {
+    "id": "machine",
+    "title": "函数机器",
+    "author": "科罗拉多大学博尔德分校 · PhET",
+    "kind": "中文互动",
+    "zh": "把输入送进规则，比较它出来后变成什么。",
+    "guide": "连续放进两台不同的机器，交换顺序看看结果。",
+    "url": "https://phet.colorado.edu/zh_CN/simulations/function-builder",
+    "example": "输入 3，先乘 2 再加 1，得到 7。仍输入 3，先加 1 再乘 2，得到 8。第二种顺序里，加进去的 1 也被乘了 2。"
+  },
+  {
+    "id": "light",
+    "title": "光的折射",
+    "author": "科罗拉多大学博尔德分校 · PhET",
+    "kind": "中文互动",
+    "zh": "改变两边的介质，观察光线在界面处改变方向。",
+    "guide": "从垂直界面的法线开始量角，比较入射角和折射角。",
+    "url": "https://phet.colorado.edu/zh_CN/simulations/bending-light",
+    "example": "让光从空气斜射进水里。把界面的垂线画成虚线，光线进入水后更靠近它，折射角小于入射角。若光沿垂线入射，两个角都是 0 度。"
+  },
+  {
+    "id": "circuit",
+    "title": "直流电路模型",
+    "author": "科罗拉多大学博尔德分校 · PhET",
+    "kind": "中文互动",
+    "zh": "在屏幕上连接电路，观察电流和电压怎样变化。",
+    "guide": "在模拟器里比较串联与并联，逐个断开支路。只做屏幕实验。",
+    "url": "https://phet.colorado.edu/zh_CN/simulations/circuit-construction-kit-dc",
+    "example": "只看模拟器。两盏灯串成一条路，断开一处两盏都灭。两盏灯各接在一条并联支路上，断开其中一条，另一条通路仍完整，那盏灯还能亮。"
+  },
+  {
+    "id": "matter",
+    "title": "固体、液体和气体",
+    "author": "科罗拉多大学博尔德分校 · PhET",
+    "kind": "中文互动",
+    "zh": "把日常看见的状态变化和看不见的粒子运动联系起来。",
+    "guide": "观察同一种物质的粒子间距、排列和位置是否固定。",
+    "url": "https://phet.colorado.edu/zh_CN/simulations/states-of-matter-basics",
+    "example": "固体里的粒子通常在各自位置附近振动。液体里的粒子仍靠得近，却能换位置。气体里的粒子通常相距更远，能散到容器的各处。观察时要区分振动和整体移动。"
+  },
+  {
+    "id": "spring",
+    "title": "质量和弹簧",
+    "author": "科罗拉多大学博尔德分校 · PhET",
+    "kind": "中文互动",
+    "zh": "比较质量、弹簧伸长和振动。",
+    "guide": "保持同一根弹簧，记录两次挂不同质量时的静止位置。",
+    "url": "https://phet.colorado.edu/zh_CN/simulations/masses-and-springs",
+    "example": "假设在弹性范围内，空载时指针在 10 厘米，挂一块砝码静止在 12 厘米，挂两块相同砝码静止在 14 厘米。伸长量从 2 厘米变到 4 厘米，两次都要减掉起点。"
+  },
+  {
+    "id": "energy",
+    "title": "滑板场里的能量",
+    "author": "科罗拉多大学博尔德分校 · PhET",
+    "kind": "中文互动",
+    "zh": "追踪滑板运动时高度、速度和各项能量。",
+    "guide": "先关闭摩擦，再打开摩擦，比较总能量与机械能。",
+    "url": "https://phet.colorado.edu/zh_CN/simulations/energy-skate-park",
+    "example": "先从相同高度静止出发。无摩擦时，动能与重力势能的和保持不变。有摩擦时，滑板回升的高度逐渐下降，减少的机械能转成热能。把热能也算进去，模型中的总能量不变。"
+  },
+  {
+    "id": "vector",
+    "title": "向量怎样相加",
+    "author": "科罗拉多大学博尔德分校 · PhET",
+    "kind": "中文互动",
+    "zh": "把有大小和方向的箭头首尾相接，观察合成的箭头。",
+    "guide": "画两条长度相等、方向相反的箭头。",
+    "url": "https://phet.colorado.edu/zh_CN/simulations/vector-addition",
+    "example": "向右画 3 格，从箭头尖向左画 3 格，终点回到起点。两条箭头相加得到零向量。若是在走路，走过的路程仍有 6 格。"
+  },
+  {
+    "id": "ratio",
+    "title": "两个量怎样成比例",
+    "author": "科罗拉多大学博尔德分校 · PhET",
+    "kind": "中文互动",
+    "zh": "通过联动的量观察比值不变的条件。",
+    "guide": "先把一个量加倍，再想另一个量怎样变化才能维持原比值。",
+    "url": "https://phet.colorado.edu/zh_CN/simulations/ratio-and-proportion",
+    "example": "2 杯原汁配 3 杯水，原汁和水的比是 2∶3。把原汁加到 4 杯，水也要加到 6 杯。两个量乘同一个倍数，比值才保持不变。"
+  },
+  {
+    "id": "fit",
+    "title": "直线拟合与残差",
+    "author": "科罗拉多大学博尔德分校 · PhET",
+    "kind": "中文互动",
+    "zh": "给散点画一条直线，查看数据点和直线之间的竖直偏差。",
+    "guide": "移动一个离群点，看拟合线是否跟着移动。",
+    "url": "https://phet.colorado.edu/zh_CN/simulations/least-squares-regression",
+    "example": "用 (1,1)、(2,2)、(3,3) 拟合，三个点在一条直线上。把最右边的点移到 (3,6)，重新做最小二乘拟合，直线会变陡。右端的点能显著影响斜率，先查记录再决定怎样处理。"
+  },
+  {
+    "id": "mole",
+    "title": "物质的量和摩尔",
+    "author": "美国国家标准与技术研究院",
+    "kind": "英汉节译",
+    "zh": "基本单元可以是原子、分子、离子、电子、其他粒子或由指定粒子组成的组合。",
+    "guide": "先写出化学式，再注明自己数的是分子还是原子。",
+    "url": "https://www.nist.gov/pml/owm/si-units-amount-substance",
+    "original": "An elementary entity may be an atom, a molecule, an ion, an electron, any other particle or specified group of particles.",
+    "terms": [
+      [
+        "elementary entity",
+        "基本单元"
+      ],
+      [
+        "molecule",
+        "分子"
+      ]
+    ],
+    "example": "写出 H₂O。1 摩尔水分子里，每个分子都有 2 个氢原子和 1 个氧原子。因此氢原子有 2 摩尔，氧原子有 1 摩尔。说「1 摩尔」时要说清数的对象。"
+  },
+  {
+    "id": "map",
+    "title": "地形图如何表达高低",
+    "author": "美国地质调查局",
+    "kind": "英文要点中译",
+    "zh": "地形图的重要特点之一，是用等高线表示地表的形状。同一条等高线连接相同海拔的地点。",
+    "guide": "先看等高距，再查比例尺，最后比较水平距离。",
+    "url": "https://www.usgs.gov/faqs/what-a-topographic-map",
+    "terms": [
+      [
+        "contour line",
+        "等高线"
+      ],
+      [
+        "scale",
+        "比例尺"
+      ]
+    ],
+    "example": "等高距 10 米，两地相差 3 个高度间隔，高差就是 30 米。若比例尺是 1∶10 000，图上相距 2 厘米，实际水平距离是 200 米。同样的高差，水平距离越短，坡越陡。"
+  },
+  {
+    "id": "factory",
+    "title": "英国 1833 年工厂法",
+    "author": "英国议会 · 历史资料",
+    "kind": "英文要点中译",
+    "zh": "这部法律的重要变化之一，是设立工厂监察制度，以检查规定有没有得到执行。",
+    "guide": "把法条中的要求和有关实际执行的资料分开读，注意该法所覆盖的行业范围。",
+    "url": "https://www.parliament.uk/about/living-heritage/transformingsociety/livinglearning/19thcentury/overview/factoryact/",
+    "terms": [
+      [
+        "factory",
+        "工厂"
+      ],
+      [
+        "inspector",
+        "监察员"
+      ]
+    ],
+    "example": "先在「规定」一栏记下当时部分纺织工厂应遵守的童工年龄、工时限制。再在「执行」一栏查监察记录或具体案件。法律规定了什么，和某家工厂有没有照做，需要不同的证据。"
+  },
+  {
+    "id": "concentration",
+    "title": "溶质、体积与浓度",
+    "author": "科罗拉多大学博尔德分校 · PhET",
+    "kind": "中文互动",
+    "zh": "固定溶质的物质的量，改变溶液体积，观察仪表显示的浓度。",
+    "guide": "在屏幕模型里挑两个总体积，先预测浓度的比，再检查。",
+    "url": "https://phet.colorado.edu/zh_CN/simulations/molarity",
+    "example": "假设溶质完全溶解，物质的量保持 0.2 摩尔。总体积 0.5 升时，浓度是 0.4 摩尔每升。加水到总体积 1 升，浓度变为 0.2 摩尔每升。体积加倍，浓度减半。"
+  },
+  {
+    "id": "limit",
+    "title": "哪种零件先用完",
+    "author": "科罗拉多大学博尔德分校 · PhET",
+    "kind": "中文互动",
+    "zh": "从三明治配料开始，理解按规定比例组合时哪一项先耗尽。",
+    "guide": "先用整份食材计算能做多少份，再比较剩余量。",
+    "url": "https://phet.colorado.edu/zh_CN/simulations/reactants-products-and-leftovers",
+    "example": "一份三明治要 2 片面包、1 片奶酪。手里有 7 片面包、2 片奶酪。面包够做 3 份，奶酪只够做 2 份。最后做成 2 份，剩 3 片面包。"
+  },
+  {
+    "id": "parabola",
+    "title": "二次函数与顶点",
+    "author": "科罗拉多大学博尔德分校 · PhET",
+    "kind": "中文互动",
+    "zh": "在图上改变系数，观察开口方向、顶点和对称轴的位置。",
+    "guide": "选横坐标不同而函数值相同的两个点，标出它们的中点。",
+    "url": "https://phet.colorado.edu/zh_CN/simulations/graphing-quadratics",
+    "example": "在 y＝(x−2)²＋1 上，x 取 1 和 3 时，y 都是 2。两点连线的中点是 (2, 2)，它在对称轴 x＝2 上。顶点是 (2, 1)，别把这个中点直接当成顶点。"
+  },
+  {
+    "id": "trig",
+    "title": "沿单位圆认识三角函数",
+    "author": "科罗拉多大学博尔德分校 · PhET",
+    "kind": "中文互动",
+    "zh": "沿圆周移动点，同时观察横纵坐标、正弦和余弦。",
+    "guide": "先转四分之一圈，再转半圈，核对两个坐标的符号。",
+    "url": "https://phet.colorado.edu/zh_CN/simulations/trig-tour",
+    "example": "从最右端 (1, 0) 逆时针走四分之一圈，到 (0, 1)。从这里再走半圈，到 (0, −1)。横坐标表示余弦，纵坐标表示正弦。分清「再走半圈」和「从起点走半圈」。"
+  },
+  {
+    "id": "derivative",
+    "title": "原函数、导数与积分图",
+    "author": "科罗拉多大学博尔德分校 · PhET",
+    "kind": "中文互动",
+    "zh": "改变一条曲线，观察斜率和累计面积分别如何反映在另一幅图上。",
+    "guide": "先画水平线，再画上升的直线，解释导数图如何变化。",
+    "url": "https://phet.colorado.edu/zh_CN/simulations/calculus-grapher",
+    "example": "水平线上的高度不变，斜率处处是 0，导数图贴着横轴。换成 y＝2x＋1，每向右 1 格就升 2 格，导数图变成高度为 2 的水平线。"
+  },
+  {
+    "id": "orbit",
+    "title": "引力与轨道",
+    "author": "科罗拉多大学博尔德分校 · PhET",
+    "kind": "中文互动",
+    "zh": "对照速度和引力的方向，理解天体沿曲线运动的原因。",
+    "guide": "改变初速度，观察轨道会怎样变化。使用模拟图，不按画面比例估算真实距离。",
+    "url": "https://phet.colorado.edu/zh_CN/simulations/gravity-and-orbits",
+    "example": "先设成近圆轨道，保持初始位置和速度方向，只把切向速度稍微减小。天体会比原先更靠近中心天体。若仍能绕行，可以看到轨道变扁，距离随位置变化。"
+  },
+  {
+    "id": "regression",
+    "title": "线性回归里的预测与误差",
+    "author": "《动手学深度学习》中文版",
+    "kind": "中文原页",
+    "zh": "从一个数值预测任务，跟踪输入特征、权重、偏置和损失。",
+    "guide": "先用一个特征和两个样本手算预测值，再看模型的写法。",
+    "url": "https://zh.d2l.ai/chapter_linear-networks/linear-regression.html",
+    "example": "假设预测规则是「输入乘 2 再加 1」。输入 1 和 3，预测分别是 3 和 7。若实测是 4 和 6，预测减实测得到 −1 和 1。分别平方再平均，均方误差是 1。"
+  },
+  {
+    "id": "gradient",
+    "title": "微积分中的导数与梯度",
+    "author": "《动手学深度学习》中文版",
+    "kind": "中文原页",
+    "zh": "把一个方向的变化率扩展为分别对多个变量求偏导数。",
+    "guide": "用平方和举例，只改变一个坐标，检查其他坐标为什么当作常数。",
+    "url": "https://zh.d2l.ai/chapter_preliminaries/calculus.html",
+    "example": "令 f(x,y)＝x²＋y²。固定 y＝3，得到 x²＋9，对 x 求导得 2x。固定 x 时，同理得到 2y。于是 (2,3) 处的梯度是 (4,6)，每个分量都来自一次只改一个坐标的比较。"
+  },
+  {
+    "id": "probability",
+    "title": "从计数到概率模型",
+    "author": "《动手学深度学习》中文版",
+    "kind": "中文原页",
+    "zh": "用随机现象的可能结果和频率建立概率直觉。",
+    "guide": "把一次观测和许多次观测的频率估计分开写。",
+    "url": "https://zh.d2l.ai/chapter_preliminaries/probability.html",
+    "example": "一次掷骰子看到 6，只是一次结果。若掷了 60 次，有 8 次是 6，观察频率就是 8/60。公平骰子掷到 6 的理论概率是 1/6，两者不必恰好相等。"
+  },
+  {
+    "id": "merge",
+    "title": "归并排序",
+    "author": "《Hello 算法》",
+    "kind": "中文图解",
+    "zh": "先把问题拆成较短的列表，再把已排序的两列合成一列。",
+    "guide": "用两叠排好序的卡片，每次只比较最上面的两张。",
+    "url": "https://www.hello-algo.com/chapter_sorting/merge_sort/",
+    "example": "两叠卡从顶到底分别是 1、5、8 和 2、4、9。先取 1，再取 2、4，接着取 5、8，最后放入 9。因为每叠的顶牌都是本叠剩余牌中最小的，只需比较两个顶牌。"
+  },
+  {
+    "id": "graph",
+    "title": "图的遍历",
+    "author": "《Hello 算法》",
+    "kind": "中文图解",
+    "zh": "从一个顶点出发，比较一层一层访问和沿一条路深入访问的顺序。",
+    "guide": "在图里加一个环，观察已访问标记的作用。",
+    "url": "https://www.hello-algo.com/chapter_graph/graph_traversal/",
+    "example": "把 A、B、C 连成三角形。沿 A→B→C 又能回到 A。第一次发现某点就给它做记号，回到 A 时直接略过，既能看到环，也不会反复把同一个点加入队伍。"
+  },
+  {
+    "id": "complexity",
+    "title": "时间复杂度怎么读",
+    "author": "《Hello 算法》",
+    "kind": "中文图解",
+    "zh": "从基本操作的重复次数出发，比较规模变大后不同算法的增长速度。",
+    "guide": "先把输入大小翻倍，数一遍循环次数，再读渐近记号。",
+    "url": "https://www.hello-algo.com/chapter_computational_complexity/time_complexity/",
+    "example": "输入从 10 个增到 20 个，逐个看一遍，次数从 10 增到 20。若每个都要同全部元素各比较一次，次数从 100 增到 400。前者随规模线性增长，后者按平方增长。"
+  },
+  {
+    "id": "dp",
+    "title": "动态规划从哪里开始",
+    "author": "《Hello 算法》",
+    "kind": "中文图解",
+    "zh": "将重复出现的子问题只算一次，保存结果供后面的状态使用。",
+    "guide": "画一张小表格，写清每个格子代表什么、用到了前面哪几格。",
+    "url": "https://www.hello-algo.com/chapter_dynamic_programming/intro_to_dynamic_programming/",
+    "example": "一次能上 1 级或 2 级。表里第 n 格记走到第 n 级的走法数。到达前最后一步来自 n−1 或 n−2。第 0 格和第 1 格都填 1，往后依次是 2、3、5。走到第 4 级有 5 种走法。"
+  },
+  {
+    "id": "ten",
+    "title": "把两个数拼成十",
+    "author": "科罗拉多大学博尔德分校 · PhET",
+    "url": "https://phet.colorado.edu/zh_CN/simulations/make-a-ten",
+    "kind": "中文互动",
+    "zh": "把一组数拆开，挑出刚好能把另一组补到十的部分，剩下的一起算。",
+    "guide": "先摆 7 和 5。把 5 里的 3 移给 7，数一数外面还剩几颗。",
+    "example": "把 5 颗分成 3 颗和 2 颗。7 颗和 3 颗先合成 10 颗，外面还剩 2 颗。一共还是 12 颗。"
+  },
+  {
+    "id": "countdown",
+    "title": "沿着数轴做加减",
+    "author": "科罗拉多大学博尔德分校 · PhET",
+    "url": "https://phet.colorado.edu/zh_CN/simulations/number-line-operations",
+    "kind": "中文互动",
+    "zh": "数轴上箭头从起点指向终点。看清开始的位置和方向，数走过的间隔。",
+    "guide": "从 13 往左退 8 格，先停在 10，再接着退。把走过的两段加起来核对。",
+    "example": "从 13 到 10 退了 3 格，还要退 5 格。最后停在 5。沿着原路走回去，先走 5 格到 10，再走 3 格到 13，一共正好 8 格。"
+  },
+  {
+    "id": "shadow",
+    "title": "光和影子",
+    "author": "新西兰怀卡托大学 · 科学学习中心",
+    "url": "https://www.sciencelearn.org.nz/resources/2771-light-and-shadows",
+    "kind": "英文要点中译",
+    "zh": "物体挡住光，就可能出现影子。光源在什么位置，会影响影子的方向和长短。",
+    "guide": "指一指图片里光从哪里来。用手盖住影子，先猜它会落在哪边。",
+    "terms": [
+      [
+        "light source",
+        "光源"
+      ],
+      [
+        "shadow",
+        "影子"
+      ]
+    ],
+    "example": "想象桌上立着一支笔，灯在左上方。笔挡住了一些光，桌面右边就有影子。如果把灯移到右上方，影子会跑到左边。"
+  },
+  {
+    "id": "seed",
+    "title": "一颗豆子里藏着什么",
+    "author": "旧金山探索馆 · 教师学院",
+    "url": "https://www.exploratorium.edu/snacks/see-inside-seed",
+    "kind": "英文要点中译",
+    "zh": "豆子里有将要长成植株的胚。豆子里的两片子叶储有养分，幼苗一开始可以利用这些养分。",
+    "guide": "先看豆子剖面图。找出两片大的子叶，再找小小的胚芽和胚根。",
+    "terms": [
+      [
+        "seed",
+        "种子"
+      ],
+      [
+        "cotyledon",
+        "子叶"
+      ]
+    ],
+    "example": "把豆子剖面想成打开的小书。两片厚厚的「书页」是子叶。靠近连接处可以找胚根和胚芽，胚根会长成根，胚芽会长出茎和叶。"
+  },
+  {
+    "id": "article",
+    "title": "a 和 an 怎么选",
+    "author": "英国文化教育协会 · 学英语",
+    "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/indefinite-article",
+    "kind": "英文要点中译",
+    "zh": "说一个还没指明的可数事物时，紧接着的词以元音音素开头用 an，以辅音音素开头用 a。先听发音。",
+    "guide": "对比 an apple（一个苹果）和 a red apple（一个红苹果）。冠词后面紧挨着的词换成了什么？",
+    "terms": [
+      [
+        "vowel sound",
+        "元音音素"
+      ],
+      [
+        "consonant sound",
+        "辅音音素"
+      ]
+    ],
+    "example": "an 紧挨着 apple（苹果），开头是元音音素。加上 red（红色的），冠词紧挨着 red，开头变成辅音音素，所以换成 a。名词没换，紧接着的读音换了。"
+  },
+  {
+    "id": "plural",
+    "title": "可数名词怎样变成复数",
+    "author": "英国文化教育协会 · 学英语",
+    "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/count-nouns",
+    "kind": "英文要点中译",
+    "zh": "很多可数名词在末尾加 s 构成复数，有些要加 es，还有一些词有特殊的复数形式。",
+    "guide": "把 one box（一个盒子）换成 two boxes（两个盒子）。圈出变动的词尾。",
+    "terms": [
+      [
+        "singular",
+        "单数"
+      ],
+      [
+        "plural",
+        "复数"
+      ]
+    ],
+    "example": "box（盒子）的末尾是 x，变成 boxes（盒子，复数）时加的是 es。对照 book → books（书，单数变复数），这里只加 s。"
+  },
+  {
+    "id": "past",
+    "title": "过去做过什么",
+    "author": "英国文化教育协会 · 学英语",
+    "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/past-simple",
+    "kind": "英文要点中译",
+    "zh": "一般过去时用来谈过去的事。许多普通动词用 did 组成问句，后面的动词用原形。",
+    "guide": "把 Mia walked home.（米娅走路回家了。）换成 Did Mia walk home?（米娅走路回家了吗？）",
+    "terms": [
+      [
+        "past simple",
+        "一般过去时"
+      ],
+      [
+        "base form",
+        "动词原形"
+      ]
+    ],
+    "example": "陈述句由 walked（走了）表示过去。问句开头的 Did 已经表明时间，后面用 walk（走）的原形。可以用同样方法把 played（玩了）换成 did 和 play（玩）。"
+  },
+  {
+    "id": "there",
+    "title": "用英语说某处有什么",
+    "author": "英国文化教育协会 · 学英语",
+    "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/using-there-there-are",
+    "kind": "英文要点中译",
+    "zh": "表达某个地方有某物时，单个可数事物通常搭配 there is，多个可数事物通常搭配 there are。",
+    "guide": "从 There is a cup.（有一个杯子。）变到 There are two cups.（有两个杯子。）找出三处变化。",
+    "terms": [
+      [
+        "there is",
+        "有（接单数或不可数名词）"
+      ],
+      [
+        "there are",
+        "有（接复数名词）"
+      ]
+    ],
+    "example": "第一处是 is 变 are，第二处是 a（一个）变 two（两个），第三处是 cup（杯子）变 cups（杯子，复数）。先数杯子，再同时核对这三处。"
+  },
+  {
+    "id": "passive",
+    "title": "把承受动作的一方放在前面",
+    "author": "英国文化教育协会 · 学英语",
+    "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/passives",
+    "kind": "英文要点中译",
+    "zh": "使用被动语态时，用 be 的相应形式加过去分词。句子可以把重点放在动作承受者身上。",
+    "guide": "The room was cleaned.（屋子打扫过了。）试着补上谁做的，再想想什么情况下不必补。",
+    "terms": [
+      [
+        "passive voice",
+        "被动语态"
+      ],
+      [
+        "past participle",
+        "过去分词"
+      ]
+    ],
+    "example": "The room was cleaned by Lin.（屋子是小林打扫的。）若只想告诉下一位同学「屋子已经打扫过了」，谁打扫的并不重要，就可以省略 by Lin（由小林）。"
+  },
+  {
+    "id": "perfect",
+    "title": "把过去和现在连起来",
+    "author": "英国文化教育协会 · 学英语",
+    "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/present-perfect",
+    "kind": "英文要点中译",
+    "zh": "用 have 或 has 加过去分词，可以讲到现在为止的经历、仍然持续的事或与现在有关的结果。",
+    "guide": "对比 I have lost my key.（我把钥匙弄丢了，现在没钥匙。）和 I lost it yesterday.（我昨天把它弄丢了。）",
+    "terms": [
+      [
+        "present perfect",
+        "现在完成时"
+      ],
+      [
+        "yesterday",
+        "昨天"
+      ]
+    ],
+    "example": "第一句关心现在的结果，可以接「所以现在进不了门」。第二句明确说昨天发生了什么。即使今天已找回钥匙，昨天弄丢过它仍是事实。"
+  },
+  {
+    "id": "contrast",
+    "title": "读到「虽然」以后要注意什么",
+    "author": "英国文化教育协会 · 学英语",
+    "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/contrasting-ideas-although-despite-others",
+    "kind": "英文要点中译",
+    "zh": "表示让步的词可以把有反差的两件事放在一起。一件事原本可能妨碍另一件事，但结果没有受到这样的影响。",
+    "guide": "Although it was late, we finished.（虽然很晚了，我们还是做完了。）先猜听到前半句时通常会期待怎样的结果。",
+    "terms": [
+      [
+        "although",
+        "虽然"
+      ],
+      [
+        "contrast",
+        "对比"
+      ]
+    ],
+    "example": "听到「很晚了」，可能预想「来不及做完」。后半句却说「做完了」。把自己的预想和实际结果放在一起，就能看出这句里的让步关系。"
+  },
+  {
+    "id": "degree",
+    "title": "一圈分成多少度",
+    "author": "Math is Fun · 数学真有趣",
+    "url": "https://www.mathsisfun.com/geometry/degrees.html",
+    "kind": "英文要点中译",
+    "zh": "完整转一圈是 360 度，半圈是 180 度，四分之一圈是 90 度。",
+    "guide": "把一圈看成钟面上的 12 大格，算出每格多少度，再试着找 120 度。",
+    "terms": [
+      [
+        "degree",
+        "度"
+      ],
+      [
+        "quarter turn",
+        "四分之一圈"
+      ]
+    ],
+    "example": "360÷12＝30，每一大格是 30 度。把一根针放在 12，另一根从 12 顺时针转 4 大格到 4，两针之间的较小角就是 120 度。"
+  },
+  {
+    "id": "circle",
+    "title": "用半径、直径求圆面积",
+    "author": "Math is Fun · 数学真有趣",
+    "url": "https://www.mathsisfun.com/geometry/circle-area.html",
+    "kind": "英文要点中译",
+    "zh": "圆面积等于圆周率乘半径的平方。知道直径时，先把直径除以 2 得到半径。",
+    "guide": "先取半径为 2，估计面积。再让半径变成 4，看看面积放大了几倍。",
+    "terms": [
+      [
+        "radius",
+        "半径"
+      ],
+      [
+        "diameter",
+        "直径"
+      ]
+    ],
+    "example": "半径为 2，面积是 4π，约 12.57 平方单位。半径为 4，面积是 16π，约 50.27 平方单位。半径乘 2，面积乘的是 2×2＝4。"
+  },
+  {
+    "id": "parallel",
+    "title": "两条平行线被截时的角",
+    "author": "Math is Fun · 数学真有趣",
+    "url": "https://www.mathsisfun.com/geometry/parallel-lines.html",
+    "kind": "英文要点中译",
+    "zh": "一条直线截两条平行线时，两处交点上相同位置的角相等。在同一平面内也可以用一对相等的同位角判断两条直线平行。",
+    "guide": "在每个交点圈一个右上角。假如把其中一条平行线转一点，原来的等量关系还成立吗？",
+    "terms": [
+      [
+        "parallel lines",
+        "平行线"
+      ],
+      [
+        "corresponding angles",
+        "同位角"
+      ]
+    ],
+    "example": "让两条水平线被一条斜线截过，同位角都取右上角。把上方的水平线绕交点稍转一下，下方那个角没动，上方那个角却变了。两条线失去平行关系，同位角也不再相等。"
+  },
+  {
+    "id": "squares",
+    "title": "用三块正方形理解勾股定理",
+    "author": "Math is Fun · 数学真有趣",
+    "url": "https://www.mathsisfun.com/pythagoras.html",
+    "kind": "英文要点中译",
+    "zh": "在直角三角形的三边上分别作正方形。两个较小正方形的面积和，等于斜边上正方形的面积。",
+    "guide": "用 5、12、13 检查。25 加 144 等于多少？指出哪条边必须对着直角。",
+    "terms": [
+      [
+        "right triangle",
+        "直角三角形"
+      ],
+      [
+        "hypotenuse",
+        "斜边"
+      ]
+    ],
+    "example": "25＋144＝169，恰好等于 13²。边长为 13 的边最长，必须正对直角。画图时先标出直角，沿它对面的边画出最大的正方形。"
+  },
+  {
+    "id": "sequence",
+    "title": "第一项到第 n 项之间有几步",
+    "author": "Math is Fun · 数学真有趣",
+    "url": "https://www.mathsisfun.com/algebra/sequences-sums-arithmetic.html",
+    "kind": "英文要点中译",
+    "zh": "等差数列相邻两项的差保持不变。从第一项开始，到第 n 项要加 n−1 次公差。",
+    "guide": "从 16 开始每次减 3。写到第 5 项，并用 16＋4×(−3) 核对。",
+    "terms": [
+      [
+        "arithmetic sequence",
+        "等差数列"
+      ],
+      [
+        "common difference",
+        "公差"
+      ]
+    ],
+    "example": "逐项写成 16、13、10、7、4。从第 1 项走到第 5 项，只减了 4 次。代入 16＋4×(−3)＝4，和逐项写出的第 5 项相同。"
+  }
+]

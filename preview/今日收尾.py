@@ -46,7 +46,7 @@ def progress(results,start,now):
 
 ACTIVITIES={"picture":("picture_recall","finished"),"scene":("picture_case","submitted"),
             "retry":("picture_coach","submitted"),"checked":("picture_coach","checked"),
-            "lab":("picture_lab_events","finished")}
+            "lab":("picture_lab_events","finished"),"shelf":("shelf_event","stamp")}
 
 
 def practice_counts(c,start,now):
@@ -57,7 +57,7 @@ def practice_counts(c,start,now):
 
 def saved_counts(c,day):
     row=c.execute("SELECT snapshot FROM day_practice WHERE day=?",(day,)).fetchone()
-    return json.loads(row[0]) if row else dict.fromkeys(ACTIVITIES,0)
+    return dict.fromkeys(ACTIVITIES,0) | (json.loads(row[0]) if row else {})
 
 
 def summary(c,results,now):
@@ -107,6 +107,8 @@ def read(c,p,now):
 def change(c,p,now,close,conflict):
     keys={"day","revision","answers","retells"}
     expected=p.get("practice",dict.fromkeys(ACTIVITIES,0))
+    if isinstance(expected,dict) and "shelf" not in expected:
+        expected=expected|{"shelf":0}  # Pre-21 page, only valid if no new reading events.
     if (not isinstance(expected,dict) or set(expected)!=set(ACTIVITIES)
             or not all(type(n) is int and n>=0 for n in expected.values())):
         raise ValueError("请核对今日自练记录。")
@@ -118,7 +120,7 @@ def change(c,p,now,close,conflict):
     d=summary(c,learning.all_results(c),now)
     if expected!=d["practice"] or any(d[k]!=p[k] for k in keys):
         raise conflict("日期、作答、自练或收尾记录已变。请保留要用的文字，刷新后再核对。")
-    if not (d["answers"] or d["retells"] or any(d["practice"].values())):raise ValueError("请先完成一次作答、再讲或图解自练。")
+    if not (d["answers"] or d["retells"] or any(d["practice"].values())):raise ValueError("请先完成一次作答、再讲或自练。")
     if close:
         c.execute("""INSERT INTO day_reflection(day,revision,updated,answers,retells,paused,learned,question)
                   VALUES(?,?,?,?,?,1,?,?) ON CONFLICT(day) DO UPDATE SET revision=excluded.revision,

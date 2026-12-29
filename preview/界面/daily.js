@@ -132,13 +132,14 @@ const Daily=(()=>{
      node("span","作答 "+d.active_days+" 天 · 提交 "+d.submitted+" 份"));
    const labWeek=!d.answers&&!d.pictures?.length&&d.labs?.length;
    const coachWeek=!d.answers&&!d.pictures?.length&&!labWeek&&d.picture_coach?.length;
-   const events=labWeek?d.labs.map(x=>x.finished):coachWeek?d.picture_coach.map(x=>x.submitted):[];
+   const shelfWeek=!d.answers&&!d.pictures?.length&&!labWeek&&!coachWeek&&d.shelf?.length;
+   const events=shelfWeek?d.shelf.map(x=>x.stamp):labWeek?d.labs.map(x=>x.finished):coachWeek?d.picture_coach.map(x=>x.submitted):[];
    const daily=events.length?d.days.map(day=>{
      const start=Date.parse(day.date+"T00:00:00+08:00")/1000;
      return events.filter(ts=>ts>=start&&ts<start+86400).length;
    }):d.days.map(x=>x.answers);
-   const measure=labWeek?"保存实验":coachWeek?"提交指导再练":"作答";
-   if(events.length)intro.replaceChildren(node("small",labWeek?"本周保存实验":"本周提交指导再练"),node("strong",events.length+" 次"),
+   const measure=shelfWeek?"资料库自查与订正":labWeek?"保存实验":coachWeek?"提交指导再练":"作答";
+   if(events.length)intro.replaceChildren(node("small",shelfWeek?"本周资料库自查与订正":labWeek?"本周保存实验":"本周提交指导再练"),node("strong",events.length+" 次"),
      node("span","试卷有效作答 0 次 · 自练不计分"));
    const bars=node("div",undefined,"dayBars"),peak=Math.max(1,...daily);
    d.days.forEach((day,i)=>{
@@ -167,6 +168,8 @@ const Daily=(()=>{
      const distinctLabs=new Set(d.labs.map(x=>x.lesson)).size,changed=d.labs.filter(x=>x.variant).length;
      summary.append(node("strong","这周你为 "+distinctLabs+" 个知识点保存了 "+d.labs.length+" 份操作记录。"),
        node("span",changed?"其中 "+changed+" 次换了条件。说说原来的办法还能不能用。":"可以回看操作图，试着把调整的原因讲清楚。"));
+   }else if(!d.distinct&&d.shelf?.length){
+     summary.textContent="这周在资料库做了自查或订正。下方可回看你核对过的步骤，记录与试卷成绩分开。";
    }else if(!d.distinct){
      summary.textContent=offset?"这周没有提交有效作答。":"本周还没有有效作答。试着完成一道题，交卷后再来看。";
    }else{
@@ -180,6 +183,7 @@ const Daily=(()=>{
    PictureRecall.week(panel,d.pictures);
    PictureCoach.week(panel,d.picture_coach);
    TinyLab.week(panel,d.labs);
+   window.XYShelfHost?.weekly(panel,d.shelf);
    Today.week(panel,d.reflections);
    Method.week(panel,d.methods);
    Confidence.week(panel,d.confidence);

@@ -8,6 +8,30 @@
 !/路径依据.json
 !/小小Y图解体验.html
 !/界面/index.html
+!/界面/shelf.html
+!/小小Y自学资料库.html
+
+# Only reviewed, non-personal reading materials belong here.
+/资料库/*
+!/资料库/01-一年级.json
+!/资料库/02-二年级.json
+!/资料库/03-三年级.json
+!/资料库/04-四年级.json
+!/资料库/05-五年级.json
+!/资料库/06-六年级.json
+!/资料库/07-七年级.json
+!/资料库/08-八年级.json
+!/资料库/09-九年级.json
+!/资料库/10-高一.json
+!/资料库/11-高二.json
+!/资料库/12-高三.json
+!/资料库/13-大一.json
+!/资料库/14-大二.json
+!/资料库/15-大三.json
+!/资料库/16-大四.json
+!/资料库/来源.json
+!/资料库/路线.json
+!/资料库/读本.json
 
 # Only the public examples under 内容 are tracked.
 /内容/*

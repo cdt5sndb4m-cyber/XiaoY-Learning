@@ -66,7 +66,7 @@ def inspect_db(path,private):
         if private:needed=needed-{"learning_goal"}
         require(needed<=tables and (("account" not in tables) if private else ("attempt" not in tables)))
         if not private:require(db.execute("SELECT count(*) FROM account WHERE role='super' AND enabled=1").fetchone()[0]==1)
-        tracked=LEARNER_TABLES|{"offline_lecture","offline_source","retry_origin","application_origin","guidance","guide_reflection","guidance_check","guidance_followup","guide_hint","guide_inquiry","guide_recall","recall_trial","discarded_prompt","weekly_focus","delayed_transfer","answer_prediction","method_round","day_reflection","day_practice","picture_recall","picture_support","picture_case","picture_coach","picture_lab","picture_lab_variant"} if private else MASTER_TABLES
+        tracked=LEARNER_TABLES|{"offline_lecture","offline_source","retry_origin","application_origin","guidance","guide_reflection","guidance_check","guidance_followup","guide_hint","guide_inquiry","guide_recall","recall_trial","discarded_prompt","weekly_focus","delayed_transfer","answer_prediction","method_round","day_reflection","day_practice","picture_recall","picture_support","picture_case","picture_coach","picture_lab","picture_lab_variant","shelf_item","shelf_event"} if private else MASTER_TABLES
         return {t:db.execute('SELECT count(*) FROM "'+t+'"').fetchone()[0] for t in sorted(tables & tracked)}
 
 

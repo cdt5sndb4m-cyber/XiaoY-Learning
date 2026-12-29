@@ -1,4 +1,4 @@
-"""小小Y学习系统 1.0 预览版 20 — 把反馈用到下次练习。"""
+"""小小Y学习系统 1.0 预览版 21 · 从小学到大学的自学资料库。"""
 import argparse, hashlib, json, sqlite3, time, uuid, re
 from pathlib import Path
 from contextlib import contextmanager
@@ -25,6 +25,7 @@ import 图解回忆 as pictures
 import 图解情境 as scenes
 import 图解指导 as coach
 import 动手实验 as labs
+import 资料库 as shelf
 import 分步提示 as hints
 import 本机备份 as backup
 import 个人核对 as audit
@@ -32,7 +33,7 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlsplit
 from datetime import datetime, timezone, timedelta
 
-VERSION="1.0.0-preview.20"
+VERSION="1.0.0-preview.21"
 ROOT = Path(__file__).resolve().parent
 COMMON_SCHEMA = """
 CREATE TABLE IF NOT EXISTS xiaoy_development(singleton INTEGER PRIMARY KEY CHECK(singleton=1));
@@ -52,7 +53,7 @@ CREATE TABLE IF NOT EXISTS retry_origin(
  source_id TEXT NOT NULL REFERENCES attempt(id), question_id TEXT NOT NULL, source_version INTEGER NOT NULL
 );
 """
-SCHEMA+=application.SCHEMA+coaching.SCHEMA+comparison.SCHEMA+hints.SCHEMA+inquiry.SCHEMA+recall.SCHEMA+trial.SCHEMA+priority.SCHEMA+transfer.SCHEMA+confidence.SCHEMA+methods.SCHEMA+closing.SCHEMA+pictures.SCHEMA+scenes.SCHEMA+coach.SCHEMA+labs.SCHEMA
+SCHEMA+=application.SCHEMA+coaching.SCHEMA+comparison.SCHEMA+hints.SCHEMA+inquiry.SCHEMA+recall.SCHEMA+trial.SCHEMA+priority.SCHEMA+transfer.SCHEMA+confidence.SCHEMA+methods.SCHEMA+closing.SCHEMA+pictures.SCHEMA+scenes.SCHEMA+coach.SCHEMA+labs.SCHEMA+shelf.SCHEMA
 def j(v): return json.dumps(v,ensure_ascii=False,separators=(",",":"),sort_keys=True)
 def now(): return int(time.time())
 def today(): return datetime.now(timezone(timedelta(hours=8))).date().isoformat()
@@ -596,7 +597,7 @@ def dashboard(c,qs=None,results=None):
     pending=sum(a["pending"] for a in results)
     guide=coaching.overview(c)
     at=now()
-    return {"labs":labs.recent(c),"picture_coach":coach.dashboard(c,at),"picture_cases":scenes.pending(c),"pictures":pictures.dashboard(c,at),"picture_win":pictures.recent(c,at),"today":closing.summary(c,results,at),"methods":methods.dashboard(c,qs,results,at,guide),"transfers":transfer.dashboard(c,qs,results,at),"focus":priority.home(c,qs,results,at),"recall":recall.dashboard(c,at),"inquiries":inquiry.summary(c),"guide":guide,"courses":list(courses.values()),"questions":len(qs),"pending":pending,"wrong":progress["current_wrong"],"attempt_count":len(results),"learning":progress,"path":route,"history":[{k:a[k] for k in ("attempt_id","mode","course","submitted","score","graded_points","max_points","pending")} for a in history]}
+    return {"shelf":shelf.overview(c,at),"labs":labs.recent(c),"picture_coach":coach.dashboard(c,at),"picture_cases":scenes.pending(c),"pictures":pictures.dashboard(c,at),"picture_win":pictures.recent(c,at),"today":closing.summary(c,results,at),"methods":methods.dashboard(c,qs,results,at,guide),"transfers":transfer.dashboard(c,qs,results,at),"focus":priority.home(c,qs,results,at),"recall":recall.dashboard(c,at),"inquiries":inquiry.summary(c),"guide":guide,"courses":list(courses.values()),"questions":len(qs),"pending":pending,"wrong":progress["current_wrong"],"attempt_count":len(results),"learning":progress,"path":route,"history":[{k:a[k] for k in ("attempt_id","mode","course","submitted","score","graded_points","max_points","pending")} for a in history]}
 def teaching(master,c,me,action,p):
     # The master transaction holds the authorization until the private commit.
     aid=auth.assigned(c,me,p.get("id"))
@@ -672,6 +673,9 @@ def operation(master,c,me,path,p):
     auth.guard(role=="learner")
     if path=="/api/import":auth.guard(p.get("type")=="offline_answers")
     with account_db(master,me) as private:
+        if path=="/api/shelf":
+            private.execute("BEGIN")
+            return shelf.records(private,now())
         if path=="/api/offline/list":
             private.execute("BEGIN")
             return offline.history(private)
@@ -763,6 +767,7 @@ def operation(master,c,me,path,p):
                 report["pictures"]=pictures.week(private,report,stamp)
                 report["picture_coach"]=coach.week(private,report,stamp)
                 report["labs"]=labs.week(private,report)
+                report["shelf"]=shelf.week(private,report)
                 report["reflections"]=closing.week(private,report)
                 report["methods"]=methods.week(private,report,qs,results,stamp)
             # The next action and this week's evidence must share one read snapshot.
@@ -779,6 +784,8 @@ def operation(master,c,me,path,p):
         if path=="/api/start":return start(private,p)
         if path=="/api/submit":return result_details(private,submit(private,p))
         private.execute("BEGIN IMMEDIATE")
+        if path=="/api/shelf/change":
+            return shelf.change(private,p,now(),DraftConflict)
         if path=="/api/picture/lab-save":
             return labs.store(private,p,now(),DraftConflict)
         if path in ("/api/picture/coach-save","/api/picture/coach-commit","/api/picture/coach-pause"):
@@ -822,9 +829,9 @@ def operation(master,c,me,path,p):
         if path=="/api/import":return import_offline(private,p)
     auth.guard(False)
 
-GET={"/api/dashboard","/api/export","/api/courses","/api/studio/draft","/api/account/list","/api/teaching/links","/api/account/me"}
+GET={"/api/shelf","/api/dashboard","/api/export","/api/courses","/api/studio/draft","/api/account/list","/api/teaching/links","/api/account/me"}
 GET.update({"/api/guide/inquiries","/api/guide/options","/api/retention","/api/backup/list","/api/checklist","/api/offline/list"})
-POST={"/api/start","/api/submit","/api/rate","/api/offline/create","/api/import","/api/course/import",
+POST={"/api/shelf/change","/api/start","/api/submit","/api/rate","/api/offline/create","/api/import","/api/course/import",
       "/api/draft/open","/api/draft/save","/api/draft/discard",
       "/api/path/select","/api/path/start",
       "/api/picture/lab-open","/api/picture/lab-save",
@@ -888,7 +895,7 @@ def make_server(dbpath,port=8877,lan=None):
                 # The private transaction has committed. Keep the master reservation through
                 # that commit, then release it without trying to commit an empty write while
                 # a concurrent dashboard still holds a read lock on the master.
-                if not reading and path.startswith("/api/picture/") and c.in_transaction and not c.total_changes:
+                if not reading and (path.startswith("/api/picture/") or path=="/api/shelf/change") and c.in_transaction and not c.total_changes:
                     c.rollback()
             self.reply(200,out)
         def do_GET(self):
@@ -896,9 +903,13 @@ def make_server(dbpath,port=8877,lan=None):
             path=urlsplit(self.path).path
             if path=="/api/health" and not lan:
                 self.reply(200,{"app":"xiaoy-development","version":VERSION,"status":"ready","recovery":recovered});return
-            if path in ("/","/app.js","/drafts.js","/path.js","/style.css","/studio.js","/reader.js","/lecture.js","/course.css","/daily.js","/daily.css","/skills.js","/skills.css","/retention.js","/retention.css","/guide.js","/guide.css","/inquiry.js","/inquiry.css","/recall.js","/recall.css","/trial.js","/trial.css","/priority.js","/priority.css","/transfer.js","/transfer.css","/confidence.js","/confidence.css","/method.js","/method.css","/today.js","/today.css","/visual.js","/visual.css","/picture.js","/picture.css","/coach.js","/coach.css","/lab.js","/lab-data.js","/lab.css","/compare.js","/compare.css","/packages.js","/packages.css"):
+            if path=="/shelf-data.json":
+                try:self.reply(200,shelf.catalog())
+                except ValueError as error:self.reply(503,{"error":str(error)})
+                return
+            if path in ("/","/shelf.html","/shelf.css","/shelf.js","/shelf-host.js","/shelf-models.js","/app.js","/drafts.js","/path.js","/style.css","/studio.js","/reader.js","/lecture.js","/course.css","/daily.js","/daily.css","/skills.js","/skills.css","/retention.js","/retention.css","/guide.js","/guide.css","/inquiry.js","/inquiry.css","/recall.js","/recall.css","/trial.js","/trial.css","/priority.js","/priority.css","/transfer.js","/transfer.css","/confidence.js","/confidence.css","/method.js","/method.css","/today.js","/today.css","/visual.js","/visual.css","/picture.js","/picture.css","/coach.js","/coach.css","/lab.js","/lab-data.js","/lab.css","/compare.js","/compare.css","/packages.js","/packages.css"):
                 fn="index.html" if path=="/" else path[1:]
-                ct=("text/html" if path=="/" else "text/css" if path.endswith(".css") else "text/javascript")+"; charset=utf-8"
+                ct=("text/html" if path in ("/","/shelf.html") else "text/css" if path.endswith(".css") else "text/javascript")+"; charset=utf-8"
                 self.reply(200,(ROOT/"界面"/fn).read_bytes(),ct);return
             if path=="/api/account/status":
                 try:

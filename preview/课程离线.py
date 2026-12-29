@@ -193,7 +193,7 @@ h1,h2,p{margin:0 0 10px}h1{font-size:26px}h2{font-size:21px}#status{min-height:1
       '<section class="loadFile"><label>继续上次答题，选择同一包的答案 JSON<input type="file" id="resumeFile" accept=".json,application/json"></label></section>'
       +('<details><summary>查看讲义</summary><pre>'+ESC(lecture)+'</pre></details>' if lecture else '')+
       '<form id="answers">'+''.join(blocks)+'</form>'
-      '<section id="finish"><h2>保存本次答案</h2><p>导出文件后，登录原账号，在「我的离线包」找到相同包号并回传。也可以在「资料与备份」中粘贴完整答案。</p><button id="make" type="button">导出答案 JSON</button><button id="text" type="button">显示并选中答案文本</button><p id="status" role="status"></p>'
+      '<section id="finish"><h2>保存本次答案</h2><p>导出文件后，登录原账号，在「我的离线包」找到相同包号并回传。也可以在「数据与备份」中粘贴完整答案。</p><button id="make" type="button">导出答案 JSON</button><button id="text" type="button">显示并选中答案文本</button><p id="status" role="status"></p>'
       '<textarea id="payload" rows="10" readonly aria-label="回传答案 JSON"></textarea><noscript>当前文件预览不支持脚本。可直接阅读讲义和题目，请用备忘录记录答案，并在联网后手动填写配套 JSON 回传模板。</noscript></section>'
       '<script type="application/json" id="pack">'+safe_script_json(data)+'</script><script>'+script+'</script></main></body></html>')
 def create(c,course,chapter,qs,public,lecture=None):

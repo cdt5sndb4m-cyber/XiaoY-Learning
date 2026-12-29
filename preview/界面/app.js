@@ -17,6 +17,8 @@ async function api(path,payload){
  const r=await fetch(path,Object.assign({credentials:"same-origin"},opts)),data=await r.json();if(!r.ok){if(r.status===401&&path!=="/api/login"&&path!=="/api/account/setup"){if(currentAccount){Drafts.detach();location.reload()}else showPairing()}const err=new Error(data.error||"请求失败");err.data=data;err.status=r.status;throw err;}return data;
 }
 function choosePanel(id,focusHeading=true){
+ if(id==="shelf")window.XYShelfHost?.enter();
+ if(id==="today")window.XYShelfHost?.sync();
  if(id==="records")Daily.week();
  if(id==="data"){Packs.load();Daily.checklist()}
  if(!$("appNav"))return;
@@ -41,6 +43,7 @@ function renderToday(d){
  Drafts.dashboard(d);
  Paths.render(d);
  Guide.home(d,Today.render(d));
+ window.XYShelfHost?.today(d.shelf);
 }
 function renderDashboard(d){
  renderToday(d);$("questionCount").textContent=d.questions;$("attemptCount").textContent=d.attempt_count;$("pendingCount").textContent=d.pending;$("wrongCount").textContent=d.wrong;

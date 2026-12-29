@@ -197,7 +197,7 @@ def plan(c, route, sources, qs, results, snapshot):
             tied = any(x["state"] == "顺序待核" for x in pending)
             offer(3, 0, "等待核对" if tied else "等待批改", None,
                   "多次作答的先后无法确认。可以在练习区重新作答，再刷新进度。" if tied else
-                  "简答已交卷。请在「资料与备份」确认已授权教师批改，评分后刷新进度。", 0)
+                  "简答已交卷。请在「数据与备份」确认已授权教师批改，评分后刷新进度。", 0)
     if choices:
         next_step = min(choices, key=lambda x: x[0])[1]
     else:

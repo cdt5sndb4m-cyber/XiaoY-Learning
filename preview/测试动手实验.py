@@ -69,7 +69,7 @@ def check(b):
         records.append(result)
         if i==0:
             today=req(b,"/api/dashboard")["today"]
-            assert today["practice"]==dict(picture=0,scene=0,retry=0,checked=0,lab=1)
+            assert today["practice"]==dict(picture=0,scene=0,retry=0,checked=0,lab=1,shelf=0)
             action={k:today[k] for k in ("day","revision","answers","retells","practice")}
             action.update(learned="我会数空位了。",question="为什么右边也少了？")
             req(b,"/api/day/close",action|dict(practice=today["practice"]|dict(lab=True)),expected=400)

@@ -62,7 +62,7 @@ def check(b):
     moment=app.now()
     view=lambda:req(b,READ,ref)
     assert len(dashboard()["items"])==1 and not dashboard()["win"]
-    assert req(b,"/api/dashboard")["today"]["practice"]==dict(picture=1,scene=1,retry=0,checked=0,lab=0)
+    assert req(b,"/api/dashboard")["today"]["practice"]==dict(picture=1,scene=1,retry=0,checked=0,lab=0,shelf=0)
     start=view()
     assert start["stage"]=="prepare" and start["choice"]=="ask" and start["suggestion"]
     assert start["original"]["support"]=="help" and "example" not in start
@@ -118,7 +118,7 @@ def check(b):
     assert verify["stage"]=="check" and verify["attempt"]==ANSWER and verify["plan"]==NOTE
     assert verify["example"]==coach.catalogue()["scene.ten"] and verify["original"]==start["original"]
     assert report(0)[0]["stage"]=="check" and not report(1)
-    assert req(b,"/api/dashboard")["today"]["practice"]==dict(picture=0,scene=0,retry=1,checked=0,lab=0)
+    assert req(b,"/api/dashboard")["today"]["practice"]==dict(picture=0,scene=0,retry=1,checked=0,lab=0,shelf=0)
     for invalid in (dict(result=True),dict(result=""),dict(quote=""),dict(quote="我先找空位置。"),
                     dict(quote=NOTE["goal"]),dict(note="一"*401),dict(result="unclear")):
         req(b,COMMIT,key(verify)|dict(values=EVIDENCE|invalid),expected=400)
