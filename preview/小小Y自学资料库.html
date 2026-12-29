@@ -1294,8 +1294,8 @@ class Library{
     return hero;
   }
   home(returning=false,write=true){
-    const prev=this.current;
-    this.current=null;this.route=null;
+    const prev=this.current,origin=this.sourceOrigin;
+    this.current=null;this.route=null;this.sourceOrigin=null;
     this.address(returning&&write?"#library":"","");
     const menu=labelled("div","ys-tabs","浏览方式");
     menu.setAttribute("role","group");
@@ -1320,8 +1320,15 @@ class Library{
     this.screen.replaceChildren(this.heading(),menu,this.filterEl,this.resultsBox,footer);
     this.menu();this.filterBar();this.results();
     if(returning){
-      const target=prev&&this.items.querySelector('[data-lesson="'+prev.id+'"],[data-book="'+prev.id+'"]');
-      if(target){target.focus({preventScroll:true});window.scrollTo(0,this.scrollY)}
+      // One lesson may be linked from several reading guides.
+      const related=origin&&this.items.querySelector('[data-source="'+origin.source+'"] [data-lesson="'+origin.lesson+'"]');
+      const target=related||prev&&this.items.querySelector('[data-lesson="'+prev.id+'"],[data-book="'+prev.id+'"]');
+      if(target){
+        const extra=related?.closest("details");
+        if(extra)extra.open=true;
+        target.focus({preventScroll:true});window.scrollTo(0,this.scrollY);
+        if(related)related.scrollIntoView({block:"nearest"});
+      }
       else focusTop(this.nav);
     }
   }
@@ -1515,7 +1522,11 @@ class Library{
     return card;
   }
   lessonButton(t,route,position){
-    const b=btn("",()=>this.open(t.id,undefined,route),"ys-mini");
+    const b=btn("",()=>{
+      const card=b.closest("[data-source]");
+      if(card)this.sourceOrigin={source:card.dataset.source,lesson:t.id};
+      this.open(t.id,undefined,route);
+    },"ys-mini");
     if(position!==undefined)b.append(e("span","ys-index",String(position+1).padStart(2,"0")));
     b.append(meta(this.grade(t)),e("span","ys-mini-title",t.title));
     if(done(this.state(t))===2){

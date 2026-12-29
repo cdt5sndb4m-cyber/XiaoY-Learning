@@ -69,6 +69,13 @@ async function publicCheck(){
   card.querySelector(".ys-mini").click();
   check(one(".ys-reading"),"linked lesson");click(".ys-reading-top button");
   check(one('[data-source="cycle"]')&&one(".ys-search-field").value==="water vapor","preserve search");
+  input(".ys-search-field","文献综述");
+  const linked='[data-source="cite"] [data-lesson="ac15"]';
+  check(one('[data-source="thesis"] [data-lesson="ac15"]'),"same lesson under two guides");
+  click('[data-source="cite"] .ys-related summary');
+  click(linked);click(".ys-reading-top button");
+  check(one(linked).closest("details").open&&document.activeElement===one(linked),"return to expanded link in original guide");
+  check(!one('[data-source="cite"] .ys-source-key').open,"keep reference answer closed");
   click(".ys-count button");tabs("lessons");click("[data-lesson=n12]");
   const routes=one(".ys-aside .ys-select");
   check(routes.options.length>1,"multiple routes");
