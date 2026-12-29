@@ -30,6 +30,29 @@ def review(d,pair=PAIR):
                 units=[dict(u,checked=True,questions=pair) for u in d["units"]])
 
 
+def check_goals(studio):
+    text="""第一章 软件交付
+验收基线是指双方约定用于核对交付物的一组标准。
+验收记录指的是本次核对留下的书面结果。
+先核对版本，再执行用例，最后签署记录。
+初验关注功能范围，终验关注交付清单。"""
+    uncertain="\n部分项目可能安排复测。\n是否需要再次签字？"
+    def inspect(value):
+        return studio("inspect",file("交付演练",value,"交付.txt"))
+    d=inspect(text+uncertain)
+    assert not d["units"] and d["report"]["pendingLines"]==[6,7] and d["report"]["ignored"]==2
+    for line,name in [(2,"验收基线"),(3,"验收记录")]:
+        assert f"L{line} · 请给「{name}」补齐同节同名学习目标。" in d["errors"]
+    updated=text.replace("验收基线是指","学习目标：理解 验收基线\n验收基线是指").replace(
+        "验收记录指的是","学习目标：了解 验收记录\n验收记录指的是")
+    d=inspect(updated+uncertain)
+    assert d["report"]["pendingLines"]==[8,9] and d["errors"]
+    assert "仍有未解决的讲义错误" in studio("preview",dict(ref=d["ref"]),400)["error"]
+    d=inspect(updated)
+    assert not d["errors"] and [(u["goal_line"],u["line"],u["level"]) for u in d["units"]]==[
+        (2,3,"understand"),(4,5,"know")]
+
+
 def main():
     with tempfile.TemporaryDirectory(prefix="studio-") as td:
         db=Path(td)/"db"
@@ -44,6 +67,7 @@ def main():
             n=dash()["path"]["next"]
             return req(b,"/api/path/start",dict(goal=cid,**{k:n[k] for k in ("action","version","question_id")}))
         try:
+            check_goals(studio)
             for role in ("super","learner","teacher"):
                 studio("inspect",file(),403,role)
                 studio("draft",None,403,role)
