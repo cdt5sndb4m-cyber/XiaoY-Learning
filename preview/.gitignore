@@ -56,3 +56,8 @@
 
 /候选数据/
 /.ui-*/
+
+# Optional original course for the content editor
+!/内容/拼读-四张字母卡.md
+!/内容/拼读-1-字母名和词中音.json
+!/内容/拼读-2-三个音连读.json
