@@ -65,6 +65,20 @@ const Paths=(()=>{
      note(e.message,true);
    }finally{busy=false}
  }
+ function mathReview(panel){
+   if(path.next.action!=="迁移自查"||
+      (path.goal!=="math"&&current().source.title!=="数感起步 · 一颗一声"))return;
+   const box=node("details",undefined,"mathReview"),links=node("div",undefined,"actions");
+   box.append(node("summary","选看图解 · 合起来、拿走、凑十"),
+     node("p","先点着图数一数，会数到十再试凑十。图里可以点「动手实验」。自练不计分，可跳过或回看。"),links);
+   for(const [book,skill] of [["num","加法"],["num","减法"],["math","凑十加法"]]){
+     const lesson=Visual.deck.find(x=>x.book===book&&x.skill===skill);
+     if(lesson)links.append(action(lesson.title,()=>Visual.open(lesson)));
+   }
+   const groups=path.goals.find(g=>g.title==="乘法起步 · 一盘一圈");
+   if(groups)box.append(node("p","能数到 15 后，想试试分组，可以在「今日学习 → 学习目标」选「"+groups.title+"」。"));
+   panel.append(box);
+ }
  function suggestion(panel,heading,sources){
    const n=path.next, s=current();
    const actions=node("div",undefined,"actions");
@@ -86,6 +100,7 @@ const Paths=(()=>{
    const related=path.steps.filter(s=>s.evidence.some(e=>r.items.some(i=>i.id===e.id&&i.version===e.version)));
    if(!related.length)return;
    suggestion(panel,"下一步",related);
+   mathReview(panel);
    panel.hidden=false;
  }
  function evidence(e,i){
@@ -141,6 +156,7 @@ const Paths=(()=>{
      list.append(li);
    });
    panel.append(list,node("small","诊断和应用各答对一次才能通过，按最近一次有效作答判断。点已答题目可查看答卷。","muted"));
+   mathReview(panel);
  }
  return {render,report,setCourses,target,start,startLabel,timeHint,explain,read,update};
 })();
