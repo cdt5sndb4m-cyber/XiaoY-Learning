@@ -169,6 +169,12 @@ async function accountCheck(){
     await ready(()=>one(".ys-try"),"not yet");
     answer(0);await ready(()=>contains(".ys-feedback","订正成功"),"fixed");
     click(".ys-schedule .ys-btn");await ready(()=>contains(".ys-schedule","已约"),"schedule");
+    const next=one(".ys-schedule .ys-link");
+    next.scrollIntoView({block:"start"});next.focus();next.click();
+    const slot=one('[data-slot="1"][aria-pressed="true"]');
+    const prompt=one(".ys-question h4").getBoundingClientRect();
+    check(slot&&document.activeElement===slot&&slot.getBoundingClientRect().top>=0&&
+      prompt.top>=0&&prompt.bottom<=innerHeight,"next question and focus in view");
     input(".ys-notes textarea",noteText);click(".ys-notes button");
     await ready(()=>contains(".ys-notes .ys-meta","已保存"),"stored");
     click(".ys-reading-top .ys-mark");await ready(()=>one(".ys-mark").getAttribute("aria-pressed")==="true","pinned");

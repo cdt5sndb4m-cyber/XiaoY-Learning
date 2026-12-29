@@ -1811,7 +1811,7 @@ class Library{
     };
     const showSlot=i=>{
       if(waiting)return;
-      slot=i;render();choices[i].focus({preventScroll:true});
+      slot=i;render();choices[i].focus();
     };
     ["自查","换个情境"].forEach((label,i)=>{
       const b=btn(label,()=>showSlot(i),"ys-chip");
