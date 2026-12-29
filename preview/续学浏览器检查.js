@@ -156,6 +156,28 @@
      verify($("reportNext").textContent.includes("迁移自查"),"goal self check");
      $("reportNext").querySelector(".pathStart").click();
      await wait(()=>!$("home").hidden&&document.activeElement===pick,"new goal picker");
+     verify(!$("pathPanel").querySelector(".mathReview"),"no math links for tiles");
+     pick.value="math";
+     pick.dispatchEvent(new Event("change"));
+     await wait(()=>!busy&&$("taskTitle").textContent==="十个一和一个十","math goal");
+     const answers=[2,0,0,1,2,1];
+     for(const [i,idx] of answers.entries()){
+       verify(!$("pathPanel").querySelector(".mathReview"),"no preview during practice");
+       $("taskAction").click();
+       await wait(()=>active&&!busy,"math paper");
+       $("q0").querySelectorAll("input")[idx].click();
+       $("finishPaper").click();
+       await wait(()=>!busy&&!$("results").hidden,"math result");
+       if(i<answers.length-1)$("back").click();
+     }
+     const review=$("reportNext").querySelector(".mathReview");
+     verify(review&&!review.open&&!review.textContent.includes("乘法起步"),"optional, published goals only");
+     review.querySelector("summary").click();
+     review.querySelector("button").click();
+     verify($("visualDialog").open&&$("visualDialog").querySelector("h3").textContent==="两堆合在一起","addition diagram");
+     $("visualDialog").close();
+     $("back").click();
+     verify(pick.value==="math"&&$("pathPanel").querySelector(".mathReview"),"review without goal change");
      pick.value="free";
      pick.dispatchEvent(new Event("change"));
      await wait(()=>!busy&&$("pathPanel").hidden,"free choice");
