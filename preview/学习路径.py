@@ -174,7 +174,7 @@ def plan(c, route, sources, qs, results, snapshot):
 
         for x in due:
             offer(0, ranks[learning.key(x)], "到期回忆", x,
-                  "这道题到了上次安排的复习时间。先凭记忆重做，交卷后再核对。", 3)
+                  "这道题到了上次安排的复习时间。先凭记忆重做，交卷后再核对。", 3, x["due_at"])
         if due:
             continue
         for x in wrong:
