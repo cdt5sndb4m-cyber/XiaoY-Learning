@@ -53,7 +53,72 @@ def upgrade():
     print("PASS 临时 0.6 结构升级，账号、草稿、交卷、复习卡和评价记录保持一致。")
 
 
+def due_retry():
+    for grade in (1,3):
+        check_due_retry(grade)
+
+
+def check_due_retry(grade):
+    """A missed scheduled review starts a new correction, even within the same second."""
+    with tempfile.TemporaryDirectory() as tmp:
+        server,t,base=run(Path(tmp)/"test.sqlite3")
+        def start(action):
+            path=req(base,"/api/dashboard")["path"]
+            assert path["next"]["action"]==action
+            return req(base,"/api/path/start",command(path))
+        def submit(p,answer):
+            return req(base,"/api/submit",dict(attempt_id=p["attempt_id"],revision=p["revision"],answers={qid:answer}))
+        def save(p,answer):
+            req(base,"/api/draft/save",dict(attempt_id=p["attempt_id"],revision=0,position=0,answers={qid:answer}))
+        try:
+            req(base,"/api/path/select",{"goal":"tile"})
+            first=start("起点诊断")
+            q,=first["questions"]
+            qid=q["id"]
+            rated=submit(first,1)
+            assert rated["score"]==0
+            if grade==3:
+                rated=submit(start("错题回忆"),0)
+                assert rated["items"][0]["recovered"]
+            rating=dict(attempt_id=rated["attempt_id"],question_id=qid,version=q["version"],rating=grade)
+            due=req(base,"/api/rate",rating)["due_at"]
+            with (patch.object(app,"time") as clock,patch.object(app.learning,"time",clock),
+                  patch.object(app.retention,"time",clock)):
+                clock.time.return_value=due-1
+                clock.time_ns.side_effect=lambda:clock.time()*10**9
+                old=req(base,"/api/start",dict(course=q["course"],chapter=q["chapter"],count=1))
+                assert old["questions"]==[q]
+                save(old,0)
+                clock.time.return_value=due
+                if grade==1:
+                    paper=start("到期回忆")
+                else:
+                    paper=req(base,"/api/retention/start",dict(attempt_id=rated["attempt_id"],plan_id=rated["attempt_id"],
+                              question_id=qid,version=q["version"],due_at=due))
+                assert not paper.get("answers") and submit(paper,1)["reviews"][0]["status"]=="wrong"
+                previous=paper["attempt_id"]
+                for i,answer in enumerate((1,1,0)):
+                    action="错题回忆" if grade==3 and i==0 else "换种方法"
+                    retry=start(action)
+                    aid=retry["attempt_id"]
+                    assert aid not in (old["attempt_id"],previous) and not retry.get("answers")
+                    assert start(action)["attempt_id"]==aid
+                    save(retry,answer)
+                    resumed=start(action)
+                    assert resumed["attempt_id"]==aid and resumed["answers"]=={qid:answer}
+                    clock.time.return_value=due+i+1
+                    result=submit(resumed,answer)
+                    assert result["score"]==int(answer==0) and result["origin"]["attempt_id"]==previous
+                    assert all(d["attempt_id"]!=aid for d in req(base,"/api/dashboard")["drafts"])
+                    previous=aid
+                assert result["items"][0]["recovered"]
+                assert req(base,"/api/draft/open",{"attempt_id":old["attempt_id"]})["answers"]=={qid:0}
+                assert req(base,"/api/results/"+paper["attempt_id"])["reviews"][0]["status"]=="wrong"
+        finally:stop(server,t)
+
+
 def main():
+    if app.learning.available():due_retry()
     with tempfile.TemporaryDirectory(prefix="xiaoy_path_") as tmp:
         db=Path(tmp)/"test.sqlite3"
         server,t,base=run(db)
@@ -176,8 +241,8 @@ def main():
             assert expect("迁移自查")["steps"][0]["evidence"][1]["recovered"]
             # Select an earlier skill and demonstrate prerequisites clear after distinct answers.
             select("english")
-            eng=submit(start("起点诊断"),1)
-            submit(start("换例应用"),2)
+            submit(start("起点诊断"),1)
+            eng=submit(start("换例应用"),2)
             p=expect("起点诊断")
             assert p["steps"][0]["ready"] and p["steps"][1]["id"]==p["next"]["skill"]
             assert select("both")["next"]["question_id"]=="path.math.ten.check"
@@ -189,11 +254,27 @@ def main():
                 submit(math,1 if answer==0 else 0)
                 assert expect("错题回忆")["next"]["question_id"]==mid
                 eid=eng["items"][0]["id"]
-                req(base,"/api/rate",dict(attempt_id=eng["attempt_id"],question_id=eid,version=1,rating=3))
-                with app.db_open(users.paths[db]) as c:
-                    c.execute("UPDATE review_card SET due_at=0 WHERE question_id=?",(eid,))
-                assert expect("到期回忆")["next"]["question_id"]==eid
-                submit(start("到期回忆"),1)
+                rating=dict(attempt_id=eng["attempt_id"],question_id=eid,version=1,rating=3)
+                due=req(base,"/api/rate",rating)["due_at"]
+                # Advance to the real FSRS deadline without rewriting cards or review events.
+                with (patch.object(app,"time") as clock,
+                      patch.object(app.learning,"time",clock),
+                      patch.object(app.retention,"time",clock)):
+                    clock.time.return_value=due-1
+                    clock.time_ns.side_effect=lambda:clock.time()*10**9
+                    assert expect("错题回忆")["next"]["question_id"]==mid
+                    old=repeat(app.public_question(eng["items"][0]))
+                    saved=dict(attempt_id=old["attempt_id"],revision=0,position=0,answers={eid:2})
+                    req(base,"/api/draft/save",saved)
+
+                    clock.time.return_value=due
+                    assert expect("到期回忆")["next"]["question_id"]==eid
+                    paper=start("到期回忆")
+                    assert paper["attempt_id"]!=old["attempt_id"] and not paper.get("answers")
+                    assert start("到期回忆")["attempt_id"]==paper["attempt_id"]
+                    assert submit(paper,2)["reviews"][0]["status"]=="correct"
+                    original_draft=req(base,"/api/draft/open",{"attempt_id":old["attempt_id"]})
+                    assert original_draft["answers"]==saved["answers"]
                 submit(start("错题回忆"),answer)
                 assert expect("换例应用")["next"]["question_id"]=="path.math.ten.apply"
             # Same timestamp in legacy data gives no ordering, hence no implied progress.
