@@ -147,6 +147,12 @@ async function publicCheck(){
       check(el.querySelectorAll(".ys-terms dd").length===(s.terms||[]).length,t.id+" vocabulary");
     }
     check(one(".ys-handout").textContent.includes(t.checks[1].why),t.id+" handout");
+    if(t.id==="m2"){
+      check(contains(".ys-out","4＋4＋4＝3 × 4")&&contains(".ys-out","先写每袋颗数"),"three bags of four");
+      all(".ys-slider button")[1].click();
+      check(contains(".ys-out","3＋3＋3＋3＝4 × 3")&&contains(".ys-out","不符合要求")&&
+        contains(".ys-out","乘法交换律"),"same product, different packing");
+    }
     if(models[t.id]){
       graphicCheck(t.id);
     }
