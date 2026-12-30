@@ -1758,7 +1758,14 @@ class Library{
       less.disabled=v===0;more.disabled=v===limit;
     };
     range.oninput=()=>render(Number(range.value));
-    const less=btn("−",()=>render(Number(range.value)-1),"ys-btn"),more=btn("＋",()=>render(Number(range.value)+1),"ys-btn");
+    const step=delta=>event=>{
+      const button=event.currentTarget;
+      // Disabling a focused step button drops keyboard focus to the page.
+      const keepFocus=event.detail===0&&document.activeElement===button;
+      render(Number(range.value)+delta);
+      if(keepFocus&&button.disabled)range.focus({preventScroll:true});
+    };
+    const less=btn("−",step(-1),"ys-btn"),more=btn("＋",step(1),"ys-btn");
     less.setAttribute("aria-label","往前一步");more.setAttribute("aria-label","往后一步");
     bar.append(less,range,more);
     section.firstChild.append(btn("复位",()=>render(start),"ys-link ys-cover","reset"));
