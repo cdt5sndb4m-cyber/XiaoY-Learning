@@ -99,9 +99,11 @@ const Reader=(()=>{
    const head=focus.kind==="concept"?focus.parts[0]:lookup(section)?.parts[0]||book.title;
    $("sourceHeading").textContent=recall?"合上讲义回忆":head;
    const name=book.file||"课程原文", version=book.revision?" v"+book.revision:"";
-   const extra=book.extra&&focus.line>book.lecture.split("\n").length;
-   $("sourceLocation").textContent=(archived?"历史版本 · ":"")+book.title+" · "+
-     (extra?"拓展阅读":name+version)+(recall?"":" · L"+focus.line);
+   const extra=book.extra&&(recall?cards[index].line:focus.line)>book.lecture.split("\n").length;
+   // Course titles and filenames can contain the answer to a recall card.
+   const source=extra?"拓展阅读":(recall?"课程原文":name)+version;
+   $("sourceLocation").textContent=(archived?"历史版本 · ":"")+
+     (recall?source:book.title+" · "+source+" · L"+focus.line);
    for(const [id,label,available] of [["text","讲义原文",true],["map","流程与对比",rows.some(r=>["flow","event","compare","prerequisite"].includes(r.kind))],
       ["lab","方格实验",book.id==="tile"],["recall","合上讲义回忆",cards.length]]){
      if(!available)continue;

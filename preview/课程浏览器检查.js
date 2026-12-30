@@ -78,7 +78,17 @@
      .reduce((n,e)=>n+Number(/(\d+) 张回忆卡/.exec(e.textContent)?.[1]||0),0);
    test(sum===43,"card count "+sum);
    choosePanel("courses",false);
-   if(stage==="shelf"){viewport();return next("book")}
+   if(stage==="shelf"){
+     viewport();
+     const title="项目变更：登记、评审、归档",file="登记-评审-归档.md";
+     Reader.open({title,file,revision:1,lecture:"# 变更处理\n流程：登记 → 评审 → 归档"});
+     click('[data-view="recall"]');
+     test($("sourceLocation").textContent==="课程原文 v1"&&document.querySelector(".recallAnswer").hidden,"no answer in recall header");
+     click(".revealCard");click(".recallAnswer button");
+     test($("sourceLocation").textContent===title+" · "+file+" v1 · L2","restore full source");
+     $("sourceDialog").close();
+     return next("book");
+   }
    if(stage==="book"){
      click('[data-book="eng"]');
      test($("sourceDialog").open&&$("bookTree").querySelectorAll(".conceptLink").length===4,"tree");
