@@ -42,7 +42,17 @@ async function publicCheck(){
   check(!one("#appNav")&&!one(".ys-schedule button"),"public mode");
   dimension("directory");
   check(one("[data-lesson=e0]"),"starter English visible");
-  input(".ys-search-field","零基础英语");click("[data-lesson=e0]");
+  for(const id of ["n0","e0","ai6"]){
+    const pick='[data-start="'+id+'"]';
+    check(one(pick)?.getClientRects().length,id+" starter visible");
+    click(pick);
+    check(contains(".ys-chapter",data.lessons.find(t=>t.id===id).title),id+" starter lesson");
+    click(".ys-reading-top button");
+    check(document.activeElement===one(pick),id+" starter return");
+  }
+  input(".ys-search-field","零基础英语");
+  check(one(".ys-starters").hidden,"hide starters during search");
+  click("[data-lesson=e0]");
   check(contains(".ys-out","大写：F、N")&&!contains(".ys-out","/en/"),"letters first");
   const nextRow=()=>all(".ys-slider button")[1].click();
   nextRow();check(contains(".ys-out","小写：f、n"),"same columns");

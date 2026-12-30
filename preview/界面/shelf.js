@@ -183,7 +183,16 @@ class Library{
     };
     const wrap=e("div","ys-search");wrap.append(icon("search"),this.search);
     const picture=e("div","ys-art");picture.append(art());
-    copy.append(wrap);hero.append(copy,picture);
+    const starts=labelled("div","ys-tools ys-starters","零基础入门");
+    starts.setAttribute("role","group");
+    starts.append(e("span","","零基础"));
+    for(const [id,label] of [["n0","数纽扣"],["e0","英语字母"],["ai6","AI 提示词"]]){
+      const b=btn(label,()=>{this.startOrigin=id;this.open(id)},"ys-link");
+      b.dataset.start=id;
+      starts.append(b);
+    }
+    this.starts=starts;
+    copy.append(wrap,starts);hero.append(copy,picture);
     return hero;
   }
   home(returning=false,write=true){
@@ -212,6 +221,13 @@ class Library{
       "开放阅读 · 无需登录。书签、作答和笔记仅在本页保留，刷新即清除。只有打开来源页时才会访问站外网站。");
     this.screen.replaceChildren(this.heading(),menu,this.filterEl,this.resultsBox,footer);
     this.menu();this.filterBar();this.results();
+    const start=this.startOrigin;
+    this.startOrigin=null;
+    if(returning&&start&&prev?.id===start&&!this.starts.hidden){
+      this.starts.querySelector('[data-start="'+start+'"]').focus({preventScroll:true});
+      window.scrollTo(0,this.scrollY);
+      return;
+    }
     if(returning){
       const target=prev&&this.items.querySelector('[data-lesson="'+prev.id+'"],[data-book="'+prev.id+'"]');
       if(target){target.focus({preventScroll:true});window.scrollTo(0,this.scrollY)}
@@ -324,6 +340,7 @@ class Library{
     if(this.current)return;
     const all=this.filtered(),f=this.filters,mine=this.tab==="mine";
     const filter=f.stage||f.grade||f.subject||f.search||this.tab==="sources"&&f.kind||mine&&f.mine!=="all"||this.tab==="lessons"&&f.model;
+    this.starts.hidden=this.tab!=="lessons"||Boolean(filter);
     const title=({lessons:filter?"筛选结果":"从一个问题开始",books:"从小学到大学的自学读本",routes:"跨年级路线",sources:"中文导读与来源",mine:"我的书架"})[this.tab];
     const units=({lessons:"节短课",books:"篇读本",routes:"条路线",sources:"份资料",mine:"节短课"})[this.tab];
     this.count.replaceChildren(e("h3","",title),meta("共 "+all.length+" "+units));

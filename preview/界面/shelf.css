@@ -69,6 +69,10 @@
   font:inherit;font-size:16px;background:transparent;border:0;outline:none;border-radius:0;color:#143d3a;box-shadow:none;
 }
 .xyShelf .ys-search input::placeholder{color:#697b78;opacity:1}
+.xyShelf .ys-starters{margin-top:12px;gap:8px;color:#d4e9df;font-size:14px}
+.xyShelf .ys-starters button{color:#fffdf6;background:#ffffff18;border:1px solid #ffffff59;border-radius:20px;min-height:36px;font-size:14px;padding:4px 10px}
+.xyShelf .ys-starters button:hover{background:#ffffff30}
+.xyShelf .ys-starters button:focus-visible{outline-color:#efc079}
 .ys-art{flex:0 0 38%;max-width:396px}
 .ys-art svg,.ys-picture svg,.ys-emblem{display:block;width:100%;height:auto}
 .ys-tabs{display:flex;align-items:stretch;gap:36px;padding:12px 4px 0;border-bottom:1px solid #d6dfd8}
@@ -282,6 +286,7 @@
 }
 @container library (max-width:355px){
   .ys-hero{padding:16px 14px}
+  .xyShelf .ys-starters button{font-size:13px;padding-inline:6px}
   .xyShelf .ys-hero :is(h1,h2){font-size:26px}
   .xyShelf .ys-hero p{font-size:12.5px}
   .xyShelf .ys-ages .ys-chip{padding:5px 10px}
