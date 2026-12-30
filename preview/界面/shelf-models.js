@@ -144,6 +144,14 @@ function axes(ctx,x,y,right,top){
 }
 // [question, starting index, last index, draw]. Each caption is also a text alternative.
 const models={
+ n0:["给小熊装 4 颗纽扣。每按一下「＋」就从桌上放进一颗，够了就停。",0,5,({dot,box,txt},v)=>{
+   box(10,27,156,86,"#e6f0ff",10,blue);
+   for(let i=0;i<v;i++)dot(32+i*28,70,10,sea);
+   for(let i=0;i<5-v;i++)dot(202+i*28,70,10,sea);
+   txt(88,135,"蓝盒里");txt(258,135,"桌上");
+   return "盒里有 "+v+" 颗（"+"零一二三四五"[v]+"），桌上有 "+(5-v)+" 颗。"+
+     (v===4?"正好，停手。":v===5?"多拿了一颗。按一下「−」放回桌上。":"还没到四，再放一颗。");
+ }],
  n1:["从右边移几颗，刚好凑满一盒？",0,2,({dot,box,txt},v)=>{
    box(20,26,182,78,"#fff",10,sea);
    for(let i=0;i<10;i++)dot(42+i%5*34,48+34*Math.floor(i/5),12,i<8?sea:i<8+v?sun:"#eef3ee",i<8+v?"none":"#819f97");
@@ -358,6 +366,19 @@ const models={
    });
    return ["先找做事的。这里是小鸭。","小鸭做什么？小鸭游泳。","小鸭在哪里游泳？在池塘里。"][v];
  }],
+ e0:["每列一个字母。先猜下一行，再按「＋」揭开。按「−」可以盖回去。",0,3,({box,txt},v)=>{
+   const rows=[["大写","F","N"],["小写","f","n"],["字母名","/ef/","/en/"],["词首音","file  /f/","note  /n/"]];
+   rows.forEach(([label,left,right],i)=>{
+     const y=5+i*36;
+     txt(48,y+20,label);
+     [left,right].forEach((value,j)=>{
+       const x=94+j*124;
+       box(x,y,116,31,i>v?"#eef3ee":j?"#ffe3ab":wash);
+       txt(x+58,y+21,i>v?"？":value,ink,i<2?21:16);
+     });
+   });
+   return rows.slice(0,v+1).map(([label,a,b])=>label+"："+a+"、"+b).join("。")+"。";
+ }],
  e8:["把中间的修饰语盖住，句子还读得通吗？",0,2,({box,txt,line},v)=>{
    box(15,35,85,39,wash);box(239,35,82,39,wash);box(104,35,131,39,v===1?"#d7dfdd":"#ffe6b8");
    txt(58,60,"The girl",ink,15);txt(279,60,"sings.",ink,15);
@@ -458,6 +479,26 @@ const models={
    dot(172,75,5,"#fff",ink);
    txt(72,26,"x → 1");txt(268,118,"y → 2");txt(212,95,"(1, 2)",ink,12);
    return "x 分别是 "+num(1-h)+"、"+num(1+h)+"，函数值为 "+num(2-h)+"、"+num(2+h)+"。原式在 1 处没有定义。";
+ }],
+ ai6:["从南门沿箭头走。先猜第 5 格在哪儿，再按＋逐格核对。",0,6,({line,dot,txt,arrow},v)=>{
+   const stops=[[60,124,"南门"],[60,90],[60,56,"钟楼"],[119,56],[178,56],[237,56,"白桥"],[237,22,"花坛"]];
+   stops.forEach(([x,y,name],i)=>{
+     if(i){
+       const [a,b]=stops[i-1],dx=Math.sign(x-a),dy=Math.sign(y-b);
+       if(i<=v)arrow(a+dx*7,b+dy*7,x-dx*9,y-dy*9,i===6?rust:sea,2);
+       else line(a,b,x,y,"#92a6a2",2,"4 4");
+     }
+     dot(x,y,i===v?7:4,i===v?sun:i<v?sea:"#fff",ink);
+     if(name)txt(x+(i<3?-31:32),y+5,name);
+     if(i===1||i===2)txt(x+18,y+(i===1?5:20),i,ink,12);
+     else if(i===6)txt(x-18,y+5,i,ink,12);
+     else if(i)txt(x,y+23,i,ink,12);
+   });
+   txt(207,106,"原上限 5 格",ink,14);
+   txt(207,132,v===6?"试走多 1 格":"已走 "+v+" 格",v===6?rust:sea,15);
+   const place=stops[v][2];
+   return v===6?"试走到花坛要 6 格，超过原上限 1 格。先问对方是否同意。":
+     "已走 "+v+" 格"+(place?"，在"+place:"")+"。"+(v===5?"已到上限，离花坛还差 1 格。":"再走一步看看。");
  }],
  ai15:["每次都用新位置的斜率，再往下走一步。",0,5,(ctx,v)=>{
    const {txt,dot,line}=ctx,x=n=>29+n*47,y=n=>123-14*n,w=i=>3-2/2**i;
