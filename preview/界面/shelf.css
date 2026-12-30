@@ -396,7 +396,7 @@
 .xyShelf .ys-prose .ys-plate h3{font-size:17px;margin:0 0 5px}
 .xyShelf .ys-prose .ys-plate .ys-picture{margin:6px 0;padding:0}
 @media print{
-  .xyShelf .ys-prose .ys-plate[hidden]{display:block!important}
+  .xyShelf .ys-plate[hidden]{display:block!important}
   .xyShelf .ys-prose .ys-plate .ys-cover{display:none}
 }
 .xyShelf .ys-aside select.ys-select{width:100%;max-width:100%;min-width:0;margin:3px 0 5px;font-weight:610;color:#1b584b}

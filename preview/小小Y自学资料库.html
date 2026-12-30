@@ -404,7 +404,7 @@
 .xyShelf .ys-prose .ys-plate h3{font-size:17px;margin:0 0 5px}
 .xyShelf .ys-prose .ys-plate .ys-picture{margin:6px 0;padding:0}
 @media print{
-  .xyShelf .ys-prose .ys-plate[hidden]{display:block!important}
+  .xyShelf .ys-plate[hidden]{display:block!important}
   .xyShelf .ys-prose .ys-plate .ys-cover{display:none}
 }
 .xyShelf .ys-aside select.ys-select{width:100%;max-width:100%;min-width:0;margin:3px 0 5px;font-weight:610;color:#1b584b}
@@ -1575,11 +1575,7 @@ class Library{
             row.append(cell);
           });
         });
-        if(bookModels[book.id]){
-          const chart=this.model(book);
-          chart.classList.add("ys-plate");
-          article.append(chart);
-        }
+        if(bookModels[book.id])article.append(this.model(book));
         article.append(table);
       }
     });
@@ -1679,8 +1675,9 @@ class Library{
     const symbol=e("div","ys-chapter-mark");symbol.append(emblem(t));header.append(title,symbol);
     const layout=e("div","ys-reader"),main=e("div","ys-main"),aside=e("div","ys-aside");
     const anchors=e("div","ys-anchor");
-    const steps=this.example(t);
-    if(models[t.id])main.append(this.model(t));
+    const chart=models[t.id]?this.model(t):null;
+    const steps=this.example(t,chart);
+    if(chart)main.append(chart);
     main.append(steps);
     const self=this.practice(t,slot),notes=this.notes(t);
     main.append(self,this.handout(t),notes);
@@ -1708,13 +1705,13 @@ class Library{
     this.screen.replaceChildren(reader);
     if(slot!==undefined)focusTop(self);else{h.focus({preventScroll:true});window.scrollTo(0,0)}
   }
-  example(t){
+  example(t,chart){
     const section=this.section("跟着例子走一遍","read");
     const row=section.firstElementChild,flow=e("div","ys-flow"),pit=e("div","ys-pit");
-    const hint=e("p","ys-muted","先在心里讲一遍，再点每一步核对。");
+    const hint=e("p","ys-muted","先在心里讲一遍，再点每一步核对。"+(chart?"全部揭开后，图解会回到原来的位置。":""));
     let covered=false;
     const reveals=[true,true,true];
-    const redraw=()=>{
+    const redraw=target=>{
       for(let i=0;i<3;i++){
         const box=flow.children[i],b=box.firstChild;
         box.lastChild.hidden=!reveals[i];
@@ -1723,15 +1720,19 @@ class Library{
       }
       cover.textContent=covered?"展开全部":"遮住回想";
       hint.hidden=!covered;pit.hidden=covered;
+      if(chart&&chart.hidden!==covered){
+        chart.hidden=covered;
+        target.scrollIntoView({block:"nearest"});
+      }
     };
     const cover=btn("",()=>{
-      covered=!covered;reveals.fill(!covered);redraw();
+      covered=!covered;reveals.fill(!covered);redraw(cover);
     },"ys-btn ys-cover");
     row.append(cover);
     t.keys.forEach((key,i)=>{
       const part=e("div","ys-step");
       const b=btn("",()=>{
-        reveals[i]=!reveals[i];covered=reveals.includes(false);redraw();
+        reveals[i]=!reveals[i];covered=reveals.includes(false);redraw(b);
       },"ys-reveal");
       b.append(e("span","ys-circle",String(i+1)),e("strong","",key),meta(""));
       part.append(b,e("p","",t.steps[i]));flow.append(part);
@@ -1739,12 +1740,13 @@ class Library{
     pit.append(e("strong","","容易混淆　"),t.pitfall);
     const explain=e("p","ys-tip");
     explain.append(e("strong","","换你来讲　"),t.ask);
-    section.append(hint,flow,pit,explain);redraw();
+    section.append(hint,flow,pit,explain);redraw(cover);
     return section;
   }
   model(t){
     const [prompt,start,limit,draw]=models[t.id]||bookModels[t.id];
     const section=this.section("动手看一看"),bar=e("div","ys-slider"),picture=e("div","ys-picture");
+    section.classList.add("ys-plate");
     const desc=e("output","ys-out");
     desc.setAttribute("aria-live","polite");
     const range=labelled("input","ys-range",prompt);
