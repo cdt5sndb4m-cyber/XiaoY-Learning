@@ -192,6 +192,16 @@ async function accountCheck(){
     click(".ys-reading-top button");tabs("mine");check(contains(".ys-course","两题已完成"),"both solved");
     click(dashboard);await ready(()=>!contains("#shelfToday","去换题"),"dashboard cleared");
     click(shelf);await ready(()=>one(".ys-course"),"navigate again");dimension("after");
+    // Either question can be attempted first.
+    const [self,other]=(await XYShelf.load()).lessons.find(x=>x.id==="s2").checks;
+    tabs("lessons");click('[data-lesson="s2"]');click('[data-slot="1"]');answer(other.answer);
+    await ready(()=>contains(".ys-feedback","自查题还没作答"),"second correct before first");
+    click('[data-slot="0"]');answer((self.answer+1)%self.options.length);
+    await ready(()=>one(".ys-try"),"first still wrong");
+    click('[data-slot="1"]');check(contains(".ys-feedback","自查题还需要订正"),"second cannot correct first");
+    click('[data-slot="0"]');answer(self.answer);
+    await ready(()=>contains(".ys-feedback","订正成功"),"first corrected");
+    click('[data-slot="1"]');check(contains(".ys-feedback","你也答对了")&&!contains(".ys-feedback","自查题还"),"stale self-check reminder");
   }
 }
 try{
