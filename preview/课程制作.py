@@ -127,7 +127,17 @@ def analyze(material):
     errors=[f'{issue["at"]} · {issue["message"]}' for issue in report["issues"] if issue["code"] in BLOCK]
     errors.extend(f'L{r["line"]} · {r["reason"]}' for r in rows if r["status"]=="pending")
     separators=sum(r["kind"]=="compare" and r["reason"]=="Markdown 对比表头" for r in rows)
-    if doc["skipped"]>separators:errors.append("讲义含跳过的结构，请移除代码块、注释等后重新解析。")
+    if doc["skipped"]>separators:
+        lines=doc["source"].split("\n")
+        # word_reader 仅给未按对比表解析的物理表行添加四格缩进。
+        table_lines=[o["line"] for o in material["origins"]
+                     if o["kind"]=="table_row" and lines[o["line"]-1].startswith("    ")]
+        if table_lines:
+            locations="、".join(f"L{i}" for i in table_lines[:6])+("…" if len(table_lines)>6 else "")
+            errors.append(f"{locations} · DOCX 表格共 {len(table_lines)} 行仅按物理行列转写，未参与结构解析。"
+                          "请对照原件逐行核对表头与单元格，在副本中按原义写成正文，保留单位和空缺，再重新导入。")
+        if doc["skipped"]>separators+len(table_lines):
+            errors.append("讲义含跳过的结构，请核对缩进、代码块或注释，保留原意整理为正文后重新解析。")
     sections={r["line"]:r["parts"][0] for r in rows if r["kind"]=="section"}
     targets={r["line"]:r for r in rows if r["kind"]=="goal" and r["status"]=="supported"}
     units={}
@@ -150,7 +160,11 @@ def analyze(material):
             if name not in units or units[name]["section"]!=r["section"]:
                 errors.append(f'L{r["line"]} · 目标「{name}」缺少同节定义。')
     core={n:u for n,u in units.items() if u["level"] in ("must","understand")}
-    if not core:errors.append("未找到可练习的知识点。请按示例写入章节、学习目标和同名定义。")
+    if not core:
+        hint="请按示例写入章节、学习目标和同名定义。"
+        if any(r["status"]=="pending" and "否定" in r["reason"] and "不" in r["quote"] for r in rows):
+            hint="术语中的「不」也可能触发否定提示。请按行号核对原文，若用词准确，请保留原词、暂缓发布。"
+        errors.append("未找到可练习的知识点。"+hint)
     if len(core)>30:errors.append("一次最多发布 30 个核心知识点，请拆分课程。")
     if any(len(u["chapter"])>200 for u in core.values()):errors.append("章节名称超过 200 字，请缩短标题。")
     for r in rows:
