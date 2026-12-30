@@ -67,6 +67,19 @@ async function publicCheck(){
   click('[data-slot="1"]');answer(2);
   await ready(()=>contains(".ys-feedback","换了情境"),"new word");
   click(".ys-bottom .ys-primary");check(contains(".ys-chapter","我和你"),"continue to pronouns");
+  const cards=[["I am Lin.","指小林","I我am是Lin小林"],["You are Mei.","指小美","You你are是Mei小美"],["I am Mei.","现在指小美","I我am是Mei小美"]];
+  for(const [i,[sentence,hint,pairs]] of cards.entries()){
+    if(i)nextRow();
+    check(contains(".ys-out",sentence)&&!one(".ys-picture rect")&&!contains(".ys-out",hint),"guess "+sentence);
+    nextRow();
+    check(all(".ys-picture rect").length===3&&contains(".ys-out",hint),"word cards "+sentence);
+    check(contains(".ys-picture",pairs+"."),"word meanings "+sentence);
+    check(one(".ys-range").getAttribute("aria-valuetext")===one(".ys-out").textContent,"accessible "+sentence);
+  }
+  click(".ys-section-title .ys-cover");check(contains(".ys-out","I am Lin.")&&!one(".ys-picture rect"),"cover cards");
+  answer(0);await ready(()=>contains(".ys-try","先看是谁在说"),"speaker hint");
+  answer(1);await ready(()=>contains(".ys-feedback","订正成功"),"speaker retry");
+  click('[data-slot="1"]');answer(0);await ready(()=>contains(".ys-feedback","换了情境"),"listener");
   click(".ys-reading-top button");click(".ys-count button");
   input('[data-field="grade"]',"13","change");
   check(all(".ys-course").every(el=>el.textContent.includes("大一"))&&all(".ys-course").length>=10,"university");

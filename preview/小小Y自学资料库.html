@@ -803,6 +803,31 @@ const models={
    });
    return rows.slice(0,v+1).map(([label,a,b])=>label+"："+a+"、"+b).join("。")+"。";
  }],
+ e1:["先用手指按空格分词。按「＋」核对，再按一次换句子。按「−」可退回重猜。",0,5,({box,txt},v)=>{
+   const [who,words,meaning,why]=[
+     ["小林对小美说","I am Lin","我 是 小林","大写的 I 单独就是一个词，这里指小林。"],
+     ["小林对小美说","You are Mei","你 是 小美","句首的 You 和 you 是同一个词。三个字母合起来指小美。"],
+     ["小美对小林说","I am Mei","我 是 小美","换了说话人，I 现在指小美。句末的小点是句号，不另算一个词。"]
+   ][Math.floor(v/2)];
+   const sentence=who+"「"+words+".」";
+   txt(172,24,who,sea,17);
+   if(v%2===0){
+     txt(172,80,words+".",ink,32);
+     const ask="有几个词？第一个词指谁？";
+     txt(172,129,ask,ink,17);
+     return sentence+ask;
+   }
+   const gloss=meaning.split(" ");
+   const cards=words.split(" ");
+   cards.forEach((word,i)=>{
+     const x=16+i*104;
+     box(x,39,92,93,i?wash:"#ffe3ab",9);
+     txt(x+46,77,word,ink,26);
+     txt(x+46,113,gloss[i],ink,18);
+   });
+   txt(324,77,".",ink,26);
+   return sentence+"按空格分成三个词。"+cards.map((word,i)=>word+"（"+gloss[i]+"）").join("、")+"。"+why;
+ }],
  e8:["把中间的修饰语盖住，句子还读得通吗？",0,2,({box,txt,line},v)=>{
    box(15,35,85,39,wash);box(239,35,82,39,wash);box(104,35,131,39,v===1?"#d7dfdd":"#ffe6b8");
    txt(58,60,"The girl",ink,15);txt(279,60,"sings.",ink,15);
