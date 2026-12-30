@@ -78,7 +78,24 @@
      .reduce((n,e)=>n+Number(/(\d+) 张回忆卡/.exec(e.textContent)?.[1]||0),0);
    test(sum===43,"card count "+sum);
    choosePanel("courses",false);
-   if(stage==="shelf"){viewport();return next("book")}
+   if(stage==="shelf"){
+     viewport();
+     const title="项目变更：登记、评审、归档",file="登记-评审-归档.md";
+     Reader.open({title,file,revision:1,lecture:"# 变更处理\n流程：登记 → 评审 → 归档"});
+     click('[data-view="recall"]');
+     test($("sourceLocation").textContent==="课程原文 v1"&&document.querySelector(".recallAnswer").hidden,"no answer in recall header");
+     click(".revealCard");
+     const locate=document.querySelector(".recallAnswer button");
+     locate.focus();locate.click();
+     test($("sourceLocation").textContent===title+" · "+file+" v1 · L2","restore full source");
+     const line=$("lessonLines").querySelector(".definition");
+     test(document.activeElement===line&&line.tabIndex===-1,"focus the source outside the tab order");
+     click('[data-view="recall"]');click(".revealCard");
+     document.querySelector(".recallAnswer button").dispatchEvent(new MouseEvent("click",{detail:1,bubbles:true}));
+     test(!$("lessonLines").querySelector(".definition").hasAttribute("tabindex"),"pointer keeps original source behavior");
+     $("sourceDialog").close();
+     return next("book");
+   }
    if(stage==="book"){
      click('[data-book="eng"]');
      test($("sourceDialog").open&&$("bookTree").querySelectorAll(".conceptLink").length===4,"tree");
@@ -101,6 +118,8 @@
      test(document.querySelector(".recallAnswer").textContent.includes("指说话的我"),"source revealed");
      click(".recallAnswer button");
      const pane=$("lessonLines");
+     const source=pane.querySelector(".definition"),top=source.getBoundingClientRect().top;
+     test(document.activeElement===source&&top>=pane.getBoundingClientRect().top-1&&top<pane.getBoundingClientRect().bottom,"focused original in view");
      test(pane.scrollWidth<=pane.clientWidth+1&&pane.querySelector(".nextSection"),"section layout");
      pane.scrollTop=pane.scrollHeight;
      test(pane.querySelector(".nextSection").getBoundingClientRect().bottom<=pane.getBoundingClientRect().bottom+1,"section link out of reach");
