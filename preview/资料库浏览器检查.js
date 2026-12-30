@@ -98,6 +98,12 @@ async function publicCheck(){
   answer(1);await ready(()=>contains(".ys-feedback","订正成功"),"ask before changing");
   click('[data-slot="1"]');answer(0);
   await ready(()=>contains(".ys-feedback","共同日期"),"use updated evidence");
+  check(contains(".ys-practice .ys-tip","不计分")&&all(".ys-practice [data-lesson]").length===1,"optional prompt practice");
+  click(".ys-practice [data-lesson=l3]");
+  check(contains(".ys-chapter","三个关键词")&&one(".ys-aside [data-lesson=l5]"),"retell then find the mistake");
+  click(".ys-reading-top button");click("[data-lesson=ai6]");
+  check(contains(".ys-bottom .ys-primary","比较选择的代价"),"name the original route");
+  click(".ys-bottom .ys-primary");check(contains(".ys-chapter","放弃的选择"),"keep the economics route");
   click(".ys-reading-top button");click(".ys-count button");
   input(".ys-search-field","分数");check(one(mark),"fraction search");
   input(".ys-search-field","不存在的名词xyz");check(one(".ys-empty"),"no-result");

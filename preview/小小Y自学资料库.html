@@ -1885,6 +1885,11 @@ class Library{
     const notice=e("p","ys-muted",this.adapter?"两题任选，首次作答和订正分开记录。可随时看解析，不计考试成绩。":
       "两题都能直接做，也能随时看解析。刷新页面后，本次练习会清除。");
     part.append(notice,switcher,body,schedule);
+    if(t.id==="ai6"&&this.lessons.has("l3")){
+      const tip=e("p","ys-tip");
+      tip.append(e("strong","","选练 · 抓重点　"),"遮住路线例子，先写三个关键词，再给 AI 写一句要求。对照原文，漏了哪条限制？纸笔自查，不计分。想看示范，可以读下面的水滴例子。");
+      part.append(tip,this.lessonButton(this.lessons.get("l3"),"path12"));
+    }
     const records=()=>this.state(t);
     const now=records();
     let slot=initial??(now.due&&now.due<=this.now()?1:now.quiz[0].solved&&!now.quiz[1].solved&&!now.due?1:0);
@@ -2043,7 +2048,8 @@ class Library{
     footer.append(btn("回到目录",()=>this.home(true),"ys-btn","back"));
     if(this.route){
       const i=this.route.lessons.indexOf(t.id),next=this.route.lessons[i+1],r=this.route.id;
-      if(next)footer.append(btn("下一课",()=>this.open(next,undefined,r),"ys-primary","next"));
+      const label=t.id==="ai6"?"下一课 · "+this.route.title:"下一课";
+      if(next)footer.append(btn(label,()=>this.open(next,undefined,r),"ys-primary","next"));
     }
     return footer;
   }
