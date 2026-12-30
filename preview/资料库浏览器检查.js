@@ -92,6 +92,14 @@ async function publicCheck(){
   click(".ys-route-list "+mark);check(contains(".ys-route-caption","1 /"),"named path");
   check(contains(".ys-out","3 份"),"fraction model");
   click(".ys-slider button");check(contains(".ys-out","一半"),"fraction illustration");
+  const slider=one(".ys-range"),[less,more]=all(".ys-slider button");
+  for(const [button,end] of [[more,4],[less,0]]){
+    input(".ys-range","2");
+    button.focus();button.click();
+    check(document.activeElement===button,"keep focus between steps");
+    button.click();
+    check(button.disabled&&Number(slider.value)===end&&document.activeElement===slider,"focus slider at endpoint");
+  }
   click(".ys-section-title .ys-cover");check(contains(".ys-out","3 份"),"reset");
   click(".ys-flow .ys-reveal");check(one(".ys-step p").hidden,"recall cover");
   click(".ys-flow .ys-reveal");check(!one(".ys-step p").hidden,"reveal");
