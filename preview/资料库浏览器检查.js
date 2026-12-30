@@ -180,6 +180,15 @@ async function accountCheck(){
     dimension("weekly");click(".ys-week button");
     await ready(()=>!one("[data-panel=shelf]").hidden&&feedback(),"jump from weekly");
     check(one(".ys-notes textarea").value===noteText,"weekly link");
+    // The stage clock is fixed. Reopen an older row after another lesson in the same second.
+    const firstTitle=one(".ys-chapter h2").textContent;
+    click(".ys-reading-top button");click('[data-lesson="s2"]');
+    const secondTitle=one(".ys-chapter h2").textContent;
+    await ready(()=>contains("#shelfToday",secondTitle),"second lesson");
+    click(".ys-reading-top button");click(mark);click(dashboard);
+    await ready(()=>contains("#shelfToday p",firstTitle),"same-second reopen");
+    click("#shelfToday button");
+    await ready(()=>!one("[data-panel=shelf]").hidden&&contains(".ys-chapter h2",firstTitle),"continue reopened lesson");
   }else{
     check(contains("#shelfToday","去换题"),"due");click("#shelfToday button");
     await ready(()=>one('[data-slot="1"][aria-pressed="true"]'),"jump to second");

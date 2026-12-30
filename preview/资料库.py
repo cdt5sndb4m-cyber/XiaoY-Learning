@@ -203,7 +203,8 @@ def records(db, stamp):
 
 def overview(db, stamp):
     """Small dashboard payload, never learner text or answer choices."""
-    due, upcoming, last = [], [], None
+    due, upcoming, recent = [], [], []
+    latest = 0
     try:
         for t, state in current(db):
             entry = {"id": t["id"], "title": t["title"]}
@@ -211,13 +212,18 @@ def overview(db, stamp):
                 due.append((state["due"], entry))
             elif state["due"]:
                 upcoming.append(state["due"])
-            if state["opened"] and (not last or state["opened"] > last[0]):
-                last = (state["opened"], entry)
+            # Second-resolution ties cannot be ordered by edits or insertion order.
+            if state["opened"] > latest:
+                latest = state["opened"]
+                recent.clear()
+            if latest and state["opened"] == latest:
+                recent.append(entry)
     except ValueError:
         # A damaged optional public catalogue must not prevent ordinary study.
         return {"unavailable": True}
     return {"due": len(due), "upcoming": min(upcoming, default=None), "next": min(due, key=lambda x: x[0])[1] if due else None,
-            "last": last[1] if last else None}
+            "last": recent[0] if len(recent) == 1 else None,
+            "tied": {"opened": latest, "items": recent} if len(recent) > 1 else None}
 
 
 FIELDS = {"open": set(), "pin": {"value"}, "note": {"value"}, "schedule": {"value"},
