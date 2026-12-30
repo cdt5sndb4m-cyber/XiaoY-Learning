@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const {createHash} = require("node:crypto");
 const parser = path.resolve(__dirname, "..", "界面", "lecture.js");
-const hash = "a06dfaabdb50b95eab238f0641003b5b4edc1c1cb31665037d449be9fe5a826b";
+const hash = "5cd24ce11b2211b3dda829efd0eb50bc0c0141de83883f610c04907bd6efe849";
 function run() {
   if (createHash("sha256").update(fs.readFileSync(parser,"utf8").replace(/\r\n/g,"\n")).digest("hex") !== hash)
     throw Error("讲义解析器版本变化，请复核后更新适配器。");
