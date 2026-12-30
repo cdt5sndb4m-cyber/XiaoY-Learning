@@ -201,12 +201,11 @@ const Lecture = (() => {
         table={line,names:cols.slice(1)};
         r={kind:"compare",parts:table.names,reason:"Markdown 对比表头",level:null,depth:0,status:"supported"};
       } else if (table && table.line+1===line) {skipped++;return;}
-      else if (table && cols.length) {
-        r=!cols.some(emptyValue) && !doubtful(s)
+      else if (table) {
+        r=cols.length===3 && !cols.some(emptyValue) && !doubtful(s)
           ? {kind:"compare",parts:[...table.names,...cols],reason:"表头与属性行",level:null,depth:0,status:"supported",refs:[table.line]}
           : {kind:"review",parts:[],reason:"对比属性缺值或待核",level:null,depth:0,status:"pending",refs:[table.line]};
       } else {
-        if (table) table=null;
         r=parseLine(quote);
       }
       if (!r) {ignored++;return;}

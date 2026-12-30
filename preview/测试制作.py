@@ -25,6 +25,16 @@ def file(title="纸桥试验",content=TEXT,name="纸桥.md"):
     return dict(title=title,file=name,data=base64.b64encode(raw).decode())
 
 
+def check_short_row(studio):
+    text=TEXT+"\n| 维度 | 甲桥 | 乙桥 |\n| --- | --- | --- |\n| 长度 | 20厘米 |\n| 宽度 | 3厘米 | 4厘米 |"
+    d=studio("inspect",file(content=text))
+    assert d["report"]["pendingLines"]==[8]
+    rows={r["line"]:r for r in d["lecture"]["rows"]}
+    assert rows[8]["quote"]=="| 长度 | 20厘米 |" and rows[8]["refs"]==[6] and not rows[8]["parts"]
+    assert rows[9]["kind"]=="compare" and rows[9]["refs"]==[6]
+    assert "仍有未解决的讲义错误" in studio("preview",review(d),400)["error"]
+
+
 def review(d,pair=PAIR):
     return dict(ref=d["ref"],sha256=d["report"]["sha256"],checked=True,
                 units=[dict(u,checked=True,questions=pair) for u in d["units"]])
@@ -64,6 +74,7 @@ def main():
             gp=studio("questions",dict(format="gift",text=gift))
             assert gp[0]["answer"] is False and gp[1]["answer"]==0
             assert studio("questions",dict(format="json",text=json.dumps(PAIR)))[0]==PAIR[0]
+            check_short_row(studio)
             def sample(name,status=200):
                 return studio("inspect",file("纸塔观测",(EXAMPLES/name).read_bytes(),name),status)
             assert sample("check.docx")["errors"]
