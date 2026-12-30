@@ -167,7 +167,7 @@ resume.addEventListener("change",async()=>{
 form.addEventListener("input",save);
 function show(){const payload=JSON.stringify(collect(),null,2);document.getElementById("payload").value=payload;return payload}
 document.getElementById("make").addEventListener("click",()=>{const p=show();const url=URL.createObjectURL(new Blob([p],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="答案-"+pack.template.pack_id+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);status.textContent="已尝试下载答案 JSON，本页未回传。请到「我的离线包」回传最新文件。若未下载，请复制下方完整文本。"});
-document.getElementById("text").addEventListener("click",()=>{show();const p=document.getElementById("payload");p.focus();p.select();status.textContent="本页未回传。请手动复制完整 JSON，联网后到学习系统「资料与备份」粘贴回传。"});
+document.getElementById("text").addEventListener("click",()=>{show();const p=document.getElementById("payload");p.focus();p.select();status.textContent="本页未回传。请手动复制完整 JSON，联网后到学习系统「数据与备份」粘贴回传。"});
 """
     css="""
 *{box-sizing:border-box}body{font:16px/1.65 system-ui,sans-serif;background:#f2f6f9;color:#173049;margin:0;padding:16px;overflow-wrap:anywhere}
