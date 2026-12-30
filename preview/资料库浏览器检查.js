@@ -151,7 +151,23 @@ async function publicCheck(){
   click('[data-slot="1"]');answer(1);
   await ready(()=>contains(".ys-feedback","换了情境"),"count in a new setting");
   click(".ys-bottom .ys-primary");
-  check(contains(".ys-chapter","8 加 5")&&one(".ys-aside [data-lesson=n0]"),"return to counting");
+  check(contains(".ys-chapter","十格里的纽扣")&&one(".ys-aside [data-lesson=n0]"),"count on from five");
+  const tenStep=()=>all(".ys-slider button")[1].click();
+  for(let i=0;i<=5;i++){
+    if(i)tenStep();
+    check(all(".ys-picture rect").length===10&&all(".ys-picture circle").length===5+i&&
+      contains(".ys-out","共 "+(5+i)+" 颗")&&contains(".ys-out","空 "+(5-i)+" 格"),"ten frame "+i);
+  }
+  click(".ys-slider button");click(".ys-slider button");
+  check(contains(".ys-out","5＋3＝8")&&contains(".ys-out","8−3＝5"),"eight in the frame");
+  for(let i=0;i<3;i++)click(".ys-slider button");
+  check(contains(".ys-out","共 5 颗"),"remove three from eight");
+  answer(1);await ready(()=>contains(".ys-try","两排的点"),"count both rows");
+  answer(0);await ready(()=>contains(".ys-feedback","订正成功"),"correct total");
+  click('[data-slot="1"]');answer(1);
+  await ready(()=>contains(".ys-feedback","换了情境"),"take from the total");
+  click(".ys-bottom .ys-primary");
+  check(contains(".ys-chapter","8 加 5")&&one(".ys-aside [data-lesson=n0-ten]"),"return to ten frame");
   click(".ys-reading-top button");click(".ys-count button");
   click(".ys-route-list "+mark);check(contains(".ys-route-caption","1 /"),"named path");
   check(contains(".ys-out","3 份"),"fraction model");
