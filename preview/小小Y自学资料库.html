@@ -1854,7 +1854,9 @@ class Library{
       feedback.setAttribute("role","status");
       if(complete){
         let result=fresh?"这次重练答对了。":hist.tries>1?"你找到了上次漏掉的地方，订正成功。":
-          hist.assisted?"对照解析后，你选对了。":slot===0?"第一次就答对了。":"换了情境，你也答对了。";
+          hist.assisted?"对照解析后，你选对了。":slot===0?"第一次就答对了。":
+          s.quiz[0].solved?"换了情境，你也答对了。":
+          "换了情境，这题第一次就答对了。"+(s.quiz[0].tries?"自查题还需要订正。":"自查题还没作答。");
         feedback.append(e("strong","",result));
         if(!fresh&&hist.tries>1)feedback.append(e("p","","第一次选 "+("ABC"[hist.first])+"，现在能选出 "+("ABC"[q.answer])+"。"));
       }else if(attempted){
