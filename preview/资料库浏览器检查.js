@@ -139,6 +139,19 @@ async function publicCheck(){
     reader.read(t,{record:false,write:false});
     check(contains(".ys-chapter",t.title)&&all(".ys-step").length===3&&all(".ys-answer").length===3,t.id+" body");
     check(all(".ys-source").length===t.sources.length,t.id+" source");
+    if(t.id==="st14"){
+      all(".ys-slider button")[1].click();
+      check(contains(".ys-out","10/19"),"Bayes example result");
+      const chart=one(".ys-plate"),range=one(".ys-range"),value=range.value;
+      const cover=one(".ys-main .ys-btn.ys-cover");
+      cover.click();
+      check(!chart.getClientRects().length&&all(".ys-step p").every(p=>p.hidden)&&
+        contains(".ys-main .ys-tip",t.ask),t.id+" recall without diagram");
+      click(".ys-flow .ys-reveal");
+      check(!one(".ys-step p").hidden&&!chart.getClientRects().length,t.id+" reveal one step");
+      cover.click();
+      check(chart.getClientRects().length&&range.value===value,t.id+" restore diagram");
+    }
     for(const el of all(".ys-source")){
       const s=data.sources.find(r=>r.id===el.dataset.source);
       const key=el.querySelector(".ys-source-key");
