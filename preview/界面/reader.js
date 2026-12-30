@@ -185,7 +185,14 @@ const Reader=(()=>{
    input.oninput=()=>notes.set(index,input.value);
    const answer=node("div",undefined,"recallAnswer");
    answer.hidden=true;
-   answer.append(node("p",card.answer),btn("定位到原文 L"+card.line,()=>select(lookup(card.line))));
+   answer.append(node("p",card.answer),btn("定位到原文 L"+card.line,event=>{
+     select(lookup(card.line));
+     if(event.detail===0){
+       const line=area.querySelector(".definition");
+       line.tabIndex=-1;
+       line.focus({preventScroll:true});
+     }
+   }));
    const controls=node("div",undefined,"actions");
    const reveal=btn("查看原句",()=>{
      answer.hidden=!answer.hidden;reveal.textContent=answer.hidden?"查看原句":"收起原句";
