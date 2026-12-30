@@ -48,7 +48,9 @@ async function enter(){
     loading=Promise.all([window.XYShelf.load(),get()]);
     const [data,initial]=await loading;
     if(!present(id))return;
-    reader=window.XYShelf.create(root,data,{initial,refresh:get,today,
+    reader=window.XYShelf.create(root,data,{initial,refresh:get,
+      // The reader records the successful open order just after this callback.
+      today:data=>queueMicrotask(()=>{if(present(id))today(data)}),
       submit:p=>{
         if(!present(id))throw new Error("账号已变更，请重新进入。");
         dirty=true;
@@ -64,6 +66,18 @@ function today(data){
   if(!box)return;
   box.hidden=!data||!!data.unavailable;
   if(box.hidden)return;
+  if(!data.next&&data.tied){
+    const {opened,items}=data.tied;
+    const last=reader&&present(owner)&&items.find(item=>
+      reader.order.get(item.id)===reader.openedCount&&reader.records[item.id]?.opened===opened);
+    if(!last){
+      const choices=node("div",undefined,"stack");
+      choices.append(node("strong","最近打开了这几节短课，想继续读哪一节？"));
+      for(const item of items)choices.append(button(item.title,()=>jump(item)));
+      box.replaceChildren(choices);return;
+    }
+    data={...data,last};
+  }
   const title=data.next?"有 "+data.due+" 节课可以换题了":data.last?"继续读上次的短课":"自学资料库";
   const tip=data.next?.title||data.last?.title||"从小学到大学，选一个想弄懂的问题，读例子、动手看、换题试一试。";
   const copy=node("div");
