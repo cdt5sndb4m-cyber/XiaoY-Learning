@@ -178,7 +178,17 @@ function showResult(r,waiting=false){
  Confidence.result(panel,r,beforeTransfer);
  Retention.outcome(panel,r);
  Insights.applicationReport(panel,r,beforeTransfer);
- r.items.forEach((q,i)=>{const a=node("article",undefined,"result-item");a.append(node("h3",(i+1)+". "+q.prompt),node("p","你的答案："+display(q.response,q)),node("p",q.status==="pending"?"待批改":"得分："+q.score+" / "+q.points,q.status==="pending"?"muted":q.score===q.points?"correct":"incorrect"));if(q.status!=="pending"){if(q.type!=="short")a.append(node("p","参考答案："+display(q.expected,q)));a.append(node("p",q.feedback),Reader.reference(q));if(q.recovered)a.append(node("p","你把曾经答错的题重新答对了。","correct"));a.append(ratingControls(r,q))}Guide.consult(a,r,q);Visual.reference(a,q);panel.append(a)});Today.finish(r,waiting);Paths.report(r,waiting);view("results");return current
+ r.items.forEach((q,i)=>{const a=node("article",undefined,"result-item");a.append(node("h3",(i+1)+". "+q.prompt),node("p","你的答案："+display(q.response,q)),node("p",q.status==="pending"?"待批改":"得分："+q.score+" / "+q.points,q.status==="pending"?"muted":q.score===q.points?"correct":"incorrect"));
+   if(q.status!=="pending"){
+     if(q.type!=="short")a.append(node("p","参考答案："+display(q.expected,q)));
+     else if(q.status==="graded"&&q.response?.trim()&&q.feedback?.trim())a.append(node("h4","老师评语"));
+     a.append(node("p",q.feedback),Reader.reference(q));
+     if(q.recovered)a.append(node("p","你把曾经答错的题重新答对了。","correct"));
+     a.append(ratingControls(r,q));
+   }
+   Guide.consult(a,r,q);Visual.reference(a,q);panel.append(a)
+ });
+ Today.finish(r,waiting);Paths.report(r,waiting);view("results");return current
 }
 async function startMode(mode,settings=null){
  if(!mode||busy)return;
@@ -319,7 +329,9 @@ async function teacherDesk(){
     score.type="number";score.min=0;score.max=q.points;score.required=true;
     const sl=node("label","评分（满分 "+q.points+"）"),fl=node("label","批改依据");
     sl.append(score);fl.append(feedback);feedback.maxLength=5000;
-    card.append(node("h3",q.prompt),node("p","评分要点："+q.rubric),node("p","作答："+(q.response||"未作答")),sl,fl,
+    card.append(node("h3",q.prompt));
+    if(Number.isSafeInteger(q.version)&&q.version>0)card.append(node("small","题目版本 v"+q.version));
+    card.append(node("p","评分要点："+q.rubric),node("p","作答："+(q.response||"未作答")),sl,fl,
      action("确认评分",async()=>{
       if(!score.reportValidity()||!feedback.value.trim())throw Error("请填写有效分数和批改依据");
       const record={attempt_id:q.attempt_id,question_id:q.id,question_version:q.version,score:Number(score.value),feedback:feedback.value};
