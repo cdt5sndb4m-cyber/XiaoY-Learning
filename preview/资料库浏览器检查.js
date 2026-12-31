@@ -77,6 +77,14 @@ async function publicCheck(){
     check(one(".ys-range").getAttribute("aria-valuetext")===one(".ys-out").textContent,"accessible "+sentence);
   }
   click(".ys-section-title .ys-cover");check(contains(".ys-out","I am Lin.")&&!one(".ys-picture rect"),"cover cards");
+  const sounds=one(".ys-out + details");
+  check(sounds&&!sounds.open&&sounds.firstElementChild.textContent.includes("选练"),"word sounds optional");
+  sounds.firstElementChild.click();
+  check(sounds.open&&sounds.innerText.includes("I → /aɪ/")&&sounds.innerText.includes("you → /juː/")&&
+    sounds.innerText.includes("不计分"),"whole word sounds");
+  dimension("word sounds");
+  sounds.firstElementChild.click();nextRow();nextRow();
+  check(!sounds.open&&contains(".ys-out","You are Mei."),"recall with next sentence");
   answer(0);await ready(()=>contains(".ys-try","先看是谁在说"),"speaker hint");
   answer(1);await ready(()=>contains(".ys-feedback","订正成功"),"speaker retry");
   click('[data-slot="1"]');answer(0);await ready(()=>contains(".ys-feedback","换了情境"),"listener");

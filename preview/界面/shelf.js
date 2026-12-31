@@ -673,6 +673,16 @@ class Library{
     bar.append(less,range,more);
     section.firstChild.append(btn("复位",()=>render(start),"ys-link ys-cover","reset"));
     section.append(e("p","",prompt),picture,bar,desc);render(start);
+    if(t.id==="e1"){
+      const sounds=e("details","ys-original"),pairs=e("dl","ys-terms");
+      sounds.append(e("summary","","选练 · I 和 you 要逐个报字母名吗？（约 5 分钟）"),
+        e("p","","只看句首的词。斜线里记的是声音，斜线不用读。先试第一行就好。"));
+      pairs.append(e("dt","","I → /aɪ/"),e("dd","","和字母 I 同音。嘴张开再滑向较小的口形，连成一拍。"),
+        e("dt","","you → /juː/"),e("dd","","单独读这个词，y 取 /j/，ou 合起来取 /uː/。舌面前部靠近上腭，马上圆唇滑到长音，连成一拍。"));
+      sounds.append(pairs,e("p","ys-tip","把 /aɪ/ 和 /juː/ 分别写在两张纸上。收起选练，按图解的「复位」，给首词配卡。按两次「＋」换句再配，展开核对。You 和 you 配同一张卡，别逐个报字母名。"),
+        e("p","ys-muted","只核对纸上的配对，不计分。听辨和发音请另找老师核对。"));
+      section.append(sounds);
+    }
     return section;
   }
   handout(t){
