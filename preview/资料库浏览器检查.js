@@ -97,11 +97,19 @@ async function publicCheck(){
   click(".ys-flow .ys-reveal");check(!one(".ys-step p").hidden,"reveal");
   click(".ys-reading-top .ys-mark");
   await ready(()=>one(".ys-reading-top .ys-mark").getAttribute("aria-pressed")==="true","pin");
+  const record=one(".ys-self-check textarea"),prompt=data.lessons.find(t=>t.id==="n3").checks[0].prompt;
+  click(".ys-self-check summary");
   answer(1);await ready(()=>one(".ys-try"),"wrong");
+  await ready(()=>record.value.includes(prompt),"self-check preview");
+  check(record.value.includes("尝试 1 次 · 首次答错，待订正")&&record.value.includes("换个情境 · 未答"),"first try");
   answer(0);await ready(()=>contains(".ys-feedback","订正成功"),"retry");
   check(contains(".ys-feedback","第一次选 B"),"feedback");
+  const corrected=record.value;
+  check(corrected.includes("首次选 B")&&corrected.includes("最近选 A")&&corrected.includes("尝试 2 次 · 首次答错，已订正"),"correction text");
   click(".ys-question .ys-btn");answer(0);check(contains(".ys-feedback","重练答对"),"repeat");
+  check(record.value===corrected,"repeat keeps self-check record");
   click('[data-slot="1"]');click(".ys-question .ys-link");await ready(()=>one(".ys-right"),"peek");
+  check(record.value.includes("换个情境 · 未答（已打开解析）"),"peek without answer");
   answer(data.lessons.find(t=>t.id==="n3").checks[1].answer);
   await ready(()=>contains(".ys-feedback","对照解析"),"assisted");
   input(".ys-notes textarea",noteText);
@@ -110,6 +118,7 @@ async function publicCheck(){
   click(".ys-check input");check(preview.value.includes(noteText),"opt-in");
   click(".ys-check input");check(!preview.value.includes(noteText),"opt-out");
   click(".ys-notes button");await ready(()=>contains(".ys-notes .ys-meta","已暂存"),"local note");
+  check(record.readOnly&&!record.value.includes(noteText)&&record.value.includes("首次作答前打开解析"),"self-check scope");
   check(!one(".ys-schedule button"),"no offline reminder");dimension("question");
   click(".ys-reading-top button");tabs("mine");
   check(contains(".ys-snippet",noteText)&&!one(".ys-snippet p"),"safe text");

@@ -1779,6 +1779,55 @@ class Library{
     block.append(key);
     return block;
   }
+  selfCheckText(){
+    const lines=[];
+    for(const [id,{quiz}] of Object.entries(this.records)){
+      if(!quiz.some(q=>q.tries||q.peek))continue;
+      const t=this.lessons.get(id);
+      lines.push("",this.grade(t)+" · "+t.subject+"《"+t.title+"》");
+      quiz.forEach((q,i)=>{
+        const label=i?"换个情境":"自查",item=t.checks[i];
+        if(!q.tries){
+          lines.push(label+" · 未答"+(q.peek?"（已打开解析）":""));
+          return;
+        }
+        const choice=n=>"ABC"[n]+" "+item.options[n];
+        const result=q.first===item.answer?"首次答对":q.solved?"首次答错，已订正":"首次答错，待订正";
+        const hint=q.assisted?"首次作答前打开解析":q.peek?"首次作答后打开解析":
+          q.solved?"答对后自动显示解析":"未打开解析";
+        lines.push(label+" · "+item.prompt,"首次选 "+choice(q.first),"最近选 "+choice(q.last),
+          "尝试 "+q.tries+" 次 · "+result+" · "+hint);
+      });
+    }
+    return lines.length?"本页自查记录（非正式答卷，不可回传）\n只含自查和订正，不含重练。\n"+lines.join("\n"):"";
+  }
+  selfCheckPreview(part){
+    const box=e("details","ys-original ys-self-check"),status=meta("");
+    const preview=labelled("textarea","ys-text","本页自查记录预览");
+    preview.readOnly=true;preview.placeholder="还没有自查记录。请选择答案或打开解析。";
+    status.setAttribute("role","status");
+    const copy=btn("复制自查记录",async()=>{
+      const text=preview.value;
+      try{
+        await navigator.clipboard.writeText(text);
+        if(text===preview.value)status.textContent="已复制，请自行粘贴留存。";
+      }catch{
+        if(text!==preview.value)return;
+        preview.focus();preview.select();preview.setSelectionRange(0,text.length);
+        status.textContent="请用系统的复制功能复制上方文字。";
+      }
+    });
+    const update=()=>{
+      preview.value=box.open?this.selfCheckText():"";
+      preview.rows=preview.value?10:2;copy.disabled=!preview.value;status.textContent="";
+    };
+    copy.disabled=true;box.addEventListener("toggle",update);
+    box.append(e("summary","","预览并复制本页自查记录"),
+      e("p","ys-muted","刷新或关闭后清空。记录不含笔记，不是正式答卷，不能回传。分享前请核对下方文字。"),
+      preview,copy,status);
+    part.append(box);
+    return update;
+  }
   practice(t,initial){
     const part=this.section("试一试","done");
     part.classList.add("ys-practice");
@@ -1791,6 +1840,7 @@ class Library{
     let slot=initial??(now.due&&now.due<=this.now()?1:now.quiz[0].solved&&!now.quiz[1].solved&&!now.due?1:0);
     let waiting=false;
     const practice=[null,null],choices=[];
+    const updatePreview=!this.adapter&&document.getElementById("shelf-data")?this.selfCheckPreview(part):null;
     const update=async(action)=>{
       if(waiting)return;
       waiting=true;body.setAttribute("aria-busy","true");
@@ -1870,7 +1920,7 @@ class Library{
         if(!slot&&(!this.adapter||Object.keys(s.quiz[1]).length))actions.append(btn("换个情境试试",()=>showSlot(1),"ys-primary","next"));
       }
       if(fresh)actions.append(btn("返回首次记录",()=>{practice[slot]=null;render(true)},"ys-link"));
-      body.append(actions);timing();
+      body.append(actions);timing();updatePreview?.();
       if(move){
         const target=feedback.childElementCount?feedback:title;
         target.tabIndex=-1;target.focus({preventScroll:true});
