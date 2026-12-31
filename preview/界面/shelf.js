@@ -685,7 +685,7 @@ class Library{
           return;
         }
         const choice=n=>"ABC"[n]+" "+item.options[n];
-        const result=q.first===item.answer?"首次答对":q.solved?"首次答错，已订正":"首次答错，待订正";
+        const result=q.first===item.answer?(q.assisted?"先看解析，后选对":"首次答对"):q.solved?"首次答错，已订正":"首次答错，待订正";
         const hint=q.assisted?"首次作答前打开解析":q.peek?"首次作答后打开解析":
           q.solved?"答对后自动显示解析":"未打开解析";
         lines.push(label+" · "+item.prompt,"首次选 "+choice(q.first),"最近选 "+choice(q.last),

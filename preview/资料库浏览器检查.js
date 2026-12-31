@@ -118,7 +118,7 @@ async function publicCheck(){
   click(".ys-check input");check(preview.value.includes(noteText),"opt-in");
   click(".ys-check input");check(!preview.value.includes(noteText),"opt-out");
   click(".ys-notes button");await ready(()=>contains(".ys-notes .ys-meta","已暂存"),"local note");
-  check(record.readOnly&&!record.value.includes(noteText)&&record.value.includes("首次作答前打开解析"),"self-check scope");
+  check(record.readOnly&&!record.value.includes(noteText)&&record.value.includes("先看解析，后选对 · 首次作答前打开解析"),"self-check scope");
   check(!one(".ys-schedule button"),"no offline reminder");dimension("question");
   click(".ys-reading-top button");tabs("mine");
   check(contains(".ys-snippet",noteText)&&!one(".ys-snippet p"),"safe text");
