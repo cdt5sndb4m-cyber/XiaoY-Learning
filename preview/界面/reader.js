@@ -97,7 +97,7 @@ const Reader=(()=>{
    $("bookLayout").classList.toggle("closedBook",recall);
    if(!recall)tree();
    const head=focus.kind==="concept"?focus.parts[0]:lookup(section)?.parts[0]||book.title;
-   $("sourceHeading").textContent=recall?"合上讲义回忆":head;
+   $("sourceHeading").textContent=mode==="map"?"全篇流程与对比":recall?"合上讲义回忆":head;
    const name=book.file||"课程原文", version=book.revision?" v"+book.revision:"";
    const extra=book.extra&&focus.line>book.lecture.split("\n").length;
    $("sourceLocation").textContent=(archived?"历史版本 · ":"")+book.title+" · "+
@@ -111,7 +111,10 @@ const Reader=(()=>{
    const sketch=Visual.forBook(book,head);
    if(sketch&&!recall&&!archived)tools.append(btn("互动图解",()=>Visual.open(sketch),"readerTab openVisual"));
    if(mode==="text")read(area);
-   if(mode==="map")diagrams(area);
+   if(mode==="map"){
+     $("sourceLocation").textContent=(archived?"历史版本 · ":"")+book.title+(book.extra?"":" · "+name)+version;
+     diagrams(area);
+   }
    if(mode==="lab")lab(area);
    if(recall)recite(area);
    const target=archived?null:Paths.target(book,focus.line);
@@ -153,6 +156,8 @@ const Reader=(()=>{
    for(const r of list){
      if(r.kind==="compare"&&r.parts.length<5)continue;
      const block=node("article",undefined,"diagram");
+     const chapter=lookup(r.section);
+     if(chapter?.kind==="section")block.append(node("small",chapter.parts[0]+" · ","diagramChapter"));
      block.append(btn(Lecture.labels[r.kind]+" · L"+r.line,()=>select(r),"lineRef"));
      const [a,b,key,x,y]=r.parts;
      if(r.kind==="compare"){
