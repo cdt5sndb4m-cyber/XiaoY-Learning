@@ -84,8 +84,13 @@
      test($("sourceDialog").open&&$("bookTree").querySelectorAll(".conceptLink").length===4,"tree");
      click('[data-view="map"]');
      test(document.querySelector(".compareCells")&&document.querySelector(".flowNodes"),"diagrams");
+     test($("sourceHeading").textContent==="全篇流程与对比"&&!$("sourceLocation").textContent.includes(" · L"),"whole lecture map");
+     const chapters=[...document.querySelectorAll(".diagram")].slice(0,2).map(b=>b.querySelector(".diagramChapter").textContent);
+     test(chapters[0].startsWith("第 2 天 · ")&&chapters[1].startsWith("第 4 天 · "),"each diagram follows its source chapter");
      click(".diagram .lineRef");
-     test(document.querySelector("#lessonLines .definition"),"diagram source");
+     const diagramSource=document.querySelector("#lessonLines .definition");
+     test(diagramSource&&diagramSource.firstChild.textContent==="L18"&&document.activeElement===diagramSource&&
+       diagramSource.tabIndex===-1,"focus the diagram source outside the tab order");
      if(expectedWidth<700){
        const select=document.querySelector(".jumpTree");
        select.value="17";select.dispatchEvent(new Event("change"));
