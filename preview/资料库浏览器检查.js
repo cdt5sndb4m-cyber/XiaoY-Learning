@@ -182,6 +182,14 @@ async function publicCheck(){
   await ready(()=>contains(".ys-feedback","换了情境"),"take from the total");
   click(".ys-bottom .ys-primary");
   check(contains(".ys-chapter","8 加 5")&&one(".ys-aside [data-lesson=n0-ten]"),"return to ten frame");
+  const placeCard=one(".ys-pit details");
+  check(placeCard&&!placeCard.open&&!placeCard.textContent.includes("今日学习"),"optional offline place value");
+  placeCard.firstElementChild.click();
+  check(placeCard.open&&placeCard.innerText.includes("十个一合成一个十")&&placeCard.innerText.includes("14（十四）"),"check the full box");
+  dimension("place value");
+  const recall=all(".ys-section-title .ys-cover").find(b=>b.textContent==="遮住回想");
+  recall.click();check(!placeCard.getClientRects().length,"hide the open card during recall");
+  recall.click();check(placeCard.getClientRects().length,"show card after recall");
   click(".ys-reading-top button");click(".ys-count button");
   click(".ys-route-list "+mark);check(contains(".ys-route-caption","1 /"),"named path");
   check(contains(".ys-out","3 份"),"fraction model");
