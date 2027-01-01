@@ -158,7 +158,14 @@ const Reader=(()=>{
      const block=node("article",undefined,"diagram");
      const chapter=lookup(r.section);
      if(chapter?.kind==="section")block.append(node("small",chapter.parts[0]+" · ","diagramChapter"));
-     block.append(btn(Lecture.labels[r.kind]+" · L"+r.line,()=>select(r),"lineRef"));
+     block.append(btn(Lecture.labels[r.kind]+" · L"+r.line,event=>{
+       select(r);
+       if(event.detail===0){
+         const line=area.querySelector(".definition");
+         line.tabIndex=-1;
+         line.focus({preventScroll:true});
+       }
+     },"lineRef"));
      const [a,b,key,x,y]=r.parts;
      if(r.kind==="compare"){
        block.append(node("h3",key));
