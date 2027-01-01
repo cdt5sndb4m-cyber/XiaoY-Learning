@@ -119,7 +119,8 @@ const Studio=(()=>{
        const rows=await api("/api/studio/questions",{format:fmt.value,text:text.value});
        if(!review.contains(details))return;
        invalidate();pair.forEach((e,i)=>e.fill(rows[i]));details.open=false;update();
-       message("已填入「"+name+"」的两题。请检查选项和答案，补齐解析后预览。");
+       message("已填入「"+name+"」的两题。"+(rows.some(q=>q.type==="short")?
+         "请核对诊断题的答案、简答题的评分要点及两题解析，再生成预览。":"请检查选项和答案，补齐解析后预览。"));
      });
      details.append(node("summary","从题库填入两题 · Aiken / GIFT / JSON"),field("格式",fmt),upload,text,fill);
      return details;
