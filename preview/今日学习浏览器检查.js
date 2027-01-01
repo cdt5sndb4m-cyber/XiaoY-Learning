@@ -44,6 +44,15 @@
    await wait(()=>!$("learningApp").hidden&&one(".vzHome")&&!busy,"home");
    if(stage==="home"){
      check($("todayHero").dataset.task==="practice"&&!one(".tdEnd"),"initial state");
+     const scope=()=>$("dailyScope").textContent;
+     check(scope()==="全部课程 · 全部章节 · 最多 10 题","daily default");
+     set("course","基础英语");
+     const chapter=$("chapter").options[1].value;
+     set("chapter",chapter);set("count","2");
+     check(scope()==="基础英语 · "+chapter+" · 最多 2 题","daily selection");
+     set("count","");check(scope().includes("请核对题数"),"daily empty count");
+     set("count","10");set("course","全部");
+     check(scope()==="全部课程 · 全部章节 · 最多 10 题","daily reset");
      check(one("#mapTeaser .lbLaunch")?.innerText.includes("动手实验")&&!one(".pcQueue"),"new learner tools");
      return await next("visual");
    }

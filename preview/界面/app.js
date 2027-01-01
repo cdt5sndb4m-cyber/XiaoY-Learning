@@ -18,7 +18,7 @@ async function api(path,payload){
 }
 function choosePanel(id,focusHeading=true){
  if(id==="shelf")window.XYShelfHost?.enter();
- if(id==="today")window.XYShelfHost?.sync();
+ if(id==="today"){window.XYShelfHost?.sync();updateDailyScope()}
  if(id==="records")Daily.week();
  if(id==="data"){Packs.load();Daily.checklist()}
  if(!$("appNav"))return;
@@ -60,6 +60,13 @@ function updateChapter(selected=""){
  const s=$("chapter");s.replaceChildren(new Option("全部章节",""));
  for(const ch of courseMap.get($("course").value)||[])s.append(new Option(ch,ch));
  if([...s.options].some(x=>x.value===selected))s.value=selected;
+ updateDailyScope();
+}
+function updateDailyScope(){
+ const course=$("course").value,chapter=$("chapter"),count=$("count");
+ const limit=count.value&&count.validity.valid?"最多 "+count.valueAsNumber+" 题":"请核对题数";
+ $("dailyScope").textContent=[course==="全部"?"全部课程":course||"请选择课程",
+   chapter.selectedIndex<0?"请选择章节":chapter.value||"全部章节",limit].join(" · ");
 }
 async function loadCatalogue(){
  const panel=$("catalogue");panel.replaceChildren();Paths.setCourses([]);Reader.library([]);
@@ -80,6 +87,8 @@ async function loadCatalogue(){
  }catch(e){panel.append(node("p","课程目录暂不可用："+e.message,"muted"))}
 }
 $("course").addEventListener("change",()=>updateChapter());
+$("chapter").addEventListener("change",updateDailyScope);
+$("count").addEventListener("input",updateDailyScope);
 $("offlinePack").addEventListener("click",async()=>{
  const b=$("offlinePack");b.disabled=true;
  try{const p=await api("/api/offline/create",{course:$("course").value,chapter:$("chapter").value,count:Number($("count").value)});
