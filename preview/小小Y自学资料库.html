@@ -1909,6 +1909,17 @@ class Library{
       tip.append(e("strong","","选练 · 抓重点　"),"遮住路线例子，先写三个关键词，再给 AI 写一句要求。对照原文，漏了哪条限制？纸笔自查，不计分。想看示范，可以读下面的水滴例子。");
       part.append(tip,this.lessonButton(this.lessons.get("l3"),"path12"));
     }
+    if(t.id==="ai6"){
+      const card=e("details","ys-original ys-source-key"),key=e("details","ys-original");
+      card.append(e("summary","","参数量、token 和上下文是什么？"),
+        e("p","","参数是模型在训练中学到的数值。玩具模型按「输入乘 a 再加 b」计算。假设学到 a 是 2，b 是 1。这里有两个参数，2 和 1 是它们的值。说「5520 亿参数」，就是有 5520 亿个这样的数值。"),
+        e("p","","词元（token）是模型读写文本的单位，每个词元对应的字数不固定。上下文是这次可参考的内容，容量指一次能容纳多少词元。实际用上哪些信息，要看模型和任务。能放进去，不等于永久记住。"),
+        e("p","ys-tip","纸笔自查，不计分。遮住上文，写下玩具模型算十次后有几个参数。想知道一次能放多少词元，该看什么？"),
+        e("p","","再看虚构例子。甲比乙参数多，同一批 10 道新分类题，甲答对 7 道，乙答对 9 道。同类任务先试谁？换成翻译呢？"));
+      key.append(e("summary","","写完再核对"),
+        e("p","","仍是 2 个参数，十次都用同一对数值。一次能放多少词元看上下文容量。分类先试乙，依据是这批题的得分。训练材料可能不同，参数多不保证每项都强。翻译要让两者试译同一批新句子，按同一标准评分。"));
+      card.append(key);part.append(card);
+    }
     const records=()=>this.state(t);
     const now=records();
     let slot=initial??(now.due&&now.due<=this.now()?1:now.quiz[0].solved&&!now.quiz[1].solved&&!now.due?1:0);

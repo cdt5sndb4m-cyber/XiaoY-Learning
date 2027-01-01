@@ -97,6 +97,13 @@ async function publicCheck(){
   check(contains(".ys-count",String(Object.keys(models).length)),"model count");
   click(".ys-model-filter");
   input(".ys-search-field","AI 提示词");click("[data-lesson=ai6]");
+  const basics=one(".ys-practice > details.ys-source-key"),key=basics.querySelector("details");
+  check(!basics.open&&!key.open&&basics.firstElementChild.textContent==="参数量、token 和上下文是什么？","optional AI card");
+  basics.firstElementChild.click();
+  check(basics.open&&!key.open&&basics.textContent.includes("纸笔自查，不计分"),"recall before checking");
+  key.firstElementChild.click();
+  check(key.open&&key.textContent.includes("仍是 2 个参数")&&key.textContent.includes("分类先试乙")&&!feedback(),"paper only");
+  dimension("AI card");key.firstElementChild.click();basics.firstElementChild.click();
   check(contains(".ys-out","在南门"),"route starts at zero");
   for(let i=0;i<5;i++)all(".ys-slider button")[1].click();
   check(contains(".ys-out","在白桥")&&contains(".ys-out","还差 1 格"),"route limit");
