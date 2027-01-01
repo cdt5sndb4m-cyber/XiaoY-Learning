@@ -62,9 +62,9 @@ const Reader=(()=>{
    dialog.showModal();
    select(r);
  }
- function select(r){
+ function select(r,recallLine=r.line){
    focus=r;section=r.kind==="section"?r.line:r.section;
-   index=cards.findIndex(c=>c.line===r.line);
+   index=cards.findIndex(c=>c.line===recallLine);
    if(index<0)index=Math.max(0,cards.findIndex(c=>lookup(c.line).section===section));
    show("text");
  }
@@ -153,7 +153,7 @@ const Reader=(()=>{
      }
      if(n===focus.line&&r?.kind==="concept"){
        const goal=goalFor(r);
-       if(goal)row.lastChild.append(node("br"),btn("查看目标原句 L"+goal.line,()=>select(goal),"lineRef"));
+       if(goal)row.lastChild.append(node("br"),btn("查看目标原句 L"+goal.line,()=>select(goal,r.line),"lineRef"));
      }
      area.append(row);
    }

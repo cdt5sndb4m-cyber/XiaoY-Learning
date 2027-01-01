@@ -124,6 +124,13 @@
    click(".definition .lineRef");
    test($("sourceLocation").textContent.endsWith("v1 · L2")&&document.querySelector(".definition").textContent.includes("学习目标：掌握 桥面"),"goal evidence");
    $("sourceDialog").close();
+   Reader.open({title:"项目验收",lecture:"# 项目验收\n学习目标：掌握 验收标准、验收记录\n定义：验收标准：约定条件。\n定义：验收记录：实测结果与结论。"});
+   document.querySelectorAll(".conceptLink")[1].click();
+   click(".definition .lineRef");
+   test($("sourceLocation").textContent.endsWith("L2"),"shared goal source");
+   click('[data-view="recall"]');
+   test(document.querySelector(".recallSheet h3").textContent.includes("验收记录")&&document.querySelector(".recallAnswer").hidden,"recall the selected definition");
+   $("sourceDialog").close();
    Reader.open({title:"课程阅读",lecture:"# 课程阅读\n核心概念：附录：正文之后的补充材料。"});
    test(document.querySelector(".conceptLink").textContent==="附录"&&!document.querySelector(".definition .lineRef"),"suggested level has no goal evidence");
    $("sourceDialog").close();
