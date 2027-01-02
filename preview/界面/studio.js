@@ -229,6 +229,7 @@ const Studio=(()=>{
        row.append(node("strong",(i%2?"应用":"诊断")+" · "+q.skill+" · "+q.prompt),node("p",key+"　·　"+q.points+" 分"),
          node("p",q.explanation),node("small",q.source));preview.append(row);
      });
+     preview.append(node("p","请逐题对照原文核对题干、所有选项、答案和解析，简答题逐项核对评分要点。删除无依据的内容。原文冲突、依据不足或单选题答案不唯一时，先留待确认，暂不发布为评分题。","muted"));
      const agree=check("已核对以上内容，确认发布给本机所有学员。","publishConfirm");
      preview.append(agree.wrap,button("发布课程",async()=>{
        if(!agree.x.checked||v!==proof)throw Error("请先确认当前发布预览。");
