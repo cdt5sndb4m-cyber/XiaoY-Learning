@@ -1844,6 +1844,18 @@ class Library{
       if(this.adapter)card.append(e("p","ys-muted","还想练一练？在「今日学习 → 知识图解 → 看图记忆」里选「十个一和一个十」。"));
       pit.append(card);
     }
+    if(t.id==="e2"){
+      const card=e("details","ys-original"),key=e("details","ys-original");
+      card.append(e("summary","","选练 · F 和 file 前各填 a 还是 an？（纸笔自查，不计分）"),
+        e("p","","在纸上写「___ F（一个字母 F）」和「___ file（一个文件）」。先填空，再写下你判断时用的第一个音，说说理由。"),
+        e("p","","小提示：字母 F 的名字读 /ef/，单词 file 读 /faɪl/。斜线里记的是声音。/e/ 是元音，/f/ 是辅音。"));
+      key.append(e("summary","","写完再核对"),
+        e("p","","an F（一个字母 F）：字母名 /ef/ 从元音 /e/ 开始。"),
+        e("p","","a file（一个文件）：单词 /faɪl/ 从辅音 /f/ 开始。"),
+        e("p","","选 a 还是 an，要看紧跟着的词读出来的第一个音，不能只看首字母。合上答案，交换顺序再配一次。这里只核对文字，不测听辨或发音。"));
+      card.ontoggle=()=>{if(!card.open)key.open=false};
+      card.append(key);pit.append(card);
+    }
     const explain=e("p","ys-tip");
     explain.append(e("strong","","换你来讲　"),t.ask);
     section.append(hint,flow,pit,explain);redraw();
