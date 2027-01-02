@@ -76,12 +76,21 @@ def check_external(c,batch):
                         "已发布的课程请在课程制作中修订，不能用普通题库导入覆盖。")
 
 
+def editor_question(row):
+    fields=FIELDS | {"rubric"} if row.get("type")=="short" else FIELDS
+    return {k:row.get(k) for k in fields}
+
+
 def canonical_questions(pair,validate):
     require(isinstance(pair,list) and len(pair)==2,"请为每个核心知识点提供一道诊断题和一道应用题")
     items=[]
-    for row in pair:
-        require(isinstance(row,dict) and row.get("type") in ("single","boolean","multiple"),"仅支持单选、判断和全对多选")
-        q={k:row.get(k) for k in FIELDS}
+    for i,row in enumerate(pair):
+        require(isinstance(row,dict) and (row.get("type") in ("single","boolean","multiple") or
+                (i==1 and row.get("type")=="short")),"诊断题仅支持单选、判断和全对多选，应用题还可选简答。")
+        q=editor_question(row)
+        if q["type"]=="short":
+            require(isinstance(q["rubric"],str) and formats.printable(q["rubric"]),"请填写纯文本评分要点。")
+            q["rubric"]=formats.clean(q["rubric"],"评分要点")
         q["points"]=row.get("points",1)
         q["options"]=row.get("options",[])
         for field in ("prompt","explanation"):
@@ -91,7 +100,7 @@ def canonical_questions(pair,validate):
         opts=check["options"]
         require(all(formats.printable(x) for x in opts) and len(set(formats.key(x) for x in opts))==len(opts),
                 "选项重复或含不可见字符")
-        items.append({k:check[k] for k in FIELDS})
+        items.append(editor_question(check))
     require(formats.key(items[0]["prompt"])!=formats.key(items[1]["prompt"]),"两道题的题干必须不同，请用新情境考查应用")
     return items
 
@@ -197,7 +206,7 @@ def inspect(c,owner,p,latest):
         for u in units:
             old=previous.get(u["name"])
             if old and all(old[k]==u[k] for k in ("quote","level","parents","chapter")):
-                u["suggested"]=[{k:bank[x["id"]][k] for k in FIELDS} for x in old["questions"]]
+                u["suggested"]=[editor_question(bank[x["id"]]) for x in old["questions"]]
     ref=secrets.token_hex(16)
     draft=dict(title=p["title"],id=cid,base=base,ref=ref,units=units,errors=errors,**material)
     c.execute("INSERT OR REPLACE INTO studio_draft(owner,ref,draft) VALUES(?,?,?)",(owner,ref,pack(draft)))

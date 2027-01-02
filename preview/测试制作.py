@@ -20,6 +20,19 @@ PAIR=[dict(type="single",prompt="纸桥上哪一部分承载物品？",options=[
            explanation="纸团使桥面受力。",points=2)]
 
 
+def check_short_application(studio):
+    short=dict(type="short",prompt="把纸团放在哪里？说明理由。",points=2,
+               rubric="指出桥面 1 分，说明承载作用 1 分。",explanation="纸团放在承载物品的桥面上。")
+    d=studio("inspect",file())
+    for invalid in ([short,PAIR[0]],[PAIR[0],dict(short,rubric=" ")],[PAIR[0],dict(short,answer=True)]):
+        studio("preview",review(d,invalid),400)
+    pair=studio("questions",dict(format="json",text=json.dumps([PAIR[0],short])))
+    assert pair[0]==PAIR[0] and pair[1]==dict(short,options=[],answer=None)
+    v=studio("preview",review(d,pair))
+    assert v["questions"][1]["rubric"]==short["rubric"]
+    assert studio("draft")["review"]["units"][0]["questions"]==pair
+
+
 def file(title="纸桥试验",content=TEXT,name="纸桥.md"):
     raw=content.encode() if isinstance(content,str) else content
     return dict(title=title,file=name,data=base64.b64encode(raw).decode())
@@ -56,6 +69,7 @@ def main():
                 d=studio("inspect",file(content=bad))
                 assert d["errors"],bad
                 studio("preview",review(d),400)
+            check_short_application(studio)
             aiken="何处承载？\nA. 桥面\nB. 桥脚\nANSWER: A\n\n放在哪里？\nA. 桥脚\nB. 桥面\nANSWER: B"
             pair=studio("questions",dict(format="aiken",text=aiken))
             assert [x["answer"] for x in pair]==[0,1]

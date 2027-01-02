@@ -34,26 +34,40 @@ const Studio=(()=>{
    const box=node("fieldset",undefined,"pairEditor"),type=node("select"),prompt=node("textarea"),opts=node("textarea");
    const key=input(),explain=node("textarea"),points=input(null,"number");
    type.append(new Option("单选","single"),new Option("判断","boolean"),new Option("全对多选","multiple"));
+   if(i===1)type.append(new Option("简答 · 教师批改","short"));
    prompt.rows=2;opts.rows=3;explain.rows=2;
    points.min="1";points.max="100";points.value="1";
    const top=node("div",undefined,"editorRow"),choice=field("选项 · 按 A、B、C 顺序，每行一项",opts);
-   key.placeholder="例如 A";opts.placeholder="第一项\n第二项";explain.placeholder="交卷后显示，解释为什么";
+   key.placeholder="例如 A";opts.placeholder="第一项\n第二项";
    const answer=field("正确选项",key);
+   const rubric=node("textarea"),criteria=field("评分要点 · 有效作答提交后需等待教师人工批改",rubric);
+   rubric.placeholder="逐项写明得分条件和分值，供老师批改时核对。";
    const sync=()=>{
-     choice.hidden=type.value==="boolean";
+     const short=type.value==="short";
+     choice.hidden=short||type.value==="boolean";
+     answer.hidden=short;criteria.hidden=!short;
+     explain.placeholder=short?"说明解题思路，批改时由老师另写评语。":"交卷后显示，解释为什么";
      answer.firstChild.textContent=type.value==="boolean"?"判断 · 填对或错":type.value==="multiple"?"正确选项 · 例如 A,C":"正确选项 · 例如 B";
    };
    type.onchange=sync;sync();
    top.append(field("题型",type),field("分数",points),answer);
    box.append(node("legend",i?"应用题 · 换个情境":"诊断题 · 检查理解"),field("题干",prompt),choice,top,field("解析",explain));
+   if(i===1)box.append(criteria);
    const letter=n=>String.fromCharCode(65+n);
    function fill(q){
      type.value=q.type;sync();points.value=q.points;prompt.value=q.prompt;
      opts.value=(q.options||[]).join("\n");
-     key.value=q.type==="boolean"?(q.answer?"对":"错"):q.type==="single"?letter(q.answer):q.answer.map(letter).join(",");
+     rubric.value=q.type==="short"?q.rubric:"";
+     key.value=q.type==="short"?"":q.type==="boolean"?(q.answer?"对":"错"):q.type==="single"?letter(q.answer):q.answer.map(letter).join(",");
      explain.value=q.explanation==="原题未提供解析，请结合原题来源复核。"?"":q.explanation;
    }
    function value(){
+     if(type.value==="short"){
+       if(!prompt.value.trim()||!explain.value.trim()||!rubric.value.trim())
+         throw Error("「"+name+"」应用题 · 请填写简答题的题干、解析和评分要点。");
+       return {type:"short",prompt:prompt.value.trim(),explanation:explain.value.trim(),
+         rubric:rubric.value.trim(),points:Number(points.value)};
+     }
      const kind=type.value,a=key.value.trim().toUpperCase();
      const options=kind==="boolean"?[]:opts.value.split("\n").map(x=>x.trim());
      const answers=a.split(/[，,、\s]+/);
@@ -67,7 +81,8 @@ const Studio=(()=>{
        answer:kind==="boolean"?a==="对":kind==="single"?indexes[0]:indexes,points:Number(points.value)};
    }
    // Count filled fields only. Preview still owns validation.
-   const filled=()=>[prompt,key,points,explain].every(x=>x.value.trim())&&(type.value==="boolean"||!!opts.value.trim());
+   const filled=()=>[prompt,points,explain].every(x=>x.value.trim())&&
+     (type.value==="short"?!!rubric.value.trim():!!key.value.trim()&&(type.value==="boolean"||!!opts.value.trim()));
    return {box,fill,value,filled};
  }
  function mount(host){
@@ -104,7 +119,8 @@ const Studio=(()=>{
        const rows=await api("/api/studio/questions",{format:fmt.value,text:text.value});
        if(!review.contains(details))return;
        invalidate();pair.forEach((e,i)=>e.fill(rows[i]));details.open=false;update();
-       message("已填入「"+name+"」的两题。请检查选项和答案，补齐解析后预览。");
+       message("已填入「"+name+"」的两题。"+(rows.some(q=>q.type==="short")?
+         "请核对诊断题的答案、简答题的评分要点及两题解析，再生成预览。":"请检查选项和答案，补齐解析后预览。"));
      });
      details.append(node("summary","从题库填入两题 · Aiken / GIFT / JSON"),field("格式",fmt),upload,text,fill);
      return details;
@@ -208,10 +224,12 @@ const Studio=(()=>{
      }
      v.questions.forEach((q,i)=>{
        const row=node("article",undefined,"previewItem");
-       const key=q.type==="boolean"?(q.answer?"对":"错"):[q.answer].flat().map(k=>q.options[k]).join("、");
-       row.append(node("strong",(i%2?"应用":"诊断")+" · "+q.skill+" · "+q.prompt),node("p","参考答案　"+key+"　·　"+q.points+" 分"),
+       const key=q.type==="short"?"简答 · 等待教师批改 · 评分要点　"+q.rubric:
+         "参考答案　"+(q.type==="boolean"?(q.answer?"对":"错"):[q.answer].flat().map(k=>q.options[k]).join("、"));
+       row.append(node("strong",(i%2?"应用":"诊断")+" · "+q.skill+" · "+q.prompt),node("p",key+"　·　"+q.points+" 分"),
          node("p",q.explanation),node("small",q.source));preview.append(row);
      });
+     preview.append(node("p","请逐题对照原文核对题干、所有选项、答案和解析，简答题逐项核对评分要点。删除无依据的内容。原文冲突、依据不足或单选题答案不唯一时，先留待确认，暂不发布为评分题。","muted"));
      const agree=check("已核对以上内容，确认发布给本机所有学员。","publishConfirm");
      preview.append(agree.wrap,button("发布课程",async()=>{
        if(!agree.x.checked||v!==proof)throw Error("请先确认当前发布预览。");
