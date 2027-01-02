@@ -46,7 +46,7 @@ const tabs=[
   ["lessons","短课","read"],["books","读本","pages"],["routes","学习路线","map"],["sources","延伸资料","text"],["mine","我的书架","pin"]
 ];
 const clean=value=>String(value).normalize("NFKC").toLowerCase().replace(/[\s·，。！？、‘’“”《》]/gu,"");
-const starter=["n3","s2","e8","n12","r9","st14","i5","b10","cs15","r1","d8","ac16"];
+const starter=["n3","s2","e0","e8","n12","r9","st14","i5","b10","cs15","r1","d8","ac16"];
 const gradeAlias=["小一","小二","小三","小四","小五","小六","初一","初二","初三","高一","高二","高三","大一","大二","大三","大四"];
 const aliases={"高等数学":"高数 微积分","线性代数":"线代","语文":"语文 阅读","计算机":"计算机 编程","信息技术":"信息科技 编程","人工智能":"AI 机器学习","英语":"English"};
 const byId=items=>new Map(items.map(t=>[t.id,t]));
@@ -183,7 +183,16 @@ class Library{
     };
     const wrap=e("div","ys-search");wrap.append(icon("search"),this.search);
     const picture=e("div","ys-art");picture.append(art());
-    copy.append(wrap);hero.append(copy,picture);
+    const starts=labelled("div","ys-tools ys-starters","零基础入门");
+    starts.setAttribute("role","group");
+    starts.append(e("span","","零基础"));
+    for(const [id,label] of [["n0","数纽扣"],["e0","英语字母"],["ai6","AI 提示词"]]){
+      const b=btn(label,()=>{this.startOrigin=id;this.open(id)},"ys-link");
+      b.dataset.start=id;
+      starts.append(b);
+    }
+    this.starts=starts;
+    copy.append(wrap,starts);hero.append(copy,picture);
     return hero;
   }
   home(returning=false,write=true){
@@ -212,6 +221,13 @@ class Library{
       "开放阅读 · 无需登录。书签、作答和笔记仅在本页保留，刷新即清除。只有打开来源页时才会访问站外网站。");
     this.screen.replaceChildren(this.heading(),menu,this.filterEl,this.resultsBox,footer);
     this.menu();this.filterBar();this.results();
+    const start=this.startOrigin;
+    this.startOrigin=null;
+    if(returning&&start&&prev?.id===start&&!this.starts.hidden){
+      this.starts.querySelector('[data-start="'+start+'"]').focus({preventScroll:true});
+      window.scrollTo(0,this.scrollY);
+      return;
+    }
     if(returning){
       const target=prev&&this.items.querySelector('[data-lesson="'+prev.id+'"],[data-book="'+prev.id+'"]');
       if(target){target.focus({preventScroll:true});window.scrollTo(0,this.scrollY)}
@@ -324,6 +340,7 @@ class Library{
     if(this.current)return;
     const all=this.filtered(),f=this.filters,mine=this.tab==="mine";
     const filter=f.stage||f.grade||f.subject||f.search||this.tab==="sources"&&f.kind||mine&&f.mine!=="all"||this.tab==="lessons"&&f.model;
+    this.starts.hidden=this.tab!=="lessons"||Boolean(filter);
     const title=({lessons:filter?"筛选结果":"从一个问题开始",books:"从小学到大学的自学读本",routes:"跨年级路线",sources:"中文导读与来源",mine:"我的书架"})[this.tab];
     const units=({lessons:"节短课",books:"篇读本",routes:"条路线",sources:"份资料",mine:"节短课"})[this.tab];
     this.count.replaceChildren(e("h3","",title),meta("共 "+all.length+" "+units));
@@ -630,6 +647,26 @@ class Library{
       part.append(b,e("p","",t.steps[i]));flow.append(part);
     });
     pit.append(e("strong","","容易混淆　"),t.pitfall);
+    if(t.id==="n1"){
+      const card=e("details","ys-original");
+      card.append(e("summary","","选练 · 装满一盒，盒外还有 4 颗。一共几颗？拿走几颗就剩 10 颗？先自己说，再展开核对。"),
+        e("p","","每颗豆是一个一，装满一盒，十个一合成一个十。图里凑满一盒，外面还剩 3 颗，合起来写作 13（十三）。十位上的 1 表示一个十，个位上的 3 表示三个一。"),
+        e("p","","换成盒外有 4 颗，合起来写作 14（十四）。从这 14 颗里拿走盒外的 4 颗，就剩盒里的 10 颗。"));
+      if(this.adapter)card.append(e("p","ys-muted","还想练一练？在「今日学习 → 知识图解 → 看图记忆」里选「十个一和一个十」。"));
+      pit.append(card);
+    }
+    if(t.id==="e2"){
+      const card=e("details","ys-original"),key=e("details","ys-original");
+      card.append(e("summary","","选练 · F 和 file 前各填 a 还是 an？（纸笔自查，不计分）"),
+        e("p","","在纸上写「___ F（一个字母 F）」和「___ file（一个文件）」。先填空，再写下你判断时用的第一个音，说说理由。"),
+        e("p","","小提示：字母 F 的名字读 /ef/，单词 file 读 /faɪl/。斜线里记的是声音。/e/ 是元音，/f/ 是辅音。"));
+      key.append(e("summary","","写完再核对"),
+        e("p","","an F（一个字母 F）：字母名 /ef/ 从元音 /e/ 开始。"),
+        e("p","","a file（一个文件）：单词 /faɪl/ 从辅音 /f/ 开始。"),
+        e("p","","选 a 还是 an，要看紧跟着的词读出来的第一个音，不能只看首字母。合上答案，交换顺序再配一次。这里只核对文字，不测听辨或发音。"));
+      card.ontoggle=()=>{if(!card.open)key.open=false};
+      card.append(key);pit.append(card);
+    }
     const explain=e("p","ys-tip");
     explain.append(e("strong","","换你来讲　"),t.ask);
     section.append(hint,flow,pit,explain);redraw();
@@ -656,6 +693,17 @@ class Library{
     bar.append(less,range,more);
     section.firstChild.append(btn("复位",()=>render(start),"ys-link ys-cover","reset"));
     section.append(e("p","",prompt),picture,bar,desc);render(start);
+    if(t.id==="e1"){
+      const sounds=e("details","ys-original"),pairs=e("dl","ys-terms");
+      sounds.append(e("summary","","选练 · I 和 you 要逐个报字母名吗？（约 5 分钟）"),
+        e("p","","只看句首的词。斜线里记的是声音，斜线不用读。先试第一行就好。"));
+      pairs.append(e("dt","","I → /aɪ/"),e("dd","","和字母 I 同音。嘴张开再滑向较小的口形，连成一拍。"),
+        e("dt","","you → /juː/"),e("dd","","单独读这个词，y 取 /j/，ou 合起来取 /uː/。舌面前部靠近上腭，马上圆唇滑到长音，连成一拍。"));
+      sounds.append(pairs,e("p","ys-tip","把 /aɪ/ 和 /juː/ 分别写在两张纸上。收起选练，按图解的「复位」，给首词配卡。按两次「＋」换句再配，展开核对。You 和 you 配同一张卡，别逐个报字母名。"),
+        e("p","ys-muted","只核对纸上的配对，不计分。听辨和发音请另找老师核对。"));
+      sounds.append(e("p","ys-tip","I am Lin.（我是小林。）介绍名字。I walk.（我走。）说的是动作，这句不用加 am。想再练练，可读配套读本《小熊怎样找到蓝盒子》里的「换个人说一说」。点「回到短课」→「下一课」→「资料」，看《经常做的事怎么说》。"));
+      section.append(sounds);
+    }
     return section;
   }
   handout(t){
@@ -679,6 +727,22 @@ class Library{
     const notice=e("p","ys-muted",this.adapter?"两题任选，首次作答和订正分开记录。可随时看解析，不计考试成绩。":
       "两题都能直接做，也能随时看解析。刷新页面后，本次练习会清除。");
     part.append(notice,switcher,body,schedule);
+    if(t.id==="ai6"&&this.lessons.has("l3")){
+      const tip=e("p","ys-tip");
+      tip.append(e("strong","","选练 · 抓重点　"),"遮住路线例子，先写三个关键词，再给 AI 写一句要求。对照原文，漏了哪条限制？纸笔自查，不计分。想看示范，可以读下面的水滴例子。");
+      part.append(tip,this.lessonButton(this.lessons.get("l3"),"path12"));
+    }
+    if(t.id==="ai6"){
+      const card=e("details","ys-original ys-source-key"),key=e("details","ys-original");
+      card.append(e("summary","","参数量、token 和上下文是什么？"),
+        e("p","","参数是模型在训练中学到的数值。玩具模型按「输入乘 a 再加 b」计算。假设学到 a 是 2，b 是 1。这里有两个参数，2 和 1 是它们的值。说「5520 亿参数」，就是有 5520 亿个这样的数值。"),
+        e("p","","词元（token）是模型读写文本的单位，每个词元对应的字数不固定。上下文是这次可参考的内容，容量指一次能容纳多少词元。实际用上哪些信息，要看模型和任务。能放进去，不等于永久记住。"),
+        e("p","ys-tip","纸笔自查，不计分。遮住上文，写下玩具模型算十次后有几个参数。想知道一次能放多少词元，该看什么？"),
+        e("p","","再看虚构例子。甲比乙参数多，同一批 10 道新分类题，甲答对 7 道，乙答对 9 道。同类任务先试谁？换成翻译呢？"));
+      key.append(e("summary","","写完再核对"),
+        e("p","","仍是 2 个参数，十次都用同一对数值。一次能放多少词元看上下文容量。分类先试乙，依据是这批题的得分。训练材料可能不同，参数多不保证每项都强。翻译要让两者试译同一批新句子，按同一标准评分。"));
+      card.append(key);part.append(card);
+    }
     const records=()=>this.state(t);
     const now=records();
     let slot=initial??(now.due&&now.due<=this.now()?1:now.quiz[0].solved&&!now.quiz[1].solved&&!now.due?1:0);
@@ -837,7 +901,8 @@ class Library{
     footer.append(btn("回到目录",()=>this.home(true),"ys-btn","back"));
     if(this.route){
       const i=this.route.lessons.indexOf(t.id),next=this.route.lessons[i+1],r=this.route.id;
-      if(next)footer.append(btn("下一课",()=>this.open(next,undefined,r),"ys-primary","next"));
+      const label=t.id==="ai6"?"下一课 · "+this.route.title:"下一课";
+      if(next)footer.append(btn(label,()=>this.open(next,undefined,r),"ys-primary","next"));
     }
     return footer;
   }
